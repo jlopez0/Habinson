@@ -212,3 +212,7 @@ Pendiente de que lo valide Javier: el valor de 10 fichas.
 - **Motivo**: es lo más simple y lo que menos riesgo de rechazo tiene (Apple 4.3(b) y 1.4.3). Bajar la edad exigiría quitar Atrevido y Sorbos.
 - **Contenido** (informe en `docs/research/auditoria_contenido_edad.md`): retirados yn108, yn116 y yn318 (ids no reutilizables); suavizados yn161, yn156, qp037, qmp_083, yn266, yn114, yn134, yn047, yn278 y los retos rt_060, rt_083, rt_079 y rt_080; yn043 pasa a Atrevido. Lista negra ampliada en `test/content_test.dart` ("kamasutra", "striptease", "juguete erótico", "primera vez", familiares + íntimo).
 - **Pendiente**: yn066 y yn275 (orientación como confesión picante) los decide Javier; 14 elementos Atrevido que son Picante (punto 6 del informe); captura `02_carrera_apuesta.png`; probar un build real de iOS con `SORBOS=false`.
+
+### D23. Sin consulta a abogado por el Abecedario (2026-11-27, decisión de Javier)
+- **Decisión**: no se consulta a un abogado de propiedad intelectual por la mecánica del Abecedario (riesgo "El Rosco", COMPLIANCE #2). Se asume el riesgo.
+- **Se mantiene** la mitigación: no usar "Rosco" ni "Pasapalabra" en la app, la ficha ni las capturas, ni sus colores o sonidos. Si llega una reclamación, se retira o se rediseña el juego.
