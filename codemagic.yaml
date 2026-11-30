@@ -1,0 +1,93 @@
+# Codemagic: compilación de iOS de Habinson (bundle es.jlopez0.habinson).
+#
+# iOS se compila SIN el modo Sorbos (--dart-define=SORBOS=false, decisión D15).
+# Android no usa este archivo ni lleva ese flag.
+#
+# SIN SECRETOS EN GIT. Todo lo sensible se configura en la interfaz de Codemagic:
+#
+#  1. Teams > Personal/Team settings > Integrations > App Store Connect:
+#     añadir una clave de API de App Store Connect (Issuer ID, Key ID y el .p8)
+#     y llamar a la integración exactamente "habinson_asc" (el nombre de abajo).
+#     Esa clave sirve para firmar (certificado y perfil automáticos) y para
+#     subir a TestFlight. Rol recomendado de la clave: App Manager.
+#  2. No hace falta subir certificados ni perfiles a mano: con `ios_signing`
+#     Codemagic crea/descarga el certificado de distribución y el perfil
+#     "App Store" de es.jlopez0.habinson a través de esa integración.
+#  3. El bundle id tiene que existir en developer.apple.com y la app en
+#     App Store Connect (mismo bundle id) antes del primer build.
+#  4. Sin bloque `triggering`, el workflow solo arranca a mano (Start new build)
+#     o desde la API; no se lanza en cada push.
+#
+# Artefacto: Habinson.ipa (flutter build ipa lo deja en build/ios/ipa/).
+
+workflows:
+  ios-habinson:
+    name: Habinson iOS (sin Sorbos)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+    integrations:
+      app_store_connect: habinson_asc
+
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: es.jlopez0.habinson
+      vars:
+        BUNDLE_ID: "es.jlopez0.habinson"
+        # Id numérico de la app en App Store Connect (App Information > Apple ID).
+        # No es secreto. Rellenarlo en la UI de Codemagic (grupo de variables o
+        # variable del workflow); sin él, el número de build empieza en 1.
+        # APP_STORE_APPLE_ID: "<id numérico>"
+
+    scripts:
+      - name: Dependencias de Flutter
+        script: flutter pub get
+
+      - name: Analizar y probar
+        script: |
+          flutter analyze
+          flutter test
+
+      - name: Dependencias nativas (CocoaPods)
+        script: |
+          cd ios
+          pod install
+
+      - name: Aplicar firma al proyecto Xcode
+        script: xcode-project use-profiles
+
+      - name: Número de build
+        script: |
+          # Siguiente número de build de TestFlight; si no hay APP_STORE_APPLE_ID, 1.
+          # Caso límite: si get-latest-testflight-build-number devuelve algo no numérico
+          # (p. ej. app sin builds aún, o texto de error con exit 0), "$((LAST + 1))" falla
+          # y el build se corta aquí. Si ocurre, fija BUILD_NUMBER a mano en la UI de Codemagic.
+          if [ -n "$APP_STORE_APPLE_ID" ]; then
+            LAST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+            echo "BUILD_NUMBER=$((LAST + 1))" >> "$CM_ENV"
+          else
+            echo "BUILD_NUMBER=1" >> "$CM_ENV"
+          fi
+
+      - name: Compilar IPA (sin Sorbos)
+        script: |
+          flutter build ipa --release \
+            --dart-define=SORBOS=false \
+            --build-number="$BUILD_NUMBER" \
+            --export-options-plist=/Users/builder/export_options.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+
+    publish:
+      app_store_connect:
+        auth: integration
+        # Sube a TestFlight para probar el build real. No envía a revisión.
+        submit_to_testflight: true
+        submit_to_app_store: false

@@ -39,7 +39,7 @@ flutter clean
 flutter pub get
 flutter build appbundle --release --no-tree-shake-icons
 ```
-Sale en `build/app/outputs/bundle/release/app-release.aab`. Sin `key.properties` Gradle firma con la clave debug y Google Play lo rechazará. Para confirmar que lleva tu clave:
+Sale en `build/app/outputs/bundle/release/app-release.aab`. Sin `key.properties` el build release falla a propósito (no se firma con la clave debug); ver `docs/store/FIRMA_AAB.md`. Para confirmar que lleva tu clave:
 
 ```powershell
 & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -printcert -jarfile build\app\outputs\bundle\release\app-release.aab

@@ -3,9 +3,9 @@
 Orden de pasos para Javier. Respuestas según el código real (sin red propia, sin cuentas, sin anuncios; datos solo en `shared_preferences` local; `share_plus` y `url_launcher` solo abren diálogos/navegador del sistema).
 
 ## 0. Antes de nada (local)
-- [ ] Generar keystore de subida y crear `android/key.properties` (NO en git; ya está en `.gitignore`). Ver `docs/PUBLICAR_ANDROID.md`.
+- [ ] Generar keystore de subida y crear `android/key.properties` (NO en git; ya está en `.gitignore`). Ver `docs/store/FIRMA_AAB.md`.
 - [ ] Guardar copia del keystore + contraseñas en gestor de contraseñas (si se pierde, solo se recupera vía soporte de Google).
-- [x] `flutter build appbundle --release --no-tree-shake-icons` compila (2026-11-25, 63,0 MB, firmado con debug por falta de `key.properties`). Repetir tras crear la clave.
+- [x] `flutter build appbundle --release --no-tree-shake-icons` compila (2026-11-25, 63,0 MB, firmado con debug por falta de `key.properties`; desde 2026-11-30 el build release falla sin ella). Repetir tras crear la clave.
 - [ ] Confirmar que el AAB sale firmado con la clave de subida (no la debug).
 - [ ] Confirmar que https://jlopez0.github.io/Habinson/privacidad.html y `soporte.html` cargan (GitHub Pages activo, carpeta `/docs`).
 
@@ -71,5 +71,5 @@ Orden de pasos para Javier. Respuestas según el código real (sin red propia, s
 - `android:enableOnBackInvokedCallback="true"` presente.
 - Manifest fusionado del release (2026-11-25, `build/app/intermediates/merged_manifests/release`): sin `INTERNET`, sin AD_ID, sin permisos de audioplayers/share_plus/url_launcher. Único `uses-permission`: `es.jlopez0.habinson.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (permiso propio de AndroidX, firma local, no se declara en Play). `queries`: solo PROCESS_TEXT de Flutter. minSdk 24, targetSdk 36, `enableOnBackInvokedCallback="true"`.
 - `key.properties`, `*.jks`, `*.keystore` ignorados por git.
-- Aviso: sin `key.properties` el build usa la clave debug y Play rechazará ese AAB.
+- Aviso: sin `key.properties` el build release falla a propósito (ya no cae a la clave debug). Ver `docs/store/FIRMA_AAB.md`.
 - Aviso de build: Flutter avisa de que `audioplayers_android` aplica Kotlin Gradle Plugin (futuras versiones de Flutter exigirán Built-in Kotlin). No bloquea hoy; vigilar actualización del plugin.

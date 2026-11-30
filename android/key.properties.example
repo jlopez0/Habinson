@@ -1,0 +1,7 @@
+# Plantilla. Copia a android/key.properties (ignorado por git) y rellena.
+# NUNCA subas key.properties ni el .jks a git.
+# En Windows usa barras normales (/) o dobles (\\) en storeFile.
+storePassword=CAMBIAR_CONTRASENA_ALMACEN
+keyPassword=CAMBIAR_CONTRASENA_CLAVE
+keyAlias=upload
+storeFile=C:/Users/<usuario>/keystores/habinson-upload.jks

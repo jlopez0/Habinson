@@ -216,3 +216,9 @@ Pendiente de que lo valide Javier: el valor de 10 fichas.
 ### D23. Sin consulta a abogado por el Abecedario (2026-11-27, decisión de Javier)
 - **Decisión**: no se consulta a un abogado de propiedad intelectual por la mecánica del Abecedario (riesgo "El Rosco", COMPLIANCE #2). Se asume el riesgo.
 - **Se mantiene** la mitigación: no usar "Rosco" ni "Pasapalabra" en la app, la ficha ni las capturas, ni sus colores o sonidos. Si llega una reclamación, se retira o se rediseña el juego.
+
+### D24. `codemagic.yaml` para compilar el IPA de iOS sin Sorbos (2026-11-30)
+- **Decisión**: `codemagic.yaml` en la raíz, workflow `ios-habinson`: `flutter analyze` + `flutter test`, `flutter build ipa --release --dart-define=SORBOS=false` (D15), firma automática con `ios_signing` (app_store, `es.jlopez0.habinson`) y subida a TestFlight (sin enviar a revisión). Arranque solo manual. Android no usa Codemagic ni lleva el flag.
+- **Sin secretos en git**: la clave de API de App Store Connect va como integración `habinson_asc` en la UI de Codemagic; certificado y perfil los crea Codemagic. `APP_STORE_APPLE_ID` (no secreto) se define en la UI para numerar el build.
+- **Motivo**: probar un build real de iOS con `SORBOS=false` (pendiente de D22). `.github/workflows/ios.yml` sigue siendo un IPA sin firmar, solo para comprobar que compila.
+- **Sin verificar**: no se ha ejecutado en Codemagic; el YAML no se ha validado con un parser local.
