@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_icons.dart';
+import '../consequences/cup_flag.dart';
 import '../consequences/sorbos_flag.dart';
 
 const howToPlayAsset = 'assets/content/es/ayuda.json';
@@ -55,13 +56,22 @@ Map<String, HowToPlay> parseHowToPlay(String raw, {bool sorbosEnabled = true}) {
   }
 }
 
+/// Id de la entrada de ayuda de la Copa de la noche (solo se ofrece con la Copa activa, D26).
+const cupHelpId = 'copa';
+
 final howToPlayProvider = FutureProvider<Map<String, HowToPlay>>((ref) async {
   final sorbosEnabled = ref.watch(sorbosEnabledProvider);
+  final cupEnabled = ref.watch(cupEnabledProvider);
   try {
-    return parseHowToPlay(
+    final all = parseHowToPlay(
       await rootBundle.loadString(howToPlayAsset),
       sorbosEnabled: sorbosEnabled,
     );
+    if (cupEnabled) return all;
+    return {
+      for (final e in all.entries)
+        if (e.key != cupHelpId) e.key: e.value,
+    };
   } catch (_) {
     return const {};
   }

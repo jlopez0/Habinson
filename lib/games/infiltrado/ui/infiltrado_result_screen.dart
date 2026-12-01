@@ -8,6 +8,7 @@ import '../../../app/theme.dart';
 import '../../prompt_deck/game_colors.dart';
 import '../../../core/consequences/consequence_banner.dart';
 import '../../../core/consequences/consequences.dart';
+import '../../../core/consequences/cup_flag.dart';
 import '../../../core/consequences/retos_filter.dart';
 import '../../../core/content/prompts.dart';
 import '../../../core/players/player.dart';
@@ -210,10 +211,12 @@ class _Outcome extends ConsumerWidget {
       retosPrompts,
       adultConfirmed: adult,
     );
-    // Si la Copa ya no tiene esta ronda (Nueva noche), el resultado no dice que está anotada.
-    final inCup = ref.watch(
-      sessionProvider.select((s) => s.hasRound(game.roundId)),
-    );
+    // Con la Copa oculta (D26) no se habla de ella. Si está activa pero ya no tiene esta ronda
+    // (Nueva noche), el resultado no dice que está anotada.
+    final cupOn = ref.watch(cupEnabledProvider);
+    final inCup =
+        cupOn &&
+        ref.watch(sessionProvider.select((s) => s.hasRound(game.roundId)));
     final losses = <String, int>{
       for (final e in outcome.deltas.entries)
         if (e.value < 0) nameOf(e.key): -e.value,
@@ -354,13 +357,15 @@ class _Outcome extends ConsumerWidget {
         const SizedBox(height: 8),
         Row(
           children: [
-            Expanded(
-              child: OutlinedButton(
-                onPressed: () => context.push('/copa'),
-                child: const Text('Ver Copa'),
+            if (cupOn) ...[
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => context.push('/copa'),
+                  child: const Text('Ver Copa'),
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
+              const SizedBox(width: 8),
+            ],
             Expanded(
               child: OutlinedButton(
                 onPressed: () => context.go('/'),

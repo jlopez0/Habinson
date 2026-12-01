@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:habinson/core/consequences/cup_flag.dart';
 import 'package:habinson/app/cup_screen.dart';
 import 'package:habinson/core/consequences/consequences.dart';
 import 'package:habinson/core/session/session_controller.dart';
@@ -21,11 +22,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 final _now = DateTime(2026, 11, 24, 22);
 
-Future<ProviderContainer> _container(Map<String, Object> initial) async {
+Future<ProviderContainer> _container(Map<String, Object> initial, {bool cup = true}) async {
   SharedPreferences.setMockInitialValues(initial);
   final prefs = await SharedPreferences.getInstance();
   final c = ProviderContainer(
-    overrides: [sharedPreferencesProvider.overrideWithValue(prefs), sessionClockProvider.overrideWithValue(() => _now)],
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      sessionClockProvider.overrideWithValue(() => _now),
+      cupEnabledProvider.overrideWithValue(cup),
+    ],
   );
   addTearDown(c.dispose);
   return c;
@@ -169,6 +174,7 @@ void main() {
       String mode = 'puntos',
       Size size = const Size(800, 2400),
       double scale = 1.0,
+      bool cup = true,
     }) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
@@ -180,7 +186,7 @@ void main() {
         'players.v1': jsonEncode([
           for (var i = 0; i < players; i++) {'id': 'p$i', 'name': names[i], 'color': i},
         ]),
-      });
+      }, cup: cup);
       c
           .read(lastRaceResultProvider.notifier)
           .set(
@@ -283,6 +289,45 @@ void main() {
       c.read(sessionProvider.notifier).award('carrera-1', 'carrera', {'p0': 99});
       expect(c.read(sessionProvider).events, hasLength(2));
       expect(c.read(lastRaceResultProvider)!.settled, isTrue);
+    });
+
+    testWidgets('con la Copa oculta (D26): resultado por ronda, sin Copa y sin anotar nada', (tester) async {
+      final c = await pump(
+        tester,
+        cup: false,
+        bets: const [
+          Bet(playerId: 'p0', suit: Suit.copas, chips: 3),
+          Bet(playerId: 'p1', suit: Suit.oros, chips: 2),
+        ],
+      );
+      expect(find.text('Ana cobra 3 fichas'), findsOneWidget);
+      expect(find.text('−2 fichas'), findsOneWidget);
+      expect(find.text('Apostó 2 fichas a Oros y falló'), findsOneWidget);
+      expect(find.textContaining('Copa de la noche'), findsNothing);
+      expect(find.text('Ver Copa'), findsNothing);
+      expect(find.textContaining('en la Copa'), findsNothing);
+      // La ronda se cierra, pero session.v1 no recibe nada.
+      expect(c.read(lastRaceResultProvider)!.settled, isTrue);
+      expect(c.read(sessionProvider).events, isEmpty);
+      expect(c.read(sessionProvider).roundIds, isEmpty);
+    });
+
+    testWidgets('con la Copa oculta, el All-in se reparte y la nota no cita la Copa', (tester) async {
+      final c = await pump(
+        tester,
+        cup: false,
+        bets: const [Bet(playerId: 'p0', suit: Suit.copas, chips: Bet.allIn)],
+      );
+      expect(find.text('Cada All-in vale 10 fichas'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilterChip, 'Luis'));
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilterChip, 'Eva'));
+      await tester.pump();
+      expect(find.text('−10 fichas'), findsNWidgets(2));
+      await tester.tap(find.text('Cambiar apuestas'));
+      await tester.pumpAndSettle();
+      expect(c.read(lastRaceResultProvider)!.settled, isTrue);
+      expect(c.read(sessionProvider).events, isEmpty);
     });
 
     testWidgets('el resultado ofrece Ver Copa', (tester) async {

@@ -110,6 +110,8 @@ Se mantienen: diálogo +18 del nivel Atrevido (`level_chips.dart:24-36`, signifi
 
 ## Copa y Créditos
 
+> **D26 (2026-12-01): la Copa de la noche está oculta** (`kCupEnabled = false`). Sin Copa, la app no muestra: el icono del trofeo en la home, "Ver Copa", "Fichas anotadas / Ya cuenta en la Copa de la noche.", "−N en la Copa" (pasa a "−N fichas"), "En la Copa, cada All-in vale 10 fichas" (pasa a "Cada All-in vale 10 fichas"), el subtítulo de "Acertar gana el doble" (pasa a "Acertar vale el doble de lo apostado") ni la ayuda de la Copa. Las tablas de esta sección y las de arriba que citan la Copa siguen vigentes para cuando se reactive.
+
 | Archivo:línea | Texto actual | Texto nuevo | Motivo | Test |
 |---|---|---|---|---|
 | `app/cup_screen.dart:42` | Cada ronda suma las fichas ganadas y resta las perdidas: va ganando quien más ha ganado o menos ha perdido. | Cada ronda suma las fichas ganadas y resta las perdidas. Manda quien más ha ganado o menos ha perdido. | Mismo cálculo, más seco | `cup_screen_test.dart` (`textContaining('va ganando quien más ha ganado')`) |

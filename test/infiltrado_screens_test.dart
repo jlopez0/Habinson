@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:habinson/app/theme.dart';
+import 'package:habinson/core/consequences/cup_flag.dart';
 import 'package:habinson/core/content/prompts.dart';
 import 'package:habinson/core/players/players_controller.dart';
 import 'package:habinson/core/session/session_controller.dart';
@@ -38,6 +39,7 @@ Future<_Env> _pump(
   double textScale = 1,
   bool disableAnimations = false,
   Map<String, Object> prefsInit = const {},
+  bool cup = true,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -49,6 +51,7 @@ Future<_Env> _pump(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       sessionClockProvider.overrideWithValue(() => _now),
+      cupEnabledProvider.overrideWithValue(cup),
       infiltradoRandomProvider.overrideWithValue(Random(7)),
       infiltradoWordsProvider.overrideWith((ref) async => words),
     ],
@@ -380,6 +383,31 @@ void main() {
       expect(find.text('Pasa el móvil a'), findsOneWidget);
       expect(env.game.roundId, isNot(game.roundId));
       expect(env.game.deal.word, isNot(game.deal.word));
+    });
+
+    testWidgets('con la Copa oculta (D26): el resultado dice quién pierde, sin Copa y sin anotar nada', (tester) async {
+      final env = await _pump(tester, cup: false);
+      await _tapText(tester, 'Repartir roles');
+      final game = env.game;
+      final impostor = game.deal.impostors.single;
+      await _reveal(tester, env);
+      final other = game.deal.civils.first;
+      await _vote(tester, env, {
+        for (final id in game.deal.players) id: id == impostor ? other : impostor,
+      });
+      await tester.enterText(find.byType(TextField), 'palabra equivocada');
+      await _tapText(tester, 'Comprobar');
+
+      expect(find.text('¡Lo habéis pillado!'), findsOneWidget);
+      expect(find.text('−2 fichas'), findsOneWidget);
+      expect(find.textContaining('Copa'), findsNothing);
+      expect(find.text('Ver Copa'), findsNothing);
+      expect(find.text('Menú'), findsOneWidget);
+      expect(find.text('Otra ronda'), findsOneWidget);
+      // La ronda se resuelve, pero session.v1 no recibe nada.
+      expect(env.game.outcome, isNotNull);
+      expect(env.c.read(sessionProvider).events, isEmpty);
+      expect(env.c.read(sessionProvider).roundIds, isEmpty);
     });
 
     testWidgets('el resultado ofrece Ver Copa y lleva a la Copa', (tester) async {

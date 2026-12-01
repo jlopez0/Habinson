@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/consequences/cup_flag.dart';
 import '../../core/content/prompts.dart';
 import '../../core/players/player.dart';
 import '../../core/session/session_controller.dart';
@@ -332,16 +333,19 @@ class InfiltradoGameController extends Notifier<InfiltradoGame?> {
     if (g != null) state = g.copyWith(lastVote: vote);
   }
 
-  /// Resuelve la ronda y suma las fichas a la Copa (una sola vez por ronda).
+  /// Resuelve la ronda y, con la Copa activa, suma las fichas a ella (una sola vez por ronda).
+  /// Con la Copa oculta (D26) no se anota nada: el resultado de la ronda va en `outcome`.
   /// [guess] es la palabra del infiltrado pillado en su última oportunidad.
   InfiltradoOutcome? finish({String? guess}) {
     final g = state;
     if (g == null) return null;
     if (g.outcome != null) return g.outcome;
     final outcome = g.round.resolve(guess: guess);
-    ref
-        .read(sessionProvider.notifier)
-        .award(g.roundId, kInfiltradoId, outcome.deltas);
+    if (ref.read(cupEnabledProvider)) {
+      ref
+          .read(sessionProvider.notifier)
+          .award(g.roundId, kInfiltradoId, outcome.deltas);
+    }
     state = g.copyWith(outcome: outcome);
     return outcome;
   }

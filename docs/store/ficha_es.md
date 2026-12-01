@@ -19,6 +19,7 @@ Fuentes: `docs/PLAN_PUBLICACION.md` (Fase 6), `docs/CONTENIDO.md`, `docs/decisio
 Unos 2.100 caracteres con saltos de línea (límite: 4.000). Recuento a mano, línea a línea; margen de sobra.
 
 Revisión del 25/11/2026:
+- Revisión del 01/12/2026 (D26): la Copa de la noche queda oculta en la app (interruptor `kCupEnabled`). La ficha ya no la menciona: ni sección, ni podio, ni "se restan de la Copa". Carrera de caballos y El Infiltrado dicen en su pantalla de resultado quién gana y quién pierde fichas en esa ronda, sin marcador acumulado. Al reactivarla hay que restaurar el texto anterior (está en git).
 - Revisión del 26/11/2026 (D14, opción C): la Copa solo recoge Carrera de caballos y El Infiltrado. Trivia, Geografía, Yo nunca y los mazos no suman. Se quita "Confiesa… o paga" y el modo "Puntos" pasa a llamarse "Fichas".
 - Fuera "el mejor caballo" y "¿Te la juegas con un All-in?": evita superlativos y rebaja el tono de apuesta (COMPLIANCE R3). Se aclara que las fichas no tienen valor ni se compran.
 - Títulos de sección en minúscula: Google desaconseja las mayúsculas sostenidas en los metadatos.
@@ -28,8 +29,8 @@ Revisión del 25/11/2026:
 ```
 Habinson reúne ocho juegos para jugar en grupo con un solo móvil. Apuntáis los nombres, elegís juego y a jugar. Sin cuentas, sin anuncios y sin conexión.
 
-La Copa de la noche
-Carrera de caballos y El Infiltrado suman o restan fichas en un marcador común. Las fichas no tienen valor ni se compran. La clasificación se abre desde la pantalla de inicio y, al final, hay podio con estadísticas por juego. Comparte el resultado con un toque y empieza una noche nueva cuando quieras.
+Fichas en cada ronda
+Carrera de caballos y El Infiltrado se juegan con fichas: al acabar cada ronda, la pantalla de resultado dice quién gana y quién pierde fichas. Las fichas no tienen valor ni se compran. No hay marcador acumulado: cada ronda empieza de cero.
 
 Los juegos
 - Carrera de caballos: elige un palo de la baraja, juega de 1 a 5 fichas y sigue la carrera hasta la meta.
@@ -49,7 +50,7 @@ Las cartas y las palabras del Infiltrado se adaptan al grupo:
 
 Consecuencias a tu manera
 Perder fichas significa lo que decidáis en Ajustes:
-- Fichas (por defecto): se restan de la Copa.
+- Fichas (por defecto): se anotan en el resultado de cada ronda.
 - Retos: un reto por evento, más fuerte cuanto más se pierde. La Carrera de caballos no se juega en este modo.
 - Consecuencias opcionales +18, desactivadas de serie, con tope por ronda y la alternativa de agua o reto siempre a la vista. Nadie está obligado a nada.
 
@@ -57,7 +58,7 @@ Pensada para la mesa
 - Un solo móvil para todo el grupo.
 - Funciona sin internet.
 - Sin registro, sin anuncios y sin compras.
-- Habinson no recoge datos: nombres, ajustes y marcador se guardan en tu móvil.
+- Habinson no recoge datos: nombres y ajustes se guardan en tu móvil.
 
 Habinson está pensada para mayores de 18 años. Juega con responsabilidad.
 
@@ -81,14 +82,15 @@ Para producción (texto anterior, se mantiene):
 ```
 Primera versión de Habinson:
 - Ocho juegos de grupo: Carrera de caballos, El Infiltrado, Trivia, Geografía, Abecedario, ¿Quién es más probable?, ¿Qué preferirías? y Yo nunca.
-- Copa de la noche: marcador común, podio final y resultado para compartir.
+- Resultado por ronda en Carrera de caballos y El Infiltrado: quién gana y quién pierde fichas.
 - Niveles de contenido: Suave y Picante, más un modo opcional +18.
 - Consecuencias a elegir: Fichas o Retos (en Retos no hay Carrera de caballos).
 ```
 
 ## Pendiente de decidir
 
-- La app llama al marcador **"Copa de la noche"** (`lib/app/cup_screen.dart`). Si se prefiere otro nombre (p. ej. "Copa Habinson"), hay que cambiarlo también en la app para que ficha y producto coincidan.
-- Suman a la Copa solo Carrera de caballos y El Infiltrado (D14, opción C). Trivia, Geografía, Yo nunca, ¿Quién es más probable?, ¿Qué preferirías? y el Abecedario no suman. Por eso la descripción no dice que "todos" los juegos cuentan.
+- **Copa de la noche oculta (D26, 01/12/2026):** la ficha no la menciona. Si se reactiva (`kCupEnabled`, ver D26), restaurar la sección "La Copa de la noche", "se restan de la Copa", el marcador en "no recoge datos" y la línea de notas de versión (git: `git log -p docs/store/ficha_es.md`).
+- Con la Copa activa, solo sumaban Carrera de caballos y El Infiltrado (D14, opción C); por eso la descripción no decía que "todos" los juegos cuentan.
 - Capturas (Fase 6): sin cartas del modo +18 ni consecuencias del modo opcional para mayores de edad (COMPLIANCE #6 y #7).
+- **Capturas con la Copa o el podio (D26):** `capturas/04_copa_podio.png` y la home con el icono del trofeo (`01_home.png`, si lo muestra) hay que retirarlas o rehacer. Ver bitácora de `docs/PLAN_PUBLICACION.md`.
 - **Captura `docs/store/capturas/01_home.png` pendiente de rehacer (tarea manual de Javier, emulador):** modo Fichas, sin Sorbos visible y home con el nuevo orden (D14, fase 4). La versión actual es anterior a D14.

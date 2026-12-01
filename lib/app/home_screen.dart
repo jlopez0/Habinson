@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/audio/app_sound.dart';
 import '../core/consequences/consequence_mode_selector.dart';
+import '../core/consequences/cup_flag.dart';
 import '../core/players/player.dart';
 import '../core/players/player_widgets.dart';
 import '../core/players/players_controller.dart';
@@ -70,12 +71,13 @@ class HomeScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    // Entrada discreta a la Copa: sin insignias ni marcador en la home.
-                    IconButton(
-                      tooltip: 'Copa de la noche',
-                      icon: AppIcon.trophy.widget(),
-                      onPressed: () => context.push('/copa'),
-                    ),
+                    // Entrada discreta a la Copa (oculta con `cupEnabledProvider` apagado, D26).
+                    if (ref.watch(cupEnabledProvider))
+                      IconButton(
+                        tooltip: 'Copa de la noche',
+                        icon: AppIcon.trophy.widget(),
+                        onPressed: () => context.push('/copa'),
+                      ),
                     IconButton(
                       tooltip: 'Ajustes',
                       icon: AppIcon.settings.widget(),

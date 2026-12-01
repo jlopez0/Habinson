@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/consequences/consequences.dart';
+import '../core/consequences/cup_flag.dart';
 import '../core/players/players_screen.dart';
 import '../core/settings/onboarding_controller.dart';
 import '../core/settings/settings_controller.dart';
@@ -25,6 +26,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   return buildRouter(
     isWelcomeSeen: () => ref.read(onboardingProvider),
     consequenceMode: () => ref.read(settingsProvider).consequenceMode,
+    cupEnabled: () => ref.read(cupEnabledProvider),
     refresh: refresh,
   );
 });
@@ -35,6 +37,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 GoRouter buildRouter({
   required bool Function() isWelcomeSeen,
   ConsequenceMode Function()? consequenceMode,
+  bool Function()? cupEnabled,
   Listenable? refresh,
 }) {
   return GoRouter(
@@ -45,6 +48,9 @@ GoRouter buildRouter({
       final atWelcome = location == '/welcome';
       if (!seen && !atWelcome) return '/welcome';
       if (seen && atWelcome) return '/';
+      // La Copa está oculta (D26): su ruta no se abre ni por enlace directo.
+      final inCup = location == '/copa' || location.startsWith('/copa/');
+      if (inCup && !(cupEnabled?.call() ?? kCupEnabled)) return '/';
       final mode = consequenceMode?.call() ?? ConsequenceMode.puntos;
       for (final g in gameModules) {
         final inside = location == g.path || location.startsWith('${g.path}/');

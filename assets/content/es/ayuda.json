@@ -6,10 +6,11 @@
       "Cada persona elige un caballo: Oros, Copas, Espadas o Bastos.",
       "Haz tu apuesta o ve a por todas con el All-in.",
       "Cada carta hace avanzar al caballo de su palo. Ojo con los obstáculos: hacen retroceder.",
-      "Si aciertas, sumas en la Copa; si fallas, te toca lo que apostaste. El modo elegido decide qué se juega.",
-      "¿Aciertas con All-in? Repartes hasta 2 All-in, cada uno a una persona distinta."
+      "Si aciertas, ganas lo que apostaste; si fallas, te toca lo que apostaste. El modo elegido decide qué se juega.",
+      "¿Aciertas con All-in? Repartes hasta 2 All-in, cada uno a una persona distinta.",
+      "Al acabar la carrera, la pantalla de resultado dice quién acierta y a quién le toca, y cuánto. No se guarda marcador: cada carrera empieza de cero."
     ],
-    "consejo": "Activa «Acertar gana el doble» y quien acierte sumará el doble en la Copa."
+    "consejo": "Activa «Acertar gana el doble» y acertar valdrá el doble de lo apostado."
   },
   {
     "id": "infiltrado",
@@ -19,7 +20,8 @@
       "Pasad el móvil: todos ven la palabra secreta menos el infiltrado, que solo ve la categoría.",
       "Hablad de la palabra sin decirla y descubrid quién va de farol.",
       "Votad en secreto pasando el móvil. Si hay empate, se vota otra vez entre los empatados.",
-      "Si pilláis al infiltrado, le tocan 2 salvo que adivine la palabra. Si se escapa, le toca 1 a cada uno de los demás. El modo elegido decide qué se juega."
+      "Si pilláis al infiltrado, le tocan 2 salvo que adivine la palabra. Si se escapa, le toca 1 a cada uno de los demás. El modo elegido decide qué se juega.",
+      "Al terminar la ronda, la pantalla de resultado dice a quién le toca y cuánto. No se guarda marcador: cada ronda empieza de cero."
     ],
     "consejo": "Si te toca ser infiltrado, escucha mucho y habla poco: la categoría es tu mejor pista."
   },

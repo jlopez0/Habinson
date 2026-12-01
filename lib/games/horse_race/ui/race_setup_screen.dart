@@ -10,6 +10,7 @@ import '../../../app/theme.dart';
 import '../../../core/players/player.dart';
 import '../../../core/players/player_widgets.dart';
 import '../../../core/consequences/consequences.dart';
+import '../../../core/consequences/cup_flag.dart';
 import '../../../core/players/players_controller.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../domain/bets.dart';
@@ -187,7 +188,11 @@ class _RaceSetupScreenState extends ConsumerState<RaceSetupScreen> {
                 ),
                 SwitchListTile(
                   title: const Text('Acertar gana el doble'),
-                  subtitle: const Text('Quien acierta suma el doble en la Copa'),
+                  subtitle: Text(
+                    ref.watch(cupEnabledProvider)
+                        ? 'Quien acierta suma el doble en la Copa'
+                        : 'Acertar vale el doble de lo apostado',
+                  ),
                   value: settings.doubleForWinners,
                   onChanged: (v) => ref
                       .read(raceSetupProvider.notifier)

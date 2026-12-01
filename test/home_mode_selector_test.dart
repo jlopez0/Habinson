@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:habinson/app/home_screen.dart';
 import 'package:habinson/core/consequences/consequences.dart';
+import 'package:habinson/core/consequences/cup_flag.dart';
 import 'package:habinson/core/settings/settings_controller.dart';
 import 'package:habinson/core/storage.dart';
 import 'package:habinson/games/registry.dart';
@@ -13,11 +14,15 @@ Future<ProviderContainer> _pump(
   Map<String, Object> prefsValues = const {},
   Size size = const Size(800, 3000),
   double textScale = 1.0,
+  bool cup = false,
 }) async {
   SharedPreferences.setMockInitialValues(prefsValues);
   final prefs = await SharedPreferences.getInstance();
   final c = ProviderContainer(
-    overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      cupEnabledProvider.overrideWithValue(cup),
+    ],
   );
   addTearDown(c.dispose);
   tester.view.physicalSize = size;
@@ -111,6 +116,12 @@ void main() {
     expect(find.text('Copa de la noche'), findsNothing);
     expect(find.text('Ver Copa'), findsNothing);
     expect(find.textContaining('Cuentan'), findsNothing);
+    // La Copa está oculta por defecto (D26): ni icono ni entrada en la home.
+    expect(find.byTooltip('Copa de la noche'), findsNothing);
+  });
+
+  testWidgets('home: con la Copa activada (flag) vuelve el icono de la Copa', (tester) async {
+    await _pump(tester, cup: true);
     expect(find.byTooltip('Copa de la noche'), findsOneWidget);
   });
 

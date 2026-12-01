@@ -29,8 +29,12 @@ String allInShareText(ConsequenceMode mode, int targets) {
 
 /// Aclaración fija de lo que vale un All-in en la Copa. Solo en Fichas: en Sorbos
 /// la cifra (10) no es lo que se juega y chocaría con el tope de [kRoundCap].
-String? allInCupNote(ConsequenceMode mode) => mode == ConsequenceMode.puntos
-    ? 'En la Copa, cada All-in vale $kAllInChips fichas'
+/// Con la Copa oculta (D26, [inCup] falso) no se nombra: "Cada All-in vale 10 fichas".
+String? allInCupNote(ConsequenceMode mode, {bool inCup = true}) =>
+    mode == ConsequenceMode.puntos
+    ? (inCup
+          ? 'En la Copa, cada All-in vale $kAllInChips fichas'
+          : 'Cada All-in vale $kAllInChips fichas')
     : null;
 
 /// Línea "Ganan: Marta (+5)" o "Pagan: Ana (−2), Luis (−3)". Vacía si no hay nadie.

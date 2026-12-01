@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:habinson/core/consequences/cup_flag.dart';
 import 'package:habinson/app/router.dart';
 import 'package:habinson/games/horse_race/domain/bets.dart';
 import 'package:habinson/games/horse_race/domain/cards.dart';
@@ -28,7 +29,7 @@ void main() {
         ]),
     });
     final prefs = await SharedPreferences.getInstance();
-    final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
+    final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs), cupEnabledProvider.overrideWithValue(true)]);
     addTearDown(c.dispose);
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;

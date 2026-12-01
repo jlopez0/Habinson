@@ -7,6 +7,7 @@ import '../../../app/app_icons.dart';
 import '../../../app/theme.dart';
 import '../../../core/consequences/consequence_banner.dart';
 import '../../../core/consequences/consequences.dart';
+import '../../../core/consequences/cup_flag.dart';
 import '../../../core/players/player.dart';
 import '../../../core/players/player_widgets.dart';
 import '../../../core/players/players_controller.dart';
@@ -85,17 +86,21 @@ class _RaceResultScreenState extends ConsumerState<RaceResultScreen> {
         if (chosen.length < allInTargetCount(pool.length)) return;
       }
     }
-    final s = settleChips(outcomes, r.allInTargets);
-    // `recordZeros`: quien acertó con All-in y sale sin repartir queda a 0, pero sigue en la Copa.
-    ref.read(sessionProvider.notifier).award(
-      r.roundId,
-      'carrera',
-      {
-        for (final e in s.deltas.entries)
-          if (ids.contains(e.key)) e.key: e.value,
-      },
-      recordZeros: true,
-    );
+    // Con la Copa oculta (D26) no se anota nada en `session.v1`; la ronda se cierra igual
+    // (el reparto de All-in se bloquea) y el resultado por ronda se calcula al pintar.
+    if (ref.read(cupEnabledProvider)) {
+      final s = settleChips(outcomes, r.allInTargets);
+      // `recordZeros`: quien acertó con All-in y sale sin repartir queda a 0, pero sigue en la Copa.
+      ref.read(sessionProvider.notifier).award(
+        r.roundId,
+        'carrera',
+        {
+          for (final e in s.deltas.entries)
+            if (ids.contains(e.key)) e.key: e.value,
+        },
+        recordZeros: true,
+      );
+    }
     ref.read(lastRaceResultProvider.notifier).markSettled();
   }
 
@@ -137,6 +142,7 @@ class _RaceResultScreenState extends ConsumerState<RaceResultScreen> {
     final players = ref.watch(playersProvider);
     final byId = {for (final p in players) p.id: p};
     final mode = ref.watch(settingsProvider.select((s) => s.consequenceMode));
+    final cupOn = ref.watch(cupEnabledProvider);
 
     final known = [
       for (final o in result.outcomes)
@@ -211,6 +217,7 @@ class _RaceResultScreenState extends ConsumerState<RaceResultScreen> {
                               result.allInTargets[o.bet.playerId] ?? const {},
                           locked: result.settled,
                           mode: mode,
+                          cupOn: cupOn,
                           stampDelayMs: 150 * i,
                           onToggle: (target, max) => _toggleTarget(
                             result,
@@ -232,6 +239,7 @@ class _RaceResultScreenState extends ConsumerState<RaceResultScreen> {
                         outcomes: outcomeByPlayer,
                         reasons: reasons,
                         mode: mode,
+                        cupOn: cupOn,
                       ),
                     ],
                     if (winners.isEmpty)
@@ -242,20 +250,22 @@ class _RaceResultScreenState extends ConsumerState<RaceResultScreen> {
                           textAlign: TextAlign.center,
                         ),
                       ),
-                    const SizedBox(height: 16),
-                    Text(
-                      cupNoteText(mode),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: AppColors.textMuted,
-                        fontSize: 13,
+                    if (cupOn) ...[
+                      const SizedBox(height: 16),
+                      Text(
+                        cupNoteText(mode),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: AppColors.textMuted,
+                          fontSize: 13,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    OutlinedButton(
-                      onPressed: () => _leave(() => context.push('/copa')),
-                      child: const Text('Ver Copa'),
-                    ),
+                      const SizedBox(height: 8),
+                      OutlinedButton(
+                        onPressed: () => _leave(() => context.push('/copa')),
+                        child: const Text('Ver Copa'),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -425,6 +435,7 @@ class _WinnerTicket extends StatelessWidget {
     required this.targets,
     required this.locked,
     required this.mode,
+    required this.cupOn,
     required this.onToggle,
     required this.stampDelayMs,
   });
@@ -435,6 +446,7 @@ class _WinnerTicket extends StatelessWidget {
   final Set<String> targets;
   final bool locked;
   final ConsequenceMode mode;
+  final bool cupOn;
   final int stampDelayMs;
   final void Function(Player target, int max) onToggle;
 
@@ -518,7 +530,7 @@ class _WinnerTicket extends StatelessWidget {
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 2),
-                        if (allInCupNote(mode) case final note?)
+                        if (allInCupNote(mode, inCup: cupOn) case final note?)
                           Text(
                             note,
                             style: const TextStyle(
@@ -562,7 +574,8 @@ class _WinnerTicket extends StatelessWidget {
 
 /// Quién paga (o a quién le toca) y por qué, un boleto por jugador con el sello "PAGA" (Fichas) o
 /// "LE TOCA" (Sorbos). Misma lógica que `ConsequenceBanner`, más el motivo. En Sorbos no se
-/// muestra lo que va a la Copa (D19). No hay transferencias entre jugadores.
+/// muestra lo que va a la Copa (D19). Con la Copa oculta (D26) la cantidad va sin "en la
+/// Copa". No hay transferencias entre jugadores.
 class _Payers extends StatelessWidget {
   const _Payers({
     required this.losses,
@@ -570,6 +583,7 @@ class _Payers extends StatelessWidget {
     required this.outcomes,
     required this.reasons,
     required this.mode,
+    required this.cupOn,
   });
 
   final Map<String, int> losses;
@@ -577,6 +591,7 @@ class _Payers extends StatelessWidget {
   final Map<String, BetOutcome> outcomes;
   final Map<String, List<String>> reasons;
   final ConsequenceMode mode;
+  final bool cupOn;
 
   @override
   Widget build(BuildContext context) {
@@ -641,7 +656,10 @@ class _Payers extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              ConsequenceBanner.amountText(loss),
+                              ConsequenceBanner.amountText(
+                                loss,
+                                inCup: cupOn,
+                              ),
                               style: theme.textTheme.titleMedium?.copyWith(
                                 color: raceInk,
                               ),

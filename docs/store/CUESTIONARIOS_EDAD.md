@@ -14,11 +14,11 @@ Leyenda: ✅ confirmado en la fuente oficial · ⚠️ riesgo · ❌ incumple ·
 | iOS (`--dart-define=SORBOS=false`) | No: el selector, el diálogo y los textos de beber no se ven (D15). Los literales siguen en el binario, pero no se puede llegar a ellos | Sí, igual que en Android | 18+ |
 
 Contenido real que se declara (lo he comprobado en `assets/content/es/`):
-- **Atrevido** (unas 143 cartas entre Yo nunca, ¿Qué preferirías?, ¿Quién es más probable?, Retos e Infiltrado): actividad sexual **insinuada** ("acabar en la cama", "momento íntimo", "striptease", "esposas"). No hay nada explícito ni desnudos. Dentro del nivel, casi todas las cartas son de este tipo.
+- **Atrevido** (unas 130 cartas, tras D25, entre Yo nunca, ¿Qué preferirías?, ¿Quién es más probable?, Retos e Infiltrado): actividad sexual **insinuada** ("acabar en la cama", "momento íntimo", "striptease", "esposas"). No hay nada explícito ni desnudos. Dentro del nivel, casi todas las cartas son de este tipo.
 - **Picante** (activo de serie junto a Suave): ligues, ex, cuernos y celos.
 - **Humor grosero leve**: por ejemplo yn132, gases. Sin insultos (lista negra del test).
 - **Azar simulado**: en la Carrera de caballos se apuestan fichas sin valor, de 1 a 9 más el All-in, y es el primer juego de la home.
-- **Concursos**: Trivia, Geografía y el podio de la Copa.
+- **Concursos**: Trivia y Geografía (el podio de la Copa está oculto desde D26).
 - **Alcohol**: solo en el modo Sorbos de Android. El contenido JSON no menciona alcohol (lo vigila la lista negra).
 - Sin red, cuentas, chat, anuncios, compras ni ubicación. Los enlaces se abren en el navegador del sistema y son siempre los mismos (privacidad, soporte y licencias).
 

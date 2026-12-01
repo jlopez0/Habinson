@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:habinson/app/router.dart';
+import 'package:habinson/core/consequences/cup_flag.dart';
 import 'package:habinson/core/help/how_to_play.dart';
 import 'package:habinson/core/settings/onboarding_controller.dart';
 import 'package:habinson/core/storage.dart';
@@ -56,7 +57,7 @@ void main() {
     expect(parseHowToPlay('[1, {"id":"x"}, {"id":"y","titulo":"T","pasos":"mal"}]')['y']!.pasos, isEmpty);
   });
 
-  Future<void> bootAt(WidgetTester tester, String path, {List<Override> overrides = const []}) async {
+  Future<void> bootAt(WidgetTester tester, String path, {List<Override> overrides = const [], bool loadHelp = false}) async {
     SharedPreferences.setMockInitialValues({
       OnboardingController.welcomeKey: true,
       'players.v1': jsonEncode([
@@ -81,7 +82,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    if (overrides.isEmpty) await tester.runAsync(() => c.read(howToPlayProvider.future));
+    if (overrides.isEmpty || loadHelp) await tester.runAsync(() => c.read(howToPlayProvider.future));
     c.read(routerProvider).go(path);
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 5));
   }
@@ -99,8 +100,18 @@ void main() {
   }
 
   testWidgets('la Copa tiene el botón de ayuda', (tester) async {
-    await bootAt(tester, '/copa');
+    await bootAt(tester, '/copa', overrides: [cupEnabledProvider.overrideWithValue(true)], loadHelp: true);
     expect(find.byTooltip('¿Cómo se juega?'), findsOneWidget);
+  });
+
+  testWidgets('con la Copa oculta (D26) /copa redirige al menú y la ayuda no incluye la Copa', (tester) async {
+    await bootAt(tester, '/copa', overrides: [cupEnabledProvider.overrideWithValue(false)], loadHelp: true);
+    expect(find.text('Copa de la noche'), findsNothing);
+    expect(find.text('Habinson'), findsWidgets); // menú
+    final c = ProviderScope.containerOf(tester.element(find.byType(HabinsonApp)));
+    final help = await tester.runAsync(() => c.read(howToPlayProvider.future));
+    expect(help!.containsKey('copa'), isFalse);
+    expect(help.containsKey('carrera'), isTrue);
   });
 
   testWidgets('sin ayuda para el id, el botón no aparece', (tester) async {

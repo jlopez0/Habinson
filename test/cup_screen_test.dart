@@ -10,6 +10,7 @@ import 'package:habinson/app/app_icons.dart';
 import 'package:habinson/app/cup_screen.dart';
 import 'package:habinson/app/home_screen.dart';
 import 'package:habinson/app/mascot.dart';
+import 'package:habinson/core/consequences/cup_flag.dart';
 import 'package:habinson/core/session/session_controller.dart';
 import 'package:habinson/core/session/session_score.dart';
 import 'package:habinson/core/settings/app_feedback.dart';
@@ -55,6 +56,7 @@ Future<_Env> _pump(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       sessionClockProvider.overrideWithValue(() => _now),
+      cupEnabledProvider.overrideWithValue(true),
       shareTextProvider.overrideWithValue((text) async => shared.add(text)),
     ],
   );
