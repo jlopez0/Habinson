@@ -77,6 +77,6 @@ Primera versión de Habinson:
 
 ## Capturas (iOS)
 
-- Sin capturas de la Copa ni del podio de la Copa (D26, oculta). Retirar `capturas/04_copa_podio.png` del juego de iOS.
+- Sin capturas de la Copa ni del podio de la Copa (D26, oculta). `04_copa_podio.png` ya está retirada; en su lugar va `capturas/04_yo_nunca.png` (carta Suave). `01_home.png` está rehecha (Fichas, sin icono de la Copa).
 - Sin cartas del modo +18, sin la palabra "Atrevido" y sin Carrera con apuesta en primer plano (ver "Qué NO mostrar" en `docs/store/CUESTIONARIOS_EDAD.md`).
 - Hacerlas con la build `SORBOS=false`: la bienvenida debe decir "Nadie está obligado a nada".

@@ -92,5 +92,4 @@ Primera versión de Habinson:
 - **Copa de la noche oculta (D26, 01/12/2026):** la ficha no la menciona. Si se reactiva (`kCupEnabled`, ver D26), restaurar la sección "La Copa de la noche", "se restan de la Copa", el marcador en "no recoge datos" y la línea de notas de versión (git: `git log -p docs/store/ficha_es.md`).
 - Con la Copa activa, solo sumaban Carrera de caballos y El Infiltrado (D14, opción C); por eso la descripción no decía que "todos" los juegos cuentan.
 - Capturas (Fase 6): sin cartas del modo +18 ni consecuencias del modo opcional para mayores de edad (COMPLIANCE #6 y #7).
-- **Capturas con la Copa o el podio (D26):** `capturas/04_copa_podio.png` y la home con el icono del trofeo (`01_home.png`, si lo muestra) hay que retirarlas o rehacer. Ver bitácora de `docs/PLAN_PUBLICACION.md`.
-- **Captura `docs/store/capturas/01_home.png` pendiente de rehacer (tarea manual de Javier, emulador):** modo Fichas, sin Sorbos visible y home con el nuevo orden (D14, fase 4). La versión actual es anterior a D14.
+- **Capturas tras D26 (rehechas el 01/12/2026):** `01_home.png` rehecha (Fichas, 4 jugadores de ejemplo, sin icono de la Copa); `04_copa_podio.png` retirada y sustituida por `04_yo_nunca.png` (carta Suave). Revisadas `02`, `05`, `06`, `07` y `08`: sin Copa, Sorbos ni Atrevido.

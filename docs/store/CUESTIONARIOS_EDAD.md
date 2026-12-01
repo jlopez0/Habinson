@@ -189,7 +189,7 @@ Contenido real que se declara (lo he comprobado en `assets/content/es/`):
 - Ni **vasos, copas de bebida, botellas o nombres de bebidas**, ni las palabras "beber", "sorbo", "shot" o "drinking game", tampoco en las palabras clave de Apple.
 - **Carrera con apuesta visible**: ni "COBRA/PAGA", ni "All-in", ni cantidades de fichas en primer plano. ⚠️ `docs/store/capturas/02_carrera_apuesta.png` va en contra de esto: mejor sustituirla por la pista sin apuestas o pasar la Carrera al final del carrusel.
 - Ni "apuesta", "casino" ni "gana" como reclamo. Las fichas "no tienen valor ni se compran" (ya está en la ficha).
-- La primera captura con Infiltrado, Trivia, Geografía o los mazos en Suave, y `01_home.png` rehecha en modo Fichas y sin Sorbos (pendiente de Javier).
+- La primera captura con Infiltrado, Trivia, Geografía o los mazos en Suave, y `01_home.png` rehecha en modo Fichas y sin Sorbos (hecho el 01/12/2026; `04_copa_podio.png` retirada, sustituida por `04_yo_nunca.png`).
 
 ## Qué requiere a Javier o a un profesional
 
@@ -197,7 +197,6 @@ Contenido real que se declara (lo he comprobado en `assets/content/es/`):
   - rellenar los dos cuestionarios en pantalla cotejando cada fila (sobre todo las marcadas ❓);
   - decidir si activa "Restringir el acceso de menores" en Play;
   - poner un correo real para IARC;
-  - rehacer las capturas 01 y 02;
   - pedir que se corrijan las notas para Apple y la ficha de iOS (riesgos 1 y 2).
 - **Profesional:** no hace falta para los cuestionarios. Si Apple rechaza por 4.3(b) o 1.4.3, o IARC asigna algo que no encaja, consultar antes de recurrir o reenviar.
 
