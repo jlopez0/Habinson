@@ -81,15 +81,15 @@
     { "id": "rt_078", "nivel": "picante", "texto": "Haz de celestino: di qué dos personas del grupo harían buena pareja y por qué" },
     { "id": "rt_079", "nivel": "atrevido", "texto": "Susurra al oído de la persona de tu izquierda algo que te parezca atractivo de ella, si le parece bien; si no, díselo en voz alta" },
     { "id": "rt_080", "nivel": "atrevido", "texto": "Dedica tu mirada más seductora durante cinco segundos a quien elija el grupo, si le parece bien" },
-    { "id": "rt_081", "nivel": "atrevido", "texto": "Describe tu cita perfecta de principio a fin, con todo el misterio que quieras" },
+    { "id": "rt_081", "nivel": "picante", "texto": "Describe tu cita perfecta de principio a fin, con todo el misterio que quieras" },
     { "id": "rt_082", "nivel": "atrevido", "texto": "Cuenta el sitio más raro donde has tenido un momento íntimo, sin dar detalles" },
     { "id": "rt_083", "nivel": "atrevido", "texto": "Lee con voz sensual una nota o lista del móvil que tú elijas" },
     { "id": "rt_084", "nivel": "atrevido", "texto": "Haz un baile sensual de diez segundos con la canción que elija el grupo" },
     { "id": "rt_085", "nivel": "atrevido", "texto": "Cuenta la situación más subida de tono que hayas vivido, sin nombres ni detalles" },
-    { "id": "rt_086", "nivel": "atrevido", "texto": "Di qué persona del grupo crees que besa mejor" },
+    { "id": "rt_086", "nivel": "picante", "texto": "Di qué persona del grupo crees que besa mejor" },
     { "id": "rt_087", "nivel": "atrevido", "texto": "Da un masaje de hombros de treinta segundos a quien elijas, si le apetece" },
     { "id": "rt_088", "nivel": "atrevido", "texto": "Describe en tres palabras cómo eres en la intimidad" },
-    { "id": "rt_089", "nivel": "atrevido", "texto": "Invita a alguien del grupo a un baile lento de treinta segundos; si no quiere, baila con un cojín" },
+    { "id": "rt_089", "nivel": "picante", "texto": "Invita a alguien del grupo a un baile lento de treinta segundos; si no quiere, baila con un cojín" },
     { "id": "rt_090", "nivel": "atrevido", "texto": "Confiesa cuál es la canción que pondrías para crear ambiente en un momento íntimo" }
   ]
 }

@@ -299,7 +299,7 @@ void main() {
     final qp043 = cartas.firstWhere((c) => c['id'] == 'qp043');
     expect(qp043['a'], 'Besar a alguien de este grupo');
     expect(qp043['b'], 'Confesar a quién de aquí besarías');
-    expect(qp043['nivel'], 'atrevido');
+    expect(qp043['nivel'], 'picante');
   });
 
   test('¿Qué preferirías?: 120 cartas o más (3.6)', () {

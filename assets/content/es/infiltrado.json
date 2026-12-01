@@ -169,10 +169,13 @@
     { "id": "inf_166", "nivel": "picante", "categoria": "Amor y ligue", "palabra": "San Valentín" },
     { "id": "inf_167", "nivel": "picante", "categoria": "Amor y ligue", "palabra": "Flechazo" },
     { "id": "inf_168", "nivel": "picante", "categoria": "Amor y ligue", "palabra": "Carta de amor" },
-    { "id": "inf_169", "nivel": "atrevido", "categoria": "Subido de tono", "palabra": "Jacuzzi" },
+    { "id": "inf_169", "nivel": "picante", "categoria": "Amor y ligue", "palabra": "Jacuzzi" },
     { "id": "inf_170", "nivel": "atrevido", "categoria": "Subido de tono", "palabra": "Lencería" },
-    { "id": "inf_171", "nivel": "atrevido", "categoria": "Subido de tono", "palabra": "Masaje" },
+    { "id": "inf_171", "nivel": "picante", "categoria": "Amor y ligue", "palabra": "Masaje" },
     { "id": "inf_172", "nivel": "atrevido", "categoria": "Subido de tono", "palabra": "Motel" },
-    { "id": "inf_173", "nivel": "atrevido", "categoria": "Subido de tono", "palabra": "Velas aromáticas" }
+    { "id": "inf_173", "nivel": "picante", "categoria": "Amor y ligue", "palabra": "Velas aromáticas" },
+    { "id": "inf_174", "nivel": "atrevido", "categoria": "Subido de tono", "palabra": "Liguero" },
+    { "id": "inf_175", "nivel": "atrevido", "categoria": "Subido de tono", "palabra": "Chupetón" },
+    { "id": "inf_176", "nivel": "atrevido", "categoria": "Subido de tono", "palabra": "Picardías" }
   ]
 }

@@ -24,7 +24,7 @@ Hecho de código que importa para leer esta auditoría (verificado en `lib/`):
 | `abecedario.json` | — | — | — | 716 entradas | Búsqueda de términos sensibles |
 | `geografia/paises.json` + 4 mapas | — | — | — | — | Muestreo: solo nombres, capitales, población y polígonos |
 
-Total revisado a mano: **201 Picante** y **143 Atrevido**.
+Total revisado a mano: **201 Picante** y **143 Atrevido** (tras D25, 2026-12-01: **217 Picante** y **130 Atrevido**).
 
 Resultado:
 - **No hay nada explícito.** No aparecen genitales, desnudos gráficos, actos descritos, alcohol, drogas ni insultos. La lista negra funciona.
@@ -100,6 +100,8 @@ Búsqueda extra de alcohol y drogas fuera de la lista negra (copa, cóctel, lico
 
 ### 3.2 Atrevido que en realidad es Picante (sin carga sexual)
 
+**Aplicada (2026-12-01, D25).** Los 13 de los mazos pasan a Picante. Jacuzzi, Masaje y Velas aromáticas pasan a "Amor y ligue" (Picante) y "Subido de tono" suma Liguero (inf_174), Chupetón (inf_175) y Picardías (inf_176). yn066 y yn275 se quedan en Picante tal cual.
+
 | id | Texto | Propuesta |
 |---|---|---|
 | qp039 | Un rollo con tu crush imposible / Una relación estable… | Picante |
@@ -125,8 +127,8 @@ La propuesta de `docs/store/cuestionarios.md` se sostiene. Matices de esta audit
 
 | Tema | IARC (Google Play) | Apple (App Store Connect) | Motivo |
 |---|---|---|---|
-| Referencias sexuales | **Sí: insinuaciones o referencias sexuales, sin desnudos ni actos explícitos** | Contenido sexual o desnudez: **Poco frecuente**. Explícito: **Ninguno** | 143 elementos Atrevido sugerentes, tras +18. Ninguno es explícito |
-| Temas maduros o sugerentes | (dentro de sexualidad y humor) | **Poco frecuente**. ❓ Valorar **Frecuente**: Picante (201 elementos: ligues, cuernos, ex) está **activo por defecto** y se ve sin +18 | La frecuencia la decide el volumen visible por defecto, no solo Atrevido |
+| Referencias sexuales | **Sí: insinuaciones o referencias sexuales, sin desnudos ni actos explícitos** | Contenido sexual o desnudez: **Poco frecuente**. Explícito: **Ninguno** | 130 elementos Atrevido sugerentes (143 antes de D25), tras +18. Ninguno es explícito |
+| Temas maduros o sugerentes | (dentro de sexualidad y humor) | **Poco frecuente**. ❓ Valorar **Frecuente**: Picante (217 elementos tras D25: ligues, cuernos, ex) está **activo por defecto** y se ve sin +18 | La frecuencia la decide el volumen visible por defecto, no solo Atrevido |
 | Humor grosero o sugerente | **Sí**, si el formulario lo pregunta aparte | Palabrotas o humor grosero: **Poco frecuente** | Humor pícaro sin insultos (la lista negra lo garantiza) |
 | Lenguaje soez | No | (incluido arriba) | No hay insultos ni palabrotas |
 | Alcohol | **Sí** (referencia y uso, por el modo Sorbos de Android). Los JSON de contenido **no** contienen alcohol | Alcohol, tabaco o drogas: **Poco frecuente** en Android/universal. En la build de iOS con `SORBOS=false` ❓ se podría responder Ninguno, pero los literales siguen en el binario (`COMPLIANCE.md`, D15). Decisión de Javier | Lo que hace declarar alcohol es la mecánica, no el contenido |

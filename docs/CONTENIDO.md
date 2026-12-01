@@ -31,23 +31,23 @@ Lo validan `test/content_test.dart` y `test/extra_content_test.dart` (leen el JS
 
 Cifras (suave · picante · atrevido):
 - Yo nunca: 100 · 99 · 78 (277).
-- ¿Qué preferirías?: 65 · 33 · 22 (120).
-- ¿Quién es más probable?: 64 · 40 · 24 (128). Mínimo del test: 120 y 50 en Suave.
+- ¿Qué preferirías?: 65 · 39 · 16 (120).
+- ¿Quién es más probable?: 64 · 44 · 20 (128). Mínimo del test: 120 y 50 en Suave.
 
 ## Retos: `retos.json`
 
 `{ "id": "rt_001", "nivel": "suave", "texto": "Imita a alguien del grupo hasta que adivinen quién es" }`
 
 - `id`: `rt_` + 3 cifras. Siguiente libre: `rt_091`.
-- Cifras: 58 · 20 · 12 (90). Mínimo del test: 80 y 40 en Suave.
+- Cifras: 58 · 23 · 9 (90). Mínimo del test: 80 y 40 en Suave.
 - Además de la lista negra común, sin riesgo físico, sin comer ni beber nada y sin humillar (lista propia en `extra_content_test.dart`).
 
 ## El Infiltrado: `infiltrado.json`
 
 `{ "id": "inf_001", "nivel": "suave", "categoria": "Comida", "palabra": "Paella" }`
 
-- `id`: `inf_` + 3 cifras. Siguiente libre: `inf_174`.
-- Cifras: 160 · 8 · 5 (173). Suave en 13 categorías (~12 palabras cada una); Picante = "Amor y ligue", Atrevido = "Subido de tono". Mínimo del test: 150 en Suave y 10 categorías.
+- `id`: `inf_` + 3 cifras. Siguiente libre: `inf_177`.
+- Cifras: 160 · 11 · 5 (176). Suave en 13 categorías (~12 palabras cada una); Picante = "Amor y ligue", Atrevido = "Subido de tono". Mínimo del test: 150 en Suave y 10 categorías.
 - Palabras sin repetir; solo campos de texto.
 
 ## Trivia: `trivia.json`

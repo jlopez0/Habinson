@@ -111,7 +111,7 @@
     { "id": "qmp_108", "nivel": "atrevido", "texto": "tenga un rollo con alguien de este grupo" },
     { "id": "qmp_109", "nivel": "atrevido", "texto": "le haya hecho un baile sensual a alguien" },
     { "id": "qmp_110", "nivel": "atrevido", "texto": "acabe la noche con alguien a quien acaba de conocer" },
-    { "id": "qmp_111", "nivel": "atrevido", "texto": "tenga una carpeta oculta en el móvil" },
+    { "id": "qmp_111", "nivel": "picante", "texto": "tenga una carpeta oculta en el móvil" },
     { "id": "qmp_112", "nivel": "atrevido", "texto": "tenga una cita que acabe en el desayuno del día siguiente" },
     { "id": "qmp_113", "nivel": "atrevido", "texto": "sea el más atrevido en la intimidad" },
     { "id": "qmp_114", "nivel": "atrevido", "texto": "guarde lencería para ocasiones especiales" },
@@ -120,14 +120,14 @@
     { "id": "qmp_117", "nivel": "atrevido", "texto": "repita con un ex solo por una noche" },
     { "id": "qmp_118", "nivel": "atrevido", "texto": "tenga más experiencia de la que aparenta" },
     { "id": "qmp_119", "nivel": "atrevido", "texto": "haga una videollamada subida de tono" },
-    { "id": "qmp_120", "nivel": "atrevido", "texto": "ligue con dos personas en la misma noche" },
+    { "id": "qmp_120", "nivel": "picante", "texto": "ligue con dos personas en la misma noche" },
     { "id": "qmp_121", "nivel": "atrevido", "texto": "tenga una lista de deseos para la intimidad" },
     { "id": "qmp_122", "nivel": "atrevido", "texto": "se quede encerrado en un probador con alguien" },
     { "id": "qmp_123", "nivel": "atrevido", "texto": "tenga un momento apasionado en un coche" },
     { "id": "qmp_124", "nivel": "atrevido", "texto": "tenga un rollo de una noche en vacaciones" },
     { "id": "qmp_125", "nivel": "atrevido", "texto": "mande un mensaje subido de tono al grupo equivocado" },
-    { "id": "qmp_126", "nivel": "atrevido", "texto": "tenga planes con alguien después de esta fiesta" },
+    { "id": "qmp_126", "nivel": "picante", "texto": "tenga planes con alguien después de esta fiesta" },
     { "id": "qmp_127", "nivel": "atrevido", "texto": "sea más apasionado de lo que parece" },
-    { "id": "qmp_128", "nivel": "atrevido", "texto": "dé el primer paso sin pensárselo dos veces" }
+    { "id": "qmp_128", "nivel": "picante", "texto": "dé el primer paso sin pensárselo dos veces" }
   ]
 }
