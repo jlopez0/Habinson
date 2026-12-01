@@ -63,3 +63,6 @@ Paddock-ipa_version_for_stores/
 Paddock-ipa_version_for_stores.zip
 Habinson-ipa_version_for_stores/
 Habinson-ipa_version_for_stores.zip
+
+# Worktrees de los subagentes de Claude Code
+.claude/worktrees/

@@ -1,7 +1,8 @@
 ---
 name: juego-flutter
 description: Implementa juegos y mecánicas nuevas en Habinson (Infiltrado, ¿Quién es más probable?, Patata caliente, la Copa, sistema de fichas) siguiendo el patrón GameModule. Úsalo para código de juegos en lib/games o lib/core.
-disallowedTools: Agent
+# Lista explícita: sin ella hereda todos los conectores MCP (~44k tokens extra por turno).
+tools: Read, Edit, Write, Grep, Glob, Bash, PowerShell, Skill, Monitor, TaskStop
 # Depende del plugin habin (habin@habin-agents): sin él, esta skill no se precarga.
 skills:
   - habin:verification-before-completion
