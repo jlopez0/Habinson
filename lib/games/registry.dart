@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/consequences/consequences.dart';
+import 'cifras/cifras_module.dart';
 import 'game_module.dart';
 import 'geography/geography_module.dart';
 import 'horse_race/horse_race_module.dart';
@@ -48,6 +49,7 @@ const List<GameModule> gameModules = [
   AbecedarioModule(),
   TriviaModule(),
   GeographyModule(),
+  CifrasModule(),
 ];
 
 /// Juegos que se ofrecen con el modo de consecuencias [mode], en el mismo orden. Con Retos

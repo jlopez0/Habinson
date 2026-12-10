@@ -117,5 +117,18 @@
       "Pasadas 12 horas, la Copa os ofrece empezar otra noche. También podéis tocar «Nueva noche» cuando queráis."
     ],
     "consejo": "Al terminar una carrera o una votación, toca «Ver Copa» para ver quién manda."
+  },
+  {
+    "id": "cifras",
+    "titulo": "¿Cómo se juega a Cifras Locas?",
+    "pasos": [
+      "Cada carta esconde una cifra real: una población, un récord, una altura. Se muestra con la fecha del dato.",
+      "Elegid la mecánica. En A ojo cada uno apunta su cifra en secreto; en Más o menos se vota contra una referencia; en El farol, el Sabio ve el valor y enseña la verdad o se marca un farol.",
+      "Pasad el móvil para responder. Nadie ve la respuesta de los demás hasta que se revela el valor real.",
+      "Al revelar, gana quien más se acerca. Quien la clava lo celebra.",
+      "El modo elegido decide qué se juega: fichas, retos o lo que toque. Nadie está obligado a nada.",
+      "Con dos personas o con pocas cartas, la partida es corta: ajustad las rondas antes de empezar."
+    ],
+    "consejo": "Si no os fiáis de la cifra, mirad su fecha: está en la carta."
   }
 ]
