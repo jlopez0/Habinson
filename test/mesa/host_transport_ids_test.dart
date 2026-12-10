@@ -13,7 +13,6 @@ import 'package:habinson/games/cifras/domain/cifras_table.dart';
 
 CifraItem _item(int i) => CifraItem(
       id: 'cf_${(i + 1).toString().padLeft(4, '0')}',
-      nivel: CifraNivel.suave,
       categoria: 'Geografia',
       pregunta: 'Cuanto es el dato $i?',
       valor: 7000000.0 + i * 1000 + 321,

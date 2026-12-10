@@ -40,9 +40,8 @@ const _names = ['Ana', 'Luis', 'Eva'];
 
 /// Cartas de prueba: todas en escala log, con valores entre 7.000.321 y
 /// 7.019.321 (así "7 millones" siempre clava y "1" siempre es lo más lejano).
-CifraItem _item(int i) => CifraItem(
+CifraItem _item(int i, {bool estable = false}) => CifraItem(
   id: 'cf_${(i + 1).toString().padLeft(4, '0')}',
-  nivel: CifraNivel.suave,
   categoria: 'Geografía',
   pregunta: '¿Cuánto es el dato $i?',
   valor: 7000000.0 + i * 1000 + 321,
@@ -50,6 +49,7 @@ CifraItem _item(int i) => CifraItem(
   escala: CifraEscala.log,
   decimales: 0,
   fechaDato: '2024',
+  estable: estable,
   volatil: CifraVolatil.fijo,
   fuente: 'Fuente de prueba $i',
   url: 'https://example.org/$i',
@@ -428,6 +428,16 @@ void main() {
   });
 
   group('A viva voz', () {
+    testWidgets('carta estable: dice "Dato estable" y no la fecha', (tester) async {
+      await _pump(tester, items: [for (var i = 0; i < 20; i++) _item(i, estable: true)]);
+      await _tapText(tester, CifrasTexts.aVivaVoz);
+      await _tapText(tester, CifrasTexts.empezar);
+      expect(find.text(CifrasTexts.datoEstable), findsOneWidget);
+      expect(find.textContaining('Dato de'), findsNothing);
+      await _tapText(tester, CifrasTexts.revelarValor);
+      expect(find.textContaining('Dato de'), findsNothing);
+    });
+
     for (final modo in ConsequenceMode.values) {
       for (final pt in _pantallas) {
         testWidgets('${modo.name}, ${pt.nombre}: A ojo sin teclear', (tester) async {

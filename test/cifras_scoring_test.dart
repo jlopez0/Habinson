@@ -13,7 +13,6 @@ CifraItem _item({
   int decimales = 0,
 }) => CifraItem(
   id: 'cf_0001',
-  nivel: CifraNivel.suave,
   categoria: 'Geografía',
   pregunta: '¿Cuántos?',
   valor: valor,

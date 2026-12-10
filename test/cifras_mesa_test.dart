@@ -54,9 +54,8 @@ final _now = DateTime(2026, 12, 9, 22);
 
 /// Cartas de prueba en escala log con valores entre 7.000.321 y 7.019.321: "7
 /// millones" siempre clava, "5 millones" queda en medio y "1 millón" es lo más lejano.
-CifraItem _item(int i) => CifraItem(
+CifraItem _item(int i, {bool estable = false}) => CifraItem(
   id: 'cf_${(i + 1).toString().padLeft(4, '0')}',
-  nivel: CifraNivel.suave,
   categoria: 'Geografía',
   pregunta: '¿Cuánto es el dato $i?',
   valor: 7000000.0 + i * 1000 + 321,
@@ -64,6 +63,7 @@ CifraItem _item(int i) => CifraItem(
   escala: CifraEscala.log,
   decimales: 0,
   fechaDato: '2024',
+  estable: estable,
   volatil: CifraVolatil.fijo,
   fuente: 'Fuente de prueba $i',
   url: 'https://example.org/$i',
@@ -389,6 +389,15 @@ void main() {
     expect(eva.estado, isA<MesaSala>());
     expect(find.text(MesaTexts.salaTitulo), findsWidgets);
   }
+
+  testWidgets('carta estable: el móvil de la mesa dice "Dato estable"', (tester) async {
+    mazo = [_item(0, estable: true), _item(1, estable: true)];
+    final m = await mesa(tester);
+    await empezar(tester, m[0], pantalla: _normal);
+    await montar(tester, m[0], pantalla: _normal);
+    expect(find.text(CifrasTexts.datoEstable), findsOneWidget);
+    expect(find.textContaining('Dato de'), findsNothing);
+  });
 
   for (final p in [_normal, _grande]) {
     testWidgets('M1: partida completa por widgets con tres móviles (${p.nombre})', (tester) async {

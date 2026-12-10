@@ -96,7 +96,7 @@ class CifrasNoPartida extends StatelessWidget {
   );
 }
 
-/// La carta de la ronda: categoría, "Dato de {fecha}" y pregunta. Nunca lleva
+/// La carta de la ronda: categoría, "Dato de {fecha}" (o "Dato estable") y pregunta. Nunca lleva
 /// el valor.
 class CifraCarta extends StatelessWidget {
   const CifraCarta({
@@ -104,11 +104,13 @@ class CifraCarta extends StatelessWidget {
     required this.categoria,
     required this.pregunta,
     required this.fechaDato,
+    this.estable = false,
   });
 
   final String categoria;
   final String pregunta;
   final String fechaDato;
+  final bool estable;
 
   @override
   Widget build(BuildContext context) {
@@ -132,7 +134,7 @@ class CifraCarta extends StatelessWidget {
                 ),
               ),
               Text(
-                CifrasTexts.datoDe(fechaDato),
+                estable ? CifrasTexts.datoEstable : CifrasTexts.datoDe(fechaDato),
                 style: const TextStyle(
                   color: GameColors.inkMuted,
                   fontWeight: FontWeight.w600,

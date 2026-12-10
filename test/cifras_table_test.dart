@@ -22,7 +22,6 @@ CifraItem _item(int i) {
   final lineal = i.isOdd;
   return CifraItem(
     id: 'cf_${(i + 1).toString().padLeft(4, '0')}',
-    nivel: CifraNivel.suave,
     categoria: 'Geografía',
     pregunta: '¿Cuánto es el dato $i?',
     valor: lineal ? 1900.0 + i * 5 : 7000000.0 + i * 1000 + 321,
@@ -37,6 +36,23 @@ CifraItem _item(int i) {
     verificadoEl: DateTime(2026, 12, 2),
   );
 }
+
+CifraItem _conEstable(CifraItem i) => CifraItem(
+  id: i.id,
+  categoria: i.categoria,
+  pregunta: i.pregunta,
+  valor: i.valor,
+  unidad: i.unidad,
+  escala: i.escala,
+  decimales: i.decimales,
+  fechaDato: i.fechaDato,
+  estable: true,
+  volatil: i.volatil,
+  fuente: i.fuente,
+  url: i.url,
+  verificado: i.verificado,
+  verificadoEl: i.verificadoEl,
+);
 
 List<CifraItem> _deck(int n) => [for (var i = 0; i < n; i++) _item(i)];
 
@@ -290,6 +306,23 @@ void main() {
       expect(c.escala, s.item.escala);
       expect(c.decimales, s.item.decimales);
       expect(c.fechaDato, s.item.fechaDato);
+      expect(c.estable, isFalse);
+    });
+
+    test('la carta lleva estable y sobrevive a la ida y vuelta de la vista', () {
+      final items = [for (final i in _deck(20)) _conEstable(i)];
+      final s = _t.start(
+        CifrasConfig(mecanica: CifrasMecanica.aOjo, items: items).toTableConfig(),
+        _seats(3),
+        Random(1),
+      );
+      final v = _t.viewFor(s, 'a');
+      expect(v.carta.estable, isTrue);
+      final r = _t.viewFromJson(jsonDecode(jsonEncode(_t.viewToJson(v))));
+      expect(r.carta.estable, isTrue);
+      // El estado completo (con los items) tambien conserva el campo.
+      final copia = CifrasState.fromJson(jsonDecode(jsonEncode(s.toJson())));
+      expect(copia.item.estable, isTrue);
     });
   });
 

@@ -88,11 +88,12 @@ Las preguntas están redactadas para la app; las cifras son hechos tomados de la
 - **Banco Mundial, Indicadores del Desarrollo Mundial (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)**: `cf_0001` a `cf_0004`, `cf_0014`, `cf_0019`, `cf_0020` y `cf_0028`. Datos de https://data.worldbank.org, actualizados el 2026-11-11 en la consulta. Se han adaptado (redondeo y redacción de la pregunta).
 - Se citan sin licencia de atribución específica: NASA, NIST, MedlinePlus (NLM), OMS, Eurostat, BOE, Congreso de los Diputados y Academia de Hollywood.
 - **Guinness World Records** (`cf_0005`, `cf_0006`, `cf_0015`, `cf_0016`, `cf_0024` a `cf_0026`): retirados en D32 (sin verificar); sus ids no se reutilizan.
+- **Cartas de año histórico** (`cf_0007`, `cf_0008`, `cf_0054`, `cf_0055`, `cf_0056`: Apolo 11, Constitución de 1978 y tres de Wikidata): retiradas por decisión de diseño en D33 (las fechas históricas no gustan en este juego, no por problemas de fuente); sus ids no se reutilizan.
 
 ### Ampliación A4 (`cf_0031` a `cf_0067`, consultadas el 2026-12-10)
 Cada cifra se leyó en la fuente el 2026-12-10 (API o página oficial); la `nota` de cada carta guarda el valor exacto y la fecha de actualización de la fuente.
 - **Banco Mundial** (CC BY 4.0): `cf_0031` a `cf_0037` (actualizado el 2026-11-11). Con estas, 15 datos del Banco Mundial (tope de D30).
-- **Wikidata** (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/): `cf_0048` a `cf_0062` (15 datos, tope de D30). Se usa el valor preferente o, si no hay, el único con referencia.
+- **Wikidata** (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/): `cf_0048` a `cf_0062` (15 datos, tope de D30; `cf_0054` a `cf_0056` retiradas en D33). Se usa el valor preferente o, si no hay, el único con referencia.
 - **Eurostat** (CC BY 4.0, política de reutilización de la Comisión Europea, Decisión 2011/833/UE): `cf_0066` (`nrg_ind_ren`) y `cf_0067` (`demo_pjanind`).
 - **NASA, NSSDCA Planetary Fact Sheets** (obra del gobierno de EE. UU., dominio público): `cf_0038` a `cf_0044`.
 - **NOAA Global Monitoring Laboratory**, CO₂ anual de Mauna Loa (dominio público; la NOAA pide citarlo): `cf_0045` y `cf_0046`.

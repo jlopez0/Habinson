@@ -139,7 +139,12 @@ class CifrasSeatPagina extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 CifraCarta _carta(CifraCartaView c) =>
-    CifraCarta(categoria: c.categoria, pregunta: c.pregunta, fechaDato: c.fechaDato);
+    CifraCarta(
+      categoria: c.categoria,
+      pregunta: c.pregunta,
+      fechaDato: c.fechaDato,
+      estable: c.estable,
+    );
 
 /// Dos botones grandes, uno encima del otro (caben con letra grande).
 class _Opciones extends StatelessWidget {
@@ -531,7 +536,6 @@ CifraItem _itemDeVista(CifrasView v, double valor) {
   final c = v.carta;
   return CifraItem(
     id: c.id,
-    nivel: CifraNivel.suave,
     categoria: c.categoria,
     pregunta: c.pregunta,
     valor: valor,
@@ -539,6 +543,7 @@ CifraItem _itemDeVista(CifrasView v, double valor) {
     escala: c.escala,
     decimales: c.decimales,
     fechaDato: c.fechaDato,
+    estable: c.estable,
     volatil: CifraVolatil.fijo,
     fuente: c.fuente,
     url: '',

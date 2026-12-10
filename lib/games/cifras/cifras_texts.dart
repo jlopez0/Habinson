@@ -114,6 +114,7 @@ abstract final class CifrasTexts {
 
   static String tituloRonda(int n) => 'Ronda $n';
 
+  static const datoEstable = 'Dato estable';
   static String datoDe(String fechaDato) => 'Dato de ${fechaLegible(fechaDato)}';
 
   static const referenciaTitulo = 'Referencia';

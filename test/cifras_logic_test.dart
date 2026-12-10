@@ -15,7 +15,6 @@ const _ids = ['a', 'b', 'c', 'd', 'e', 'f'];
 
 CifraItem _item(int i, {bool lineal = false}) => CifraItem(
   id: 'cf_${(i + 1).toString().padLeft(4, '0')}',
-  nivel: CifraNivel.suave,
   categoria: 'Geografía',
   pregunta: '¿Cuánto es el dato $i?',
   valor: lineal ? 1900.0 + i * 5 : 7000000.0 + i * 1000 + 321,

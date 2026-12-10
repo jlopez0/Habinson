@@ -359,6 +359,7 @@ class CifraCartaView {
     required this.escala,
     required this.decimales,
     required this.fechaDato,
+    required this.estable,
     required this.fuente,
   });
 
@@ -370,6 +371,7 @@ class CifraCartaView {
     escala: i.escala,
     decimales: i.decimales,
     fechaDato: i.fechaDato,
+    estable: i.estable,
     fuente: i.fuente,
   );
 
@@ -381,6 +383,7 @@ class CifraCartaView {
     escala: _enumJson(CifraEscala.values, j['escala']),
     decimales: j['decimales'] as int,
     fechaDato: j['fechaDato'] as String,
+    estable: j['estable'] as bool? ?? false,
     fuente: j['fuente'] as String,
   );
 
@@ -391,6 +394,9 @@ class CifraCartaView {
   final CifraEscala escala;
   final int decimales;
   final String fechaDato;
+
+  /// Dato atemporal: se enseña "Dato estable" en lugar de la fecha.
+  final bool estable;
   final String fuente;
 
   Map<String, Object?> toJson() => {
@@ -401,6 +407,7 @@ class CifraCartaView {
     'escala': escala.name,
     'decimales': decimales,
     'fechaDato': fechaDato,
+    'estable': estable,
     'fuente': fuente,
   };
 }
@@ -973,7 +980,6 @@ Map<SeatId, T> _mapaEnum<T extends Enum>(List<T> valores, Object? j) => {
 
 Map<String, Object?> _itemToJson(CifraItem i) => {
   'id': i.id,
-  'nivel': i.nivel.name,
   'categoria': i.categoria,
   'pregunta': i.pregunta,
   'valor': i.valor,
@@ -981,6 +987,7 @@ Map<String, Object?> _itemToJson(CifraItem i) => {
   'escala': i.escala.name,
   'decimales': i.decimales,
   'fechaDato': i.fechaDato,
+  'estable': i.estable,
   'volatil': i.volatil.name,
   'fuente': i.fuente,
   'url': i.url,
@@ -992,7 +999,6 @@ Map<String, Object?> _itemToJson(CifraItem i) => {
 
 CifraItem _itemFromJson(Map<String, dynamic> j) => CifraItem(
   id: j['id'] as String,
-  nivel: _enumJson(CifraNivel.values, j['nivel']),
   categoria: j['categoria'] as String,
   pregunta: j['pregunta'] as String,
   valor: (j['valor'] as num).toDouble(),
@@ -1000,6 +1006,7 @@ CifraItem _itemFromJson(Map<String, dynamic> j) => CifraItem(
   escala: _enumJson(CifraEscala.values, j['escala']),
   decimales: j['decimales'] as int,
   fechaDato: j['fechaDato'] as String,
+  estable: j['estable'] as bool? ?? false,
   volatil: _enumJson(CifraVolatil.values, j['volatil']),
   fuente: j['fuente'] as String,
   url: j['url'] as String,

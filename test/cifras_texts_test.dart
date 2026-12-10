@@ -23,6 +23,10 @@ void main() {
     test('"Dato de ..." usa la fecha legible', () {
       expect(CifrasTexts.datoDe('2024-03'), 'Dato de marzo de 2024');
     });
+
+    test('"Dato estable" para las cartas atemporales', () {
+      expect(CifrasTexts.datoEstable, 'Dato estable');
+    });
   });
 
   group('cifraConUnidad', () {

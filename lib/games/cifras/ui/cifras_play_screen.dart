@@ -148,6 +148,7 @@ CifraCarta _carta(CifraCartaView c) => CifraCarta(
   categoria: c.categoria,
   pregunta: c.pregunta,
   fechaDato: c.fechaDato,
+  estable: c.estable,
 );
 
 class _RespuestaAOjo extends StatelessWidget {
@@ -578,6 +579,7 @@ class _Rapida extends ConsumerWidget {
       categoria: item.categoria,
       pregunta: item.pregunta,
       fechaDato: item.fechaDato,
+      estable: item.estable,
     );
     final esMasMenos = r.mecanica == CifrasMecanica.masMenos;
     final referencia = esMasMenos && r.referencia != null

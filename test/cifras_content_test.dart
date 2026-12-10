@@ -21,7 +21,6 @@ import 'content_test.dart'
 /// Un item valido en crudo; cada test cambia solo lo que prueba.
 Map<String, dynamic> item([Map<String, dynamic> cambios = const {}]) => {
       'id': 'cf_0001',
-      'nivel': 'suave',
       'categoria': 'Geografía',
       'pregunta': '¿Cuántos habitantes tenía Filipinas en el censo de 2024?',
       'valor': 112729484,
@@ -56,12 +55,11 @@ void main() {
   group('parseCifras', () {
     test('lee todos los campos de un item', () {
       final deck = parseCifras(raw([
-        item({'grupo': 'poblacion', 'decimales': 2, 'escala': 'lineal', 'volatil': 'vivo', 'nivel': 'picante'}),
+        item({'grupo': 'poblacion', 'decimales': 2, 'escala': 'lineal', 'volatil': 'vivo'}),
       ]));
       expect(deck.items, hasLength(1));
       final c = deck.items.single;
       expect(c.id, 'cf_0001');
-      expect(c.nivel, CifraNivel.picante);
       expect(c.categoria, 'Geografía');
       expect(c.pregunta, startsWith('¿Cuántos habitantes'));
       expect(c.valor, 112729484.0);
@@ -76,6 +74,17 @@ void main() {
       expect(c.verificadoEl, DateTime(2026, 12, 10));
       expect(c.grupo, 'poblacion');
       expect(c.nota, 'interno');
+    });
+
+    test('estable es opcional, vale false por defecto y se lee si es true', () {
+      expect(parseCifras(raw([item()])).items.single.estable, isFalse);
+      expect(parseCifras(raw([item({'estable': null})])).items.single.estable, isFalse);
+      expect(parseCifras(raw([item({'estable': false})])).items.single.estable, isFalse);
+      expect(parseCifras(raw([item({'estable': true})])).items.single.estable, isTrue);
+    });
+
+    test('estable no quita la obligacion de fecha_dato', () {
+      expect(() => parseCifras(raw([sin('fecha_dato')..['estable'] = true])), rechazaCon('fecha_dato'));
     });
 
     test('acepta valor decimal, grupo y nota ausentes o nulos', () {
@@ -118,7 +127,7 @@ void main() {
       expect(() => deck.items.add(deck.items.first), throwsUnsupportedError);
     });
 
-    test('acepta las diez categorias y los dos niveles', () {
+    test('acepta las diez categorias', () {
       const categorias = [
         'Geografía', 'Deporte', 'Historia', 'Ciencia', 'Cuerpo humano', //
         'Animales', 'Comida', 'Dinero', 'Cultura pop', 'Récords',
@@ -129,7 +138,6 @@ void main() {
           item({
             'id': 'cf_${(i + 1).toString().padLeft(4, '0')}',
             'categoria': categorias[i],
-            'nivel': i.isEven ? 'suave' : 'picante',
           }),
       ]));
       expect(deck.items.map((c) => c.categoria), categorias);
@@ -180,8 +188,7 @@ void main() {
       'valor negativo': item({'valor': -5}),
       'valor que no es numero': item({'valor': '112'}),
       'valor nulo': item({'valor': null}),
-      'nivel atrevido': item({'nivel': 'atrevido'}),
-      'nivel desconocido': item({'nivel': 'dificil'}),
+      'estable que no es bool': item({'estable': 'si'}),
       'categoria fuera de lista': item({'categoria': 'Otros'}),
       'categoria en minusculas': item({'categoria': 'geografía'}),
       'escala fuera de lista': item({'escala': 'cuadrada'}),
@@ -218,7 +225,7 @@ void main() {
 
     test('rechaza un campo obligatorio ausente y lo nombra', () {
       for (final campo in [
-        'id', 'nivel', 'categoria', 'pregunta', 'valor', 'unidad', 'escala', //
+        'id', 'categoria', 'pregunta', 'valor', 'unidad', 'escala', //
         'decimales', 'fecha_dato', 'volatil', 'fuente', 'url', 'verificado',
       ]) {
         expect(() => parseCifras(raw([sin(campo)])), rechazaCon(campo), reason: campo);
@@ -301,6 +308,25 @@ void main() {
       for (final c in todos().where((c) => c['volatil'] == 'anual')) {
         final fin = parseCifraFecha(c['fecha_dato'] as String, finDePeriodo: true)!;
         expect(fin.isBefore(limite), isFalse, reason: '${c['id']}: anual con fecha_dato ${c['fecha_dato']} (limite $limite)');
+      }
+    }, skip: motivo);
+
+    test('las cartas de datos atemporales llevan estable: true', () {
+      const estables = {
+        'cf_0048', 'cf_0049', 'cf_0050', 'cf_0051', //
+        'cf_0052', 'cf_0057', 'cf_0061', 'cf_0062',
+      };
+      final deck = parseCifras(fichero.readAsStringSync());
+      final marcadas = {for (final c in deck.items) if (c.estable) c.id};
+      expect(marcadas, estables);
+    }, skip: motivo);
+
+    test('D33: sin cartas de año historico retiradas ni campo nivel', () {
+      const retiradas = {'cf_0007', 'cf_0008', 'cf_0054', 'cf_0055', 'cf_0056'};
+      final ids = todos().map((c) => c['id'] as String).toSet();
+      expect(ids.intersection(retiradas), isEmpty, reason: 'ids retirados: no se reutilizan');
+      for (final c in todos()) {
+        expect(c.containsKey('nivel'), isFalse, reason: '${c['id']} aun lleva nivel');
       }
     }, skip: motivo);
 

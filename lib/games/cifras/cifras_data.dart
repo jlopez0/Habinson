@@ -5,6 +5,11 @@ import 'dart:convert';
 /// assets (necesita Flutter) vive en `cifras_deck_provider.dart`.
 ///
 /// No reutiliza `parsePrompts`: ese parser solo admite campos de texto.
+///
+/// Campo opcional `estable` (bool, por defecto false; D33): `true` en cartas de
+/// datos atemporales (altura de un monte, distancia de una maratón...). La
+/// carta enseña "Dato estable" en lugar de "Dato de `fecha`". `fecha_dato` sigue
+/// siendo obligatoria: es la fecha de consulta y la usa el control de caducidad.
 
 const cifrasAsset = 'assets/content/es/cifras.json';
 
@@ -24,9 +29,6 @@ const kCifraCategorias = [
   'Cultura pop',
   'Récords',
 ];
-
-/// Nivel de una cifra. Sin `atrevido`: los datos no lo necesitan y evita el +18.
-enum CifraNivel { suave, picante }
 
 /// Cómo se puntúa la respuesta: `log` por proporción (magnitudes), `lineal` por
 /// diferencia (años y porcentajes).
@@ -69,7 +71,6 @@ DateTime? parseCifraFecha(String texto, {bool finDePeriodo = false}) {
 class CifraItem {
   const CifraItem({
     required this.id,
-    required this.nivel,
     required this.categoria,
     required this.pregunta,
     required this.valor,
@@ -82,13 +83,13 @@ class CifraItem {
     required this.url,
     required this.verificado,
     required this.verificadoEl,
+    this.estable = false,
     this.grupo,
     this.nota,
   });
 
   /// `cf_NNNN`, único y estable.
   final String id;
-  final CifraNivel nivel;
   final String categoria;
 
   /// Termina en `?`.
@@ -104,6 +105,9 @@ class CifraItem {
 
   /// Texto `AAAA`, `AAAA-MM` o `AAAA-MM-DD`: se enseña en la carta.
   final String fechaDato;
+
+  /// Dato atemporal: la carta dice "Dato estable" en vez de enseñar la fecha.
+  final bool estable;
   final CifraVolatil volatil;
   final String fuente;
 
@@ -233,7 +237,6 @@ CifraItem _parseItem(Map<String, dynamic> j, int index) {
     fallo('id', 'debe tener el formato cf_NNNN');
   }
 
-  final nivel = enumDe('nivel', CifraNivel.values);
   final categoria = texto('categoria');
   if (!kCifraCategorias.contains(categoria)) {
     fallo('categoria', 'vale "$categoria", fuera de la lista cerrada');
@@ -259,6 +262,7 @@ CifraItem _parseItem(Map<String, dynamic> j, int index) {
   if (parseCifraFecha(fechaDato) == null) {
     fallo('fecha_dato', 'debe ser AAAA, AAAA-MM o AAAA-MM-DD ("$fechaDato")');
   }
+  final estable = obtener<bool>('estable') ?? false;
   final volatil = enumDe('volatil', CifraVolatil.values);
   final fuente = texto('fuente');
 
@@ -283,7 +287,6 @@ CifraItem _parseItem(Map<String, dynamic> j, int index) {
 
   return CifraItem(
     id: idTexto,
-    nivel: nivel,
     categoria: categoria,
     pregunta: pregunta,
     valor: valor,
@@ -291,6 +294,7 @@ CifraItem _parseItem(Map<String, dynamic> j, int index) {
     escala: escala,
     decimales: decimales,
     fechaDato: fechaDato,
+    estable: estable,
     volatil: volatil,
     fuente: fuente,
     url: url,
