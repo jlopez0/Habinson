@@ -100,5 +100,17 @@ Cada cifra se leyó en la fuente el 2026-12-10 (API o página oficial); la `nota
 - **NOAA Fisheries**, ficha de la ballena azul (dominio público): `cf_0047` (110 pies convertidos a metros).
 - **USDA FoodData Central**, SR Legacy (CC0 1.0): `cf_0063` a `cf_0065`.
 
+### Ampliación A4, segunda tanda (`cf_0068` a `cf_0102`, consultadas el 2026-12-10)
+Mismo método: cada cifra se leyó en la fuente el 2026-12-10 y la `nota` guarda el valor exacto y la fecha de actualización. Con esta tanda el mazo llega a 90 cartas. Ninguna base supera el tope de 15 de D30 (Banco Mundial 15, Wikidata 15, NASA 15, NOAA 8, USDA 8, Eurostat 9).
+- **FIFA**, resultados oficiales de los Mundiales (API pública de fifa.com, `api.fifa.com/api/v3/calendar/matches`): `cf_0068` a `cf_0071`. Son hechos deportivos (goles y partidos sumados de los resultados oficiales, sin tandas de penaltis); no se copia texto ni base de datos. FIFA no publica estos datos con licencia abierta: se citan como hecho con su fuente. Recuperan las cartas del Mundial 2010 que no tenían referencia en Wikidata.
+- **Wilson et al. (2013), "Locomotion dynamics of hunting in wild cheetahs", Nature 498:185-189** (DOI 10.1038/nature12295, PMID 23765495): `cf_0072`. Se cita el dato del resumen de PubMed (93 km/h, velocidad máxima medida con collar GPS); el artículo no es de acceso abierto y no se copia texto.
+- **USDA FoodData Central**, SR Legacy (CC0 1.0): `cf_0073` a `cf_0077` (valores leídos en la API de búsqueda de FDC).
+- **NASA, NSSDCA Planetary Fact Sheets** (dominio público): `cf_0078` a `cf_0082`. `cf_0079` convierte 5772 K a grados centígrados; `cf_0082` dobla el radio ecuatorial.
+- **NOAA Ocean Service** (`cf_0083`, `cf_0084`) y **NOAA Fisheries** (`cf_0085` a `cf_0087`), dominio público; pies convertidos a metros.
+- **Wikidata** (CC0 1.0): `cf_0088` a `cf_0090`, solo valores con referencia.
+- **Eurostat** (CC BY 4.0, Decisión 2011/833/UE): `cf_0091` a `cf_0097` (`demo_gind`, `env_wasmun`, `tour_occ_ninat`, `demo_find`, `nrg_ind_ren`, `isoc_ec_ib20`).
+- **OMS**, ficha sobre actividad física: `cf_0098`. **Naciones Unidas**, página "About us": `cf_0099` y `cf_0100`. **NIST**, unidades de longitud (obra del gobierno de EE. UU.): `cf_0101` y `cf_0102`. Se citan como hechos con su fuente.
+- **Descartadas en esta tanda**: kcal de la manzana (la API de USDA cortó por límite de peticiones antes de leerla), Óscar de "Todo a la vez en todas partes" y "El retorno del rey" (oscars.org devolvió 403), y longitud del Danubio, altitud del Mulhacén y del lago Titicaca (en Wikidata sin referencia o solo "importado de Wikipedia", o el tope de 15 ya cubierto).
+
 ## Dibujados para la app
 Jockey, trofeo, fichas, boleto y medallas, y las cartas de oros y los caballos de la baraja (`tools/gen_cartas_propias.ps1`): código propio (`lib/app/mascot.dart`, `lib/app/app_icons.dart`). Sin recursos de terceros.

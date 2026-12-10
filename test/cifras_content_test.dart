@@ -313,8 +313,15 @@ void main() {
 
     test('las cartas de datos atemporales llevan estable: true', () {
       const estables = {
+        'cf_0009', 'cf_0010', 'cf_0011', 'cf_0012', //
+        'cf_0013', 'cf_0041', 'cf_0042', 'cf_0043', //
+        'cf_0044', 'cf_0047', //
         'cf_0048', 'cf_0049', 'cf_0050', 'cf_0051', //
         'cf_0052', 'cf_0057', 'cf_0061', 'cf_0062',
+        'cf_0078', 'cf_0079', 'cf_0080', 'cf_0081', //
+        'cf_0082', 'cf_0083', 'cf_0084', 'cf_0085',
+        'cf_0086', 'cf_0087', 'cf_0088', 'cf_0089',
+        'cf_0090', 'cf_0100', 'cf_0101', 'cf_0102',
       };
       final deck = parseCifras(fichero.readAsStringSync());
       final marcadas = {for (final c in deck.items) if (c.estable) c.id};
