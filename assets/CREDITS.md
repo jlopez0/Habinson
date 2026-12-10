@@ -87,7 +87,17 @@ Natural Earth (dominio público, https://www.naturalearthdata.com) para siluetas
 Las preguntas están redactadas para la app; las cifras son hechos tomados de las fuentes que cada dato cita (campos `fuente` y `url`), con fecha de consulta 2026-12-02 y fecha de corte visible en la carta. Cada dato se comprobó abriendo su fuente en dos pasadas independientes (A1.1 y A1.3, `docs/PLAN_MULTIDISPOSITIVO.md` §1.4).
 - **Banco Mundial, Indicadores del Desarrollo Mundial (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)**: `cf_0001` a `cf_0004`, `cf_0014`, `cf_0019`, `cf_0020` y `cf_0028`. Datos de https://data.worldbank.org, actualizados el 2026-11-11 en la consulta. Se han adaptado (redondeo y redacción de la pregunta).
 - Se citan sin licencia de atribución específica: NASA, NIST, MedlinePlus (NLM), OMS, Eurostat, BOE, Congreso de los Diputados y Academia de Hollywood.
-- **Guinness World Records** (`cf_0005`, `cf_0006`, `cf_0015`, `cf_0016`, `cf_0024` a `cf_0026`): se usa solo la cifra (un hecho) con redacción propia. **NO VERIFICADO:** los términos de reutilización de Guinness; confirmar antes de publicar o retirar esos 7 datos.
+- **Guinness World Records** (`cf_0005`, `cf_0006`, `cf_0015`, `cf_0016`, `cf_0024` a `cf_0026`): retirados en D32 (sin verificar); sus ids no se reutilizan.
+
+### Ampliación A4 (`cf_0031` a `cf_0067`, consultadas el 2026-12-10)
+Cada cifra se leyó en la fuente el 2026-12-10 (API o página oficial); la `nota` de cada carta guarda el valor exacto y la fecha de actualización de la fuente.
+- **Banco Mundial** (CC BY 4.0): `cf_0031` a `cf_0037` (actualizado el 2026-11-11). Con estas, 15 datos del Banco Mundial (tope de D30).
+- **Wikidata** (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/): `cf_0048` a `cf_0062` (15 datos, tope de D30). Se usa el valor preferente o, si no hay, el único con referencia.
+- **Eurostat** (CC BY 4.0, política de reutilización de la Comisión Europea, Decisión 2011/833/UE): `cf_0066` (`nrg_ind_ren`) y `cf_0067` (`demo_pjanind`).
+- **NASA, NSSDCA Planetary Fact Sheets** (obra del gobierno de EE. UU., dominio público): `cf_0038` a `cf_0044`.
+- **NOAA Global Monitoring Laboratory**, CO₂ anual de Mauna Loa (dominio público; la NOAA pide citarlo): `cf_0045` y `cf_0046`.
+- **NOAA Fisheries**, ficha de la ballena azul (dominio público): `cf_0047` (110 pies convertidos a metros).
+- **USDA FoodData Central**, SR Legacy (CC0 1.0): `cf_0063` a `cf_0065`.
 
 ## Dibujados para la app
 Jockey, trofeo, fichas, boleto y medallas, y las cartas de oros y los caballos de la baraja (`tools/gen_cartas_propias.ps1`): código propio (`lib/app/mascot.dart`, `lib/app/app_icons.dart`). Sin recursos de terceros.
