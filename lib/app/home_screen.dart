@@ -5,6 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../core/audio/app_sound.dart';
 import '../core/consequences/consequence_mode_selector.dart';
 import '../core/consequences/cup_flag.dart';
+import '../core/mesa/mesa_flag.dart';
+import '../core/mesa/mesa_texts.dart';
+import '../core/mesa/ui/mesa_widgets.dart' show MesaRutas;
 import '../core/players/player.dart';
 import '../core/players/player_widgets.dart';
 import '../core/players/players_controller.dart';
@@ -23,6 +26,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final players = ref.watch(playersProvider);
+    final mesaEnabled = ref.watch(mesaEnabledProvider);
     // Con Retos la Carrera no se ofrece (D21): el resto conserva su orden.
     final games = gamesFor(
       ref.watch(settingsProvider.select((s) => s.consequenceMode)),
@@ -116,6 +120,14 @@ class HomeScreen extends ConsumerWidget {
                       _Entrance(
                         index: i + 1,
                         child: _GameTile(games[i], number: i + 1),
+                      ),
+                    ],
+                    // Una sola entrada a la Mesa, tras los juegos; solo con `MESA=true`.
+                    if (mesaEnabled) ...[
+                      if (games.isNotEmpty) const SizedBox(height: 14),
+                      _Entrance(
+                        index: games.length + 1,
+                        child: const _MesaTile(),
                       ),
                     ],
                   ],
@@ -240,6 +252,76 @@ class _StableCard extends StatelessWidget {
                   ],
                 );
               },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Entrada a la Mesa (varios móviles): "Cada uno con su móvil".
+class _MesaTile extends StatelessWidget {
+  const _MesaTile();
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.surface,
+      shape: _brassShape(22),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          AppFeedback.selection();
+          playSound(AppSound.tap);
+          context.push(MesaRutas.entrada);
+        },
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 88),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+            child: Row(
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.gold.withValues(alpha: 0.12),
+                    border: Border.all(
+                      color: AppColors.brass.withValues(alpha: 0.8),
+                    ),
+                  ),
+                  child: ExcludeSemantics(
+                    child: AppIcon.deviceMobile.widget(size: 30),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        MesaTexts.entradaTitulo,
+                        style: TextStyle(
+                          fontFamily: AppFonts.display,
+                          fontSize: 20,
+                          height: 1.15,
+                          color: AppColors.text,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        MesaTexts.entradaSubtitulo,
+                        style: TextStyle(color: AppColors.textMuted),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                AppIcon.chevronRight.widget(color: AppColors.textMuted),
+              ],
             ),
           ),
         ),

@@ -1,0 +1,1 @@
+{"p":1,"t":"mesa","s":1,"b":{"asientos":[{"id":"s1","nombre":"Ana","color":3,"conectado":true},{"id":"s2","nombre":"Luis","color":5,"conectado":false}],"juegosComunes":["cifras"],"modo":"retos"}}

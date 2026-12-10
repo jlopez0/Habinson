@@ -51,6 +51,7 @@ enum GameIconKind {
   quienEsMasProbable('quien-es-mas-probable', Color(0xFF3FA796)),
   quePreferirias('que-preferirias', Color(0xFFB57BEE)),
   yoNunca('yo-nunca', Color(0xFFE5575C)),
+  cifras('cifras', Color(0xFFD98BC4)),
   copa('copa', AppColors.brass);
 
   const GameIconKind(this.id, this.color);
@@ -67,6 +68,7 @@ enum GameIconKind {
     quienEsMasProbable => _D.handPointing,
     quePreferirias => _D.scales,
     yoNunca => _D.fingerprint,
+    cifras => _D.calculator,
     copa => _D.trophy,
   };
 
@@ -433,6 +435,107 @@ class _ChipPainter extends CustomPainter {
 }
 
 // ---------------------------------------------------------------------------
+// Vaso de apuesta (modo Sorbos)
+// ---------------------------------------------------------------------------
+
+/// Vaso dibujado con el valor en Alfa Slab One: el equivalente de [ChipToken] en
+/// modo Sorbos (1 vaso = 1 sorbo). Misma paleta: latón de borde y [color] de relleno.
+class SipToken extends StatelessWidget {
+  const SipToken(this.value, {super.key, this.size = 40, this.color});
+
+  final int value;
+  final double size;
+
+  /// Color del vaso; por defecto burdeos.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: value == 1 ? '1 sorbo' : '$value sorbos',
+      excludeSemantics: true,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          painter: _SipPainter(value, color ?? AppColors.burgundy),
+        ),
+      ),
+    );
+  }
+}
+
+class _SipPainter extends CustomPainter {
+  _SipPainter(this.value, this.color);
+
+  final int value;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    // Vaso de tubo: más ancho arriba que abajo.
+    final top = h * 0.08;
+    final bottom = h * 0.94;
+    final topInset = w * 0.1;
+    final bottomInset = w * 0.22;
+    final body = Path()
+      ..moveTo(topInset, top)
+      ..lineTo(w - topInset, top)
+      ..lineTo(w - bottomInset, bottom)
+      ..lineTo(bottomInset, bottom)
+      ..close();
+
+    canvas.drawPath(body, Paint()..color = color);
+    canvas.drawPath(
+      body,
+      Paint()
+        ..color = AppColors.brass
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.07
+        ..strokeJoin = StrokeJoin.round,
+    );
+    // Borde superior claro, como el aro de la ficha.
+    canvas.drawLine(
+      Offset(topInset, top),
+      Offset(w - topInset, top),
+      Paint()
+        ..color = AppColors.paper
+        ..strokeWidth = w * 0.08
+        ..strokeCap = StrokeCap.round,
+    );
+
+    // Valor: se reduce hasta caber dentro del vaso.
+    final maxW = w * 0.5;
+    var fs = h * 0.5;
+    late TextPainter tp;
+    while (true) {
+      tp = TextPainter(
+        text: TextSpan(
+          text: '$value',
+          style: TextStyle(
+            fontFamily: AppFonts.display,
+            fontSize: fs,
+            height: 1,
+            color: AppColors.paper,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+        textScaler: TextScaler.noScaling,
+      )..layout();
+      if (tp.width <= maxW || fs < 6) break;
+      fs -= 1;
+    }
+    tp.paint(canvas, Offset((w - tp.width) / 2, h * 0.56 - tp.height / 2));
+  }
+
+  @override
+  bool shouldRepaint(_SipPainter old) =>
+      old.value != value || old.color != color;
+}
+
+// ---------------------------------------------------------------------------
 // Boleto
 // ---------------------------------------------------------------------------
 
@@ -580,6 +683,10 @@ class _Duo {
 const _fillMedal = IconData(0xe320, fontFamily: 'PhosphorFill');
 
 abstract final class _D {
+  static const calculator = _Duo(
+    IconData(0xe539, fontFamily: 'PhosphorDuotone'),
+    IconData(0xe538, fontFamily: 'PhosphorDuotone'),
+  );
   static const horse = _Duo(
     IconData(0xe2b1, fontFamily: 'PhosphorDuotone'),
     IconData(0xe2b0, fontFamily: 'PhosphorDuotone'),

@@ -74,7 +74,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
     expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.sorbos);
-    expect(find.text('Opcional y solo +18. Hasta 3 por ronda · o agua o reto.'),
+    expect(find.text('Opcional y solo +18. Una ficha, un sorbo · o agua o reto.'),
         findsOneWidget);
   });
 
@@ -109,6 +109,7 @@ void main() {
       'Abecedario',
       'Trivia',
       'Geografía',
+      'Cifras Locas',
     ];
     expect([for (final g in gameModules) g.title], titles);
     final ys = [for (final t in titles) tester.getTopLeft(find.text(t)).dy];
@@ -150,6 +151,7 @@ void carreraEnRetosTests() {
     'Abecedario',
     'Trivia',
     'Geografía',
+    'Cifras Locas',
   ];
 
   testWidgets('home: en Retos no hay cartel de la Carrera y el resto conserva su orden', (
@@ -162,8 +164,8 @@ void carreraEnRetosTests() {
     expect([for (final g in gamesFor(ConsequenceMode.retos)) g.title], sinCarrera);
     // Los carteles se numeran desde 1, sin hueco.
     expect(find.text('1'), findsOneWidget);
-    expect(find.text('7'), findsOneWidget);
-    expect(find.text('8'), findsNothing);
+    expect(find.text('${sinCarrera.length}'), findsOneWidget);
+    expect(find.text('${sinCarrera.length + 1}'), findsNothing);
   });
 
   testWidgets('home: cambiar de modo muestra y oculta la Carrera, que sigue la primera', (

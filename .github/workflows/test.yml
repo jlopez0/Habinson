@@ -1,0 +1,24 @@
+name: Analizar y probar
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Analizar
+        run: flutter analyze
+
+      - name: Probar
+        run: flutter test
