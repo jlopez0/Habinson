@@ -11,7 +11,7 @@ Base: `docs/CONTENIDO.md` (sección "Ficha de tienda y clasificación por edades
 |---|---|---|
 | Referencias sexuales **sugeridas**, nunca explícitas | Nivel Atrevido de Yo nunca, ¿Qué preferirías?, ¿Quién es más probable?, Retos y El Infiltrado ("Subido de tono") | Sí, leves y poco frecuentes. Desactivado por defecto y tras confirmar +18 |
 | Temas pícaros (ligues, ex, cuernos, celos) | Nivel Picante (activo por defecto en los mazos de cartas, junto a Suave) | Temas maduros o sugerentes, leves |
-| Mención de alcohol (sorbos) | Solo el modo opcional **Sorbos**: diálogo +18, banner de consecuencias y bienvenida ("Nadie está obligado a beber") | Referencias a alcohol, poco frecuentes. Nunca se anima a beber: tope 3 por ronda, alternativa "agua o reto" visible, sin nombres de bebidas en el contenido |
+| Mención de alcohol (sorbos) | Solo el modo opcional **Sorbos**: diálogo +18, banner de consecuencias y bienvenida ("Nadie está obligado a beber") | Referencias a alcohol, poco frecuentes. Nunca se anima a beber: sin tope por ronda desde D28 (revisar), alternativa "agua o reto" visible, sin nombres de bebidas en el contenido |
 | Apuestas con fichas sin valor | Carrera de caballos (1–5 fichas, All-in = 10) | Juego de azar **simulado**, sin dinero real ni compras |
 | Lenguaje | Lista negra de insultos en todo el contenido (`test/content_test.dart`) | Sin palabrotas |
 | Violencia, terror, drogas, tabaco | No hay | No |
@@ -31,7 +31,7 @@ Base: `docs/CONTENIDO.md` (sección "Ficha de tienda y clasificación por edades
 | Sexualidad | **Sí: referencias o insinuaciones sexuales (sin desnudos ni actos explícitos)** | Nivel Atrevido. Lo exige `docs/CONTENIDO.md`; no declararlo puede suponer la retirada |
 | Lenguaje | No a palabrotas. ❓ Humor sugerente/grosero: **Sí** si el formulario lo pregunta aparte | Picante y Atrevido son pícaros, sin insultos |
 | Sustancias controladas | **Sí: alcohol (referencia y uso representado).** No: drogas, tabaco | Modo Sorbos opcional: el banner dice "N sorbos · o agua o reto". Es texto, sin imágenes ni nombres de bebidas. Aunque esté desactivado de serie, la app contiene la mecánica; marcar "No" sería una declaración incorrecta y Google puede retirar la app |
-| ¿Fomenta o instruye a consumir alcohol? | **Sí, si el formulario lo pregunta así** (recomendado). Matiz: opcional, +18, tope 3 por ronda, "agua o reto" siempre visible | El modo indica cuántos sorbos tomar: es una mecánica de beber, no una simple mención. Responder Sí sube la edad (PEGI 18), que ya es el objetivo (público 18+); responder No arriesga una declaración incorrecta |
+| ¿Fomenta o instruye a consumir alcohol? | **Sí, si el formulario lo pregunta así** (recomendado). Matiz: opcional, +18, sin tope por ronda desde D28 (revisar), "agua o reto" siempre visible | El modo indica cuántos sorbos tomar: es una mecánica de beber, no una simple mención. Responder Sí sube la edad (PEGI 18), que ya es el objetivo (público 18+); responder No arriesga una declaración incorrecta |
 | Juegos de azar | **Sí: azar simulado.** No: dinero real, premios ni compras | Carrera: se apuestan fichas sin valor |
 | Interacción entre usuarios, chat | No | Todo en un móvil, sin red |
 | Comparte ubicación | No | — |

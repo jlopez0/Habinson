@@ -218,21 +218,21 @@ Dos capas: la consecuencia va en la unidad del modo (`reto(s)` o `sorbo(s) · o 
 | Motivo | Apostó 3 fichas a Oros | Apostó a Oros | Apostó a Oros |
 | Cabecera de quien falla / sello | Pagan / PAGA | Les toca / LE TOCA | Les toca / LE TOCA |
 | Nadie acierta | Nadie acertó. Pagan todos. | Nadie acertó. Les toca a todos. | Nadie acertó. Les toca a todos · o agua o reto. |
-| Reparto del All-in | Reparte 2 All-in a 2 personas distintas | Reparte 2 All-in · un reto a cada uno | Reparte 2 All-in · hasta 3 sorbos cada uno · o agua o reto |
+| Reparto del All-in | Reparte 2 All-in a 2 personas distintas | Reparte 2 All-in · un reto a cada uno | Reparte 2 All-in · 10 sorbos cada uno · o agua o reto |
 | Línea por boleto `−N en la Copa` y `cada All-in vale 10 fichas` | (nada / sí) | quitadas | quitadas |
 | Nota sobre `Ver Copa` (Carrera e Infiltrado) | Fichas anotadas en la Copa de la noche. | Ya cuenta en la Copa de la noche. | Ya cuenta en la Copa de la noche. |
-| Selector de apuesta: rótulo, tooltips, etiqueta | fichas · Bajar apuesta / Subir apuesta · 2 fichas | apuesta · Bajar apuesta / Subir apuesta · Apuesta de 2 | apuesta · Bajar apuesta / Subir apuesta · Apuesta de 2 |
-| Nota bajo `Boletos` | (nada) | Un reto: más fuerte cuanto más apuestas | Hasta 3 por ronda · o agua o reto |
-| Botón All-in | All-in  ·  10 fichas | All-in  ·  reto máximo | All-in  ·  3 sorbos |
+| Selector de apuesta: rótulo, tooltips, etiqueta | fichas · Bajar apuesta / Subir apuesta · 2 fichas | apuesta · Bajar apuesta / Subir apuesta · Apuesta de 2 | sorbos (vasos) · Bajar apuesta / Subir apuesta · 2 sorbos |
+| Nota bajo `Boletos` | (nada) | Un reto: más fuerte cuanto más apuestas | Cada vaso, un sorbo · o agua o reto |
+| Botón All-in | All-in  ·  10 fichas | All-in  ·  reto máximo | All-in  ·  10 sorbos |
 | Infiltrado (reglas) | si lo pilláis, paga 2 fichas; si se escapa, los demás pagan 1 cada uno. | si lo pilláis, le toca un reto picante; si se escapa, un reto suave a cada uno de los demás. | si lo pilláis, le tocan 2 sorbos; si se escapa, 1 a cada uno de los demás. Siempre o agua o reto. |
 
-Iguales en los tres modos: `Acertar gana el doble` (con subtítulo "Quien acierta suma el doble en la Copa"), `Elige palo, apuesta y que corra tu caballo` (home), estadísticas `en contra` / `a favor`, etiqueta accesible `Apuesta de N` de la ficha dibujada.
+Iguales en los tres modos: `Acertar gana el doble` (con subtítulo "Quien acierta suma el doble en la Copa"), `Elige palo, apuesta y que corra tu caballo` (home), estadísticas `en contra` / `a favor`, etiqueta accesible de la ficha dibujada (`Apuesta de N` en Fichas; en Sorbos el vaso dice `N sorbos`, D28).
 
 Copa (en fichas en los tres modos): líder con 0 → `Sin perder nada: Ana y Luis`; en negativo, una persona → `Quien menos ha perdido: Ana`; empate → `Quienes menos han perdido: Ana, Luis y Eva`. Sustituye a "Los que menos han perdido".
 
 Ayuda (`ayuda.json`, sin "sorbo" ni "ficha" en Carrera e Infiltrado): "Haz tu apuesta o ve a por todas con el All-in."; "Si aciertas, sumas en la Copa; si fallas, te toca lo que apostaste. El modo elegido decide qué se juega."; Copa: "La Copa cuenta en fichas, sea cual sea el modo…". Carta `qp043`: "Perder tres fichas" pasa a "Confesar a quién de aquí besarías".
 
-Pendiente de Javier: rango de la apuesta (hoy 1 a 5, con tope 3 al pagar; en Retos y Sorbos el número va sin unidad y la nota dice el tope) y All-in (10). Pendiente de diseño: la ficha dibujada del All-in pinta "10" junto a "3 sorbos".
+Desde D28, en Sorbos la apuesta (1 a 9) se dibuja con vasos y 1 vaso = 1 sorbo; el All-in vale 10 sorbos. Sin tope por ronda.
 
 ## Cambio de nombre (2026-11-26, D16)
 - La app se llama **Habinson**. El lema de la home pasa de "Se abre el paddock" a **"Se abre la noche"** (`lib/app/home_screen.dart`), porque "paddock" ya no es el nombre de la casa.
@@ -249,3 +249,56 @@ En Retos nunca se escribe "N retos". Cada evento con consecuencia muestra UN ret
 | Carrera | No se ofrece en Retos (D21): ya no hay nota bajo `Boletos` ni All-in de reto |
 | Copa (sin Carrera) | `Cuentan: El Infiltrado` · `Aquí cuentan los votos. Manda quien acaba con más fichas.` · vacío: `Jugad a El Infiltrado y aquí saldrá quién manda.` |
 | Infiltrado (reglas) | `si lo pilláis, le toca un reto picante; si se escapa, un reto suave a cada uno de los demás.` |
+
+## Mesa: cada uno con su móvil (B5.1, 2026-12-09, D29 y D31)
+
+Todos los textos están en `lib/core/mesa/mesa_texts.dart` (Dart puro). Las pantallas de B6 y B7 no llevan cadenas sueltas.
+
+Criterio:
+- **"la Mesa"** (con mayúscula) es el modo; **"la mesa"** es una partida concreta con su código.
+- Sin género: "quien abre la mesa" en lugar de "el anfitrión"; "Sin conexión" en lugar de "desconectado"; etiqueta del asiento "Abre la mesa".
+- Solo Fichas y Retos (D31). El tercer modo no se nombra en la Mesa: si estaba activo, la mesa abre en Fichas con un aviso.
+- "Suma" y "paga" solo en Fichas; en Retos, "le toca" (D19).
+- La privacidad dice lo mismo que el plan y la política: solo viajan el nombre y la partida, cifrados, entre los móviles de la mesa.
+
+| Dónde | Texto |
+|---|---|
+| Home (entrada) | `Cada uno con su móvil` · `Una mesa, varios móviles, sin internet` |
+| Pantalla previa | `Cómo funciona la Mesa`: `Alguien abre la mesa y los demás se unen con su código. Cada uno juega desde su móvil.` · `No usa internet. Los móviles se hablan por la misma Wi-Fi o por el punto de acceso de quien abre la mesa.` · `Solo viajan tu nombre y la partida, cifrados, entre los móviles de la mesa. Nadie más los recibe y no se guardan al cerrarla.` · `En la Mesa se juega a Fichas o Retos.` |
+| Botones de entrada | `Abrir mesa` · `Unirme con código` |
+| Nombre | `Tu nombre` · `Así te verán en la mesa.` · `Escribe un nombre` · `Como mucho 16 caracteres` |
+| Abrir mesa | `Abriendo la mesa…` · `Código de la mesa` · `Que cada uno lo escriba en su móvil, en «Unirme con código».` · `Todos en la misma Wi-Fi o en el punto de acceso de este móvil.` · `No salgas de la app en este móvil: si sales, los demás se quedan esperando.` · `IP de esta mesa: …` |
+| Punto de acceso y Wi-Fi con aislamiento | `Sin Wi-Fi también se juega: activa el punto de acceso de este móvil y que los demás se conecten a él. No hacen falta datos.` · `Algunas Wi-Fi de bares y hoteles no dejan que los móviles se vean. Si nadie consigue entrar, usa el punto de acceso de este móvil.` |
+| Modo (al abrir con un modo que no está en la Mesa) | `En la Mesa se juega a Fichas o Retos. Esta mesa empieza en Fichas.` |
+| Unirse | `Unirme con código` · `Código de la mesa` (pista `KTR-37`) · `Te lo da quien ha abierto la mesa.` · `El código son 3 letras y un número, como KTR-37.` · `Entrar` · `Buscando la mesa…` · avanzado: `Escribir la IP` · `IP de la mesa` · `Solo si el código no funciona. Sale en el móvil de quien abre la mesa.` · `Esa IP no es válida` |
+| Lector de pantalla | `KTR-37` se lee "K, T, R, 37" |
+| Sala de espera | `La mesa` · `Esperando a que se sienten los demás…` · `4 en la mesa` · `Caben 10 como mucho.` · `Hacen falta al menos 3 en la mesa.` · `Tú` · `Abre la mesa` · `Sin conexión` · `Reconectando…` · `Te has sentado como Ana.` · `Ana se ha sentado` · `Ana ha perdido la conexión` · `Ana ha vuelto` · invitado: `Cuando estéis todos, Luis elige juego y empieza.` |
+| Juego y modo | `Se juega a` · `Fichas` / `Retos` · `Elige juego` · `No hay ningún juego que tengáis todos. Actualizad la app.` · `Empezar` |
+| Quitar de la mesa | `Quitar de la mesa` · `¿Quitar a Ana de la mesa?` · `Su móvil sale de la mesa y deja de ver la partida.` · `Quitar` · `Ana ya no está en la mesa` · a quien quitan: `Te han quitado de la mesa` · `Quien la abrió te ha sacado de la partida.` |
+| Durante la partida | `Esperando a Ana…` / `Esperando a Ana y Luis…` · `Hecho. Esperando a los demás…` · `Seguir sin Ana` (inactivo: `Seguir sin Ana (12)`) · Fichas: `Esta ronda, Ana no suma ni paga.` · Retos: `Esta ronda, a Ana no le toca nada.` · votación: `Esta votación sigue sin el voto de Ana.` |
+| Quien abre sale de la app | `Esperando a Luis, que abrió la mesa…` · `Si vuelve a la app, la partida sigue donde estaba.` |
+| Salir y cerrar | invitado: `Salir de la mesa` · `¿Salir de la mesa?` · `Puedes volver con el mismo código mientras siga abierta.` · `Salir` / `Seguir`; quien abre: `Cerrar mesa` · `¿Cerrar la mesa?` · `Se acaba la partida para todos.` |
+| Mesa cerrada | `La mesa se ha cerrado` · `La partida se queda aquí. Para seguir, abrid otra mesa.` |
+| No se encuentra (IP o red) | `No se encuentra la mesa` · `Revisa el número del código y que estéis en la misma Wi-Fi o en el punto de acceso de quien la abre.` |
+| `rechazo: codigo` | `Código equivocado` · `La mesa existe, pero las letras no coinciden. Revísalas y vuelve a probar.` |
+| `rechazo: espera` | `Demasiados intentos` · `Espera 30 segundos y vuelve a probar.` |
+| `rechazo: llena` | `La mesa está llena` · `Caben 10 como mucho. Si alguien se levanta, hay sitio.` |
+| `rechazo: en_partida` | `La partida ya ha empezado` · `Podrás sentarte cuando acabe esta.` |
+| `rechazo: version` | `Actualiza la app` · `Este móvil y el de la mesa tienen versiones distintas. Actualizad la app en los dos.` |
+| Sin Wi-Fi | `Este móvil no está en ninguna Wi-Fi` · invitado: `Conéctate a la Wi-Fi de la mesa o al punto de acceso de quien la abre.` · quien abre: `Para abrir una mesa, conecta este móvil a una Wi-Fi o activa su punto de acceso.` |
+| Otros errores | `No se pudo abrir la mesa` · `Vuelve a probar en unos segundos.` · `Se ha perdido la conexión. Reconectando…` · `Reintentar` · `Volver` |
+| Permiso de red local (iOS, B10) | `Falta el permiso de red local` · `Sin él, los móviles de la mesa no se ven. Actívalo en Ajustes, Habinson, Red local.` · texto de uso: `Para jugar con los móviles de tu mesa en la misma Wi-Fi. No se usa internet.` |
+
+Glosario de la Mesa:
+
+| Término | Uso | No usar |
+|---|---|---|
+| **Mesa / la Mesa** | La partida con varios móviles; con mayúscula, el modo | sala, lobby, room |
+| **Abrir mesa / Cerrar mesa** | Crear y terminar una mesa | crear sala, hostear |
+| **Unirme con código** | Entrar en una mesa | conectarse, join |
+| **Código de la mesa** | `KTR-37`: 3 letras y un número | PIN, contraseña, clave |
+| **Quien abre la mesa** | El móvil que la abrió; en el asiento, `Abre la mesa` | anfitrión, host, admin (en pantalla) |
+| **Sentarse** | Avisos de la sala: `Ana se ha sentado`. El botón sigue siendo `Unirme con código` | conectarse, entrar al lobby |
+| **Quitar de la mesa** | Echar a alguien | expulsar, banear, kick |
+| **Seguir sin Ana** | Continuar sin quien no responde | saltar, ignorar |
+| **Sin conexión** | Asiento caído | desconectado, offline |

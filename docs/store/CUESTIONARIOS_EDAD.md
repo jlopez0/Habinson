@@ -10,7 +10,7 @@ Leyenda: ✅ confirmado en la fuente oficial · ⚠️ riesgo · ❌ incumple ·
 
 | Build | Sorbos | Atrevido | Objetivo |
 |---|---|---|---|
-| Android (Google Play) | Sí: opcional, apagado de serie, +18 confirmado, tope 3 por ronda, alternativa agua o reto siempre visible | Sí: sugerente, no explícito, apagado de serie, +18 | 18+ / PEGI 18 |
+| Android (Google Play) | Sí: opcional, apagado de serie, +18 confirmado, sin tope por ronda desde D28 (1 ficha = 1 sorbo), alternativa agua o reto siempre visible | Sí: sugerente, no explícito, apagado de serie, +18 | 18+ / PEGI 18 |
 | iOS (`--dart-define=SORBOS=false`) | No: el selector, el diálogo y los textos de beber no se ven (D15). Los literales siguen en el binario, pero no se puede llegar a ellos | Sí, igual que en Android | 18+ |
 
 Contenido real que se declara (lo he comprobado en `assets/content/es/`):
@@ -45,7 +45,7 @@ Contenido real que se declara (lo he comprobado en `assets/content/es/`):
 | 7 | Sustancias controladas: ¿referencias al alcohol? | **Sí** | Modo Sorbos, aunque esté apagado de serie. Contestar No sería una declaración incorrecta |
 | 8 | ¿Se muestra o se representa el consumo de alcohol? | **Sí** ❓ | El modo indica "N sorbos". Es texto, sin imágenes ni marcas. Si la pregunta habla solo de imágenes del consumo, contestar según el formulario y anotar la duda |
 | 9 | ¿Anima o incita a consumir alcohol? ❓ | **Sí** (recomendado; es lo prudente) | El juego le dice al jugador que beba. Contestar Sí sube la edad hacia 18, que ya es el objetivo. Contestar No es el riesgo de verdad |
-| 10 | ¿Glorifica o premia el consumo excesivo? (si existe) ❓ | **No** | Tope de 3 por ronda, alternativa de agua o reto siempre visible y la Copa solo con podio. Es coherente con la política de contenido inapropiado de Google |
+| 10 | ¿Glorifica o premia el consumo excesivo? (si existe) ❓ | **No** | Alternativa de agua o reto siempre visible y la Copa oculta (D26). **Sin tope por ronda desde D28: revisar esta respuesta antes de enviar.** Es coherente con la política de contenido inapropiado de Google |
 | 11 | Drogas / tabaco | **No** | Lista negra |
 | 12 | Juegos de azar: ¿azar simulado / apuestas simuladas? | **Sí** | Carrera: se apuestan fichas sin valor sobre el caballo ganador |
 | 13 | ¿Apuestas con dinero real, premios reales o moneda canjeable? | **No** | Las fichas no se compran ni se canjean |

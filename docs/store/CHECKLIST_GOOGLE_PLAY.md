@@ -27,7 +27,7 @@ Orden de pasos para Javier. Respuestas según el código real (sin red propia, s
 - [ ] **Clasificación de contenido (IARC)**: cuestionario con categoría Juego/Fiesta. Responder según contenido real de los mazos:
   - Violencia: No.
   - Contenido sexual: **Sí, referencias sexuales sugeridas** (nivel Atrevido, sin contenido explícito, tras confirmación +18; ver `docs/CONTENIDO.md`). Resultado esperable: 18+, coherente con el público objetivo.
-  - Alcohol: **Sí** (referencia y uso representado) por el modo opcional Sorbos (+18, tope 3 por ronda, "agua o reto" visible). Si pregunta si fomenta/instruye a beber: **Sí** (la mecánica indica sorbos). Drogas y tabaco: No. Ver `docs/store/cuestionarios.md`. Esperable PEGI 18.
+  - Alcohol: **Sí** (referencia y uso representado) por el modo opcional Sorbos (+18, sin tope por ronda desde D28, "agua o reto" visible). Si pregunta si fomenta/instruye a beber: **Sí** (la mecánica indica sorbos). Drogas y tabaco: No. Ver `docs/store/cuestionarios.md`. Esperable PEGI 18.
   - Juegos de azar: **Sí, azar simulado** (fichas/All-in ficticias). No a dinero real, premios y compras in-app.
   - Interacción de usuarios / compartir ubicación / compras digitales: **No** (compartir texto con share_plus es del sistema; no hay chat ni contenido generado por usuarios hacia terceros).
   - Cuestionario con respuesta honesta: no subestimar contenido, Google puede rechazar la app.

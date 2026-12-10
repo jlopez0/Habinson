@@ -24,7 +24,7 @@ Revisión del 25/11/2026:
 - Fuera "el mejor caballo" y "¿Te la juegas con un All-in?": evita superlativos y rebaja el tono de apuesta (COMPLIANCE R3). Se aclara que las fichas no tienen valor ni se compran.
 - Títulos de sección en minúscula: Google desaconseja las mayúsculas sostenidas en los metadatos.
 - Open Trivia DB se cita solo por la atribución que exige su licencia (CC BY-SA 4.0), no como reclamo.
-- Los niveles se presentan como Suave y Picante más un modo opcional +18 genérico, sin nombrarlo ni describirlo (COMPLIANCE #7). El modo de consecuencias para mayores de edad no nombra la bebida: solo tope y alternativa (COMPLIANCE #6). La declaración completa está en `docs/store/cuestionarios.md`.
+- Los niveles se presentan como Suave y Picante más un modo opcional +18 genérico, sin nombrarlo ni describirlo (COMPLIANCE #7). El modo de consecuencias para mayores de edad no nombra la bebida: solo la alternativa, sin tope desde D28 (COMPLIANCE #6). La declaración completa está en `docs/store/cuestionarios.md`.
 
 ```
 Habinson reúne ocho juegos para jugar en grupo con un solo móvil. Apuntáis los nombres, elegís juego y a jugar. Sin cuentas, sin anuncios y sin conexión.
@@ -52,7 +52,7 @@ Consecuencias a tu manera
 Perder fichas significa lo que decidáis en Ajustes:
 - Fichas (por defecto): se anotan en el resultado de cada ronda.
 - Retos: un reto por evento, más fuerte cuanto más se pierde. La Carrera de caballos no se juega en este modo.
-- Consecuencias opcionales +18, desactivadas de serie, con tope por ronda y la alternativa de agua o reto siempre a la vista. Nadie está obligado a nada.
+- Consecuencias opcionales +18, desactivadas de serie, y la alternativa de agua o reto siempre a la vista. Nadie está obligado a nada.
 
 Pensada para la mesa
 - Un solo móvil para todo el grupo.
