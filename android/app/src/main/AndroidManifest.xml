@@ -1,4 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Solo lo usa la Mesa (D31): servidor y cliente WebSocket entre los moviles de la
+         misma red local, con canal cifrado y sin servidores del desarrollador. La app no
+         hace ninguna otra peticion de red. Sin ACCESS_NETWORK_STATE/ACCESS_WIFI_STATE:
+         la IP local se obtiene con dart:io (NetworkInterface). Si el spike B0.1 obliga a
+         enlazar el socket a la red Wi-Fi con un canal nativo, entonces se anadira
+         ACCESS_NETWORK_STATE. Texto en claro (ws://) pendiente de confirmar en B0.1. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"

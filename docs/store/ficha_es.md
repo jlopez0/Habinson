@@ -65,6 +65,41 @@ Habinson está pensada para mayores de 18 años. Juega con responsabilidad.
 Algunas preguntas de Trivia proceden de Open Trivia DB (opentdb.com), CC BY-SA 4.0, traducidas y adaptadas al español.
 ```
 
+## Variante con la Mesa (SOLO para el AAB de B9; no publicar antes)
+
+Fecha: 10/12/2026 (B9, D29, D31, D32). **Las versiones 1.x sin Mesa siguen con el texto de arriba** ("sin conexión", "un solo móvil"). Al publicar el AAB con `--dart-define=MESA=true`, esa ficha deja de ser cierta y hay que cambiarla a la vez que la política (`docs/privacidad_mesa_borrador.html`), Data safety e IARC (COMPLIANCE #16, `docs/research/cumplimiento_mesa_b0.md` riesgo 1). Las tiendas comparan los metadatos con la app (Google, metadatos engañosos; Apple 2.3).
+
+Cambios sobre la descripción larga (el resto no cambia):
+
+| Dónde | Texto v1.x | Texto con Mesa |
+|---|---|---|
+| Descripción breve (máx. 80) | `Ocho juegos de grupo con un solo móvil: trivia, retos, carreras y más` | `Juegos de grupo para la mesa: con un móvil o cada uno con el suyo` · 65/80 (el recuento de juegos se actualiza con los que haya: con Cifras Locas son nueve) |
+| Línea 1 | `...para jugar en grupo con un solo móvil. Apuntáis los nombres, elegís juego y a jugar. Sin cuentas, sin anuncios y sin conexión.` | `...para jugar en grupo, con un solo móvil o cada uno con el suyo. Apuntáis los nombres, elegís juego y a jugar. Sin cuentas, sin anuncios y sin internet para jugar.` |
+| "Pensada para la mesa" | `Un solo móvil para todo el grupo.` / `Funciona sin internet.` / `Habinson no recoge datos: nombres y ajustes se guardan en tu móvil.` | `Con un solo móvil para todo el grupo, o cada uno con el suyo en la misma Wi-Fi.` / `No usa internet para jugar.` / `Sin registro, sin anuncios y sin compras.` / `Habinson no recoge datos: nombres y ajustes se guardan en tu móvil.` |
+
+Bloque nuevo (después de "Consecuencias a tu manera"):
+
+```
+Cada uno con su móvil (opcional)
+Abre una mesa en tu móvil y que los demás se unan con un código desde la misma Wi-Fi o desde tu punto de acceso. Funciona entre los móviles de la mesa, sin internet, sin cuentas y sin servidores. Solo viajan el nombre y la partida, cifrados. Está disponible en Cifras Locas y El Infiltrado; el resto de juegos se sigue jugando con un solo móvil. En la mesa se juega con fichas y retos.
+```
+
+Reglas para no desajustar la ficha:
+- No decir "sin conexión" ni "100 % offline" (la Mesa usa la red local) ni "nunca sale del dispositivo". Decir "sin internet" o "no usa internet para jugar".
+- No prometer "nadie puede leerlos": "cifrados" (riesgo 7 de B0.2).
+- No nombrar alcohol ni Sorbos: en la Mesa no hay Sorbos (D31).
+- La Mesa es opcional: no presentarla como necesaria. El Infiltrado y Cifras Locas deben decir "con un móvil o con la Mesa". Comprobar qué juegos soportan Mesa en la build final antes de listarlos.
+- Capturas: una captura de la sala de espera de la Mesa sin nombres reales y sin Sorbos (pendiente de Javier tras B7.3).
+- El juego de cifras se llama **Cifras Locas** (D32); "A ojo" era provisional y ahora es solo el nombre de la primera mecánica.
+
+Notas de la versión (propuesta para la versión con Mesa):
+
+```
+Novedades:
+- Nueva Mesa: juega cada uno con su móvil en la misma Wi-Fi. Opcional, sin internet y sin cuentas.
+- Nuevo juego: Cifras Locas, con datos reales verificados y su fecha de corte.
+```
+
 ## Palabras clave (solo App Store, máx. 100)
 
 ```

@@ -20,7 +20,7 @@ Contenido real que se declara (lo he comprobado en `assets/content/es/`):
 - **Azar simulado**: en la Carrera de caballos se apuestan fichas sin valor, de 1 a 9 más el All-in, y es el primer juego de la home.
 - **Concursos**: Trivia y Geografía (el podio de la Copa está oculto desde D26).
 - **Alcohol**: solo en el modo Sorbos de Android. El contenido JSON no menciona alcohol (lo vigila la lista negra).
-- Sin red, cuentas, chat, anuncios, compras ni ubicación. Los enlaces se abren en el navegador del sistema y son siempre los mismos (privacidad, soporte y licencias).
+- **v1.x:** sin red, cuentas, chat, anuncios, compras ni ubicación. **Build con Mesa (B9):** red local opcional entre los móviles de la mesa (el nombre y la partida van cifrados; sin chat ni texto libre; sin Sorbos en la Mesa), y sigue sin cuentas, anuncios, compras ni ubicación. Los enlaces se abren en el navegador del sistema y son siempre los mismos (privacidad, soporte y licencias).
 
 ---
 
@@ -49,7 +49,7 @@ Contenido real que se declara (lo he comprobado en `assets/content/es/`):
 | 11 | Drogas / tabaco | **No** | Lista negra |
 | 12 | Juegos de azar: ¿azar simulado / apuestas simuladas? | **Sí** | Carrera: se apuestan fichas sin valor sobre el caballo ganador |
 | 13 | ¿Apuestas con dinero real, premios reales o moneda canjeable? | **No** | Las fichas no se compran ni se canjean |
-| 14 | Interacción entre usuarios / chat / contenido de usuarios | **No** | Todo se juega en un solo móvil, sin red. Los nombres de los jugadores no salen del dispositivo |
+| 14 | Interacción entre usuarios / chat / contenido de usuarios | **v1.x sin Mesa: No** · **Build con Mesa (B9): "Sí, los usuarios interactúan"** | v1.x: todo en un solo móvil, sin red. Con Mesa (D31, B0.2 riesgo 3): el nombre de cada jugador lo ven los móviles de su mesa y las acciones de uno afectan a los demás. Detalle a anotar: solo móviles de la misma mesa, por red local, sin chat ni texto libre, solo el nombre es visible. No cambia la edad (PEGI 18). Contestar "No" es el riesgo (tergiversar). Cotejar el texto real en pantalla ❓. **Rehacer el cuestionario al subir el AAB con Mesa** |
 | 15 | ¿Comparte la ubicación del usuario? | **No** | — |
 | 16 | ¿Permite compras digitales? | **No** | — |
 | 17 | ¿Acceso a internet sin restricciones / navegador? | **No** | Solo abre enlaces fijos en el navegador del sistema |
@@ -70,7 +70,14 @@ Contenido real que se declara (lo he comprobado en `assets/content/es/`):
 | ¿Puede atraer a menores sin querer? / Detalles de la app (si lo pregunta) ❓ | **No**. Estilo de casino y fiesta adulta, sin personajes infantiles | — |
 | Casilla "Restringir el acceso de menores" (Restrict Minor Access) | **Recomendado: activarla.** No es obligatoria para Habinson: la política Age-Restricted la exige a las apps de citas, de apuestas reales y, desde el 26/08/2026, de chat anónimo. Pero es coherente con "+18" y con declarar alcohol | Google, answer/9867159 y la política Age-Restricted Content and Functionality (answer/16302250), consultadas el 27/11/2026 |
 | Anuncios | **No contiene anuncios** | — |
-| Seguridad de los datos | **No se recogen ni se comparten datos** | Ver `docs/COMPLIANCE.md` #12 |
+| Seguridad de los datos | **No se recogen ni se comparten datos** (también con Mesa, ver abajo) | Ver `docs/COMPLIANCE.md` #12 y #16 |
+
+### Build con Mesa (B9, 10/12/2026): qué cambia
+- ✅ Fuente: Google, answer/10787469 (Data safety): los datos que salen del dispositivo pero que, por el cifrado de extremo a extremo, solo pueden leer emisor y receptor, no hay que declararlos (consultada el 09/12/2026 por `habin:cumplimiento`, ver `docs/research/cumplimiento_mesa_b0.md` §1). La página no menciona redes locales ❓: es una interpretación defendible, no una confirmación.
+- **Data safety**: "¿Recoge o comparte alguno de los tipos de datos obligatorios?" → **No**. Condición: nada en claro ni en logs (el saludo `hola`/`clave`/`rechazo` no lleva texto del usuario) y sin SDK de fallos ni analítica. La justificación va anotada en `docs/store/CHECKLIST_GOOGLE_PLAY.md`.
+- **Plan B**: "Información personal > Nombre", recogido, efímero, opcional, no compartido, cifrado en tránsito.
+- **Público objetivo**: sigue "18 años o más". Si se activa "Restringir el acceso de menores", los testers de la prueba cerrada deben ser mayores de 18.
+- **Apple (B10, no ahora)**: User-Generated Content **No**, Messaging and Chat **No**, Shared Location **No** (un nombre de 16 caracteres para la mesa no es distribución amplia ni chat). Condición dura: nada de texto libre entre móviles; C4 y C6 exigirían revisarlo. Exportación de cifrado: ver D32 (no distribuir con Mesa en Francia) y `docs/research/cumplimiento_mesa_b0.md` §4.2.
 
 ⚠️ Si se activa "Restringir el acceso de menores", las cuentas de la prueba cerrada (12 testers durante 14 días) tienen que ser de mayores de 18. Avisarlo en `docs/store/mensaje_testers.md`.
 
@@ -97,7 +104,7 @@ Contenido real que se declara (lo he comprobado en `assets/content/es/`):
 | Pregunta | Respuesta | Por qué |
 |---|---|---|
 | Unrestricted Web Access | **No** | Solo enlaces fijos, que se abren fuera de la app |
-| User-Generated Content | **No** | Los nombres de jugadores son locales y nadie más los ve |
+| User-Generated Content | **No** | v1.x: los nombres de jugadores son locales y nadie más los ve. Con Mesa (B10): solo el nombre, visible para la mesa; no es distribución amplia (Apple) |
 | Social Media | **No** | — |
 | Social Media Disabled for Users Under 13 | **No / no aplica** | — |
 | Messaging and Chat | **No** | — |
@@ -157,7 +164,7 @@ Contenido real que se declara (lo he comprobado en `assets/content/es/`):
 **Resultado esperado:** 18+ en todas las regiones. En Australia, el azar simulado ya da R 18+ por sí solo (Apple, misma página).
 
 ### Otras secciones de App Store Connect (sin cambios)
-- Privacidad de la app: "Data Not Collected". Cifrado: `ITSAppUsesNonExemptEncryption = false`.
+- Privacidad de la app: "Data Not Collected". Cifrado: `ITSAppUsesNonExemptEncryption = false` (solo mientras iOS vaya con la Mesa apagada y se compruebe que el binario no lleva cifrado, COMPLIANCE #16; en B10 se revisa).
 
 ---
 

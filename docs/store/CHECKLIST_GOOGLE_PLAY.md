@@ -1,6 +1,6 @@
 # Checklist Google Play – Habinson (es.jlopez0.habinson)
 
-Orden de pasos para Javier. Respuestas según el código real (sin red propia, sin cuentas, sin anuncios; datos solo en `shared_preferences` local; `share_plus` y `url_launcher` solo abren diálogos/navegador del sistema).
+Orden de pasos para Javier. Respuestas según el código real de la v1.x (sin red propia, sin cuentas, sin anuncios; datos solo en `shared_preferences` local; `share_plus` y `url_launcher` solo abren diálogos/navegador del sistema).
 
 ## 0. Antes de nada (local)
 - [ ] Generar keystore de subida y crear `android/key.properties` (NO en git; ya está en `.gitignore`). Ver `docs/store/FIRMA_AAB.md`.
@@ -44,6 +44,17 @@ Orden de pasos para Javier. Respuestas según el código real (sin red propia, s
 - [ ] **Apps de noticias**: No. **Seguimiento de COVID**: No.
 - [ ] **Permisos sensibles**: ninguno declarado en el Manifest (ver abajo).
 
+### 3 bis. Solo para el AAB con Mesa (B9; no aplica a la v1.x) · actualizado 10/12/2026
+Orden: la v1 en producción primero (D31). Antes de subir el AAB con `--dart-define=MESA=true`:
+- [ ] **Cambiar a la vez** política de privacidad (borrador: `docs/privacidad_mesa_borrador.html`), ficha (`docs/store/ficha_es.md`, sección Mesa) y respuestas de Play. Dejar publicada una política que diga "nunca sale del dispositivo" con la Mesa activa es metadato engañoso.
+- [ ] **Seguridad de los datos**: seguir en **No recoge ni comparte datos**. Justificación para anotar (Google, answer/10787469): el nombre y la partida salen del móvil solo cifrados de extremo a extremo (X25519 + HKDF-SHA256 + AES-256-GCM, claves efímeras), entre los móviles de la mesa; el desarrollador no tiene servidor ni acceso. Condiciones a verificar antes de subir: ningún texto del usuario en `hola`/`clave`/`rechazo`, ningún log con nombres en release, sin SDK de fallos ni analítica. Plan B si Google lo cuestiona: declarar "Información personal > Nombre" como recogido, efímero, opcional, no compartido y cifrado en tránsito.
+- [ ] **IARC**: rehacer el cuestionario. Interacción entre usuarios: **Sí** (solo móviles de la misma mesa, red local, sin chat ni texto libre, solo el nombre visible). Ubicación: No. Compras: No. Edad esperada sin cambios (PEGI 18). Guardar captura del resumen.
+- [ ] **Público objetivo**: sigue 18+.
+- [ ] **Permisos**: el manifiesto principal declara `INTERNET` (desde 10/12/2026). Comprobar en el App Bundle Explorer de Play Console que el manifiesto fusionado no trae `ACCESS_WIFI_STATE`, ubicación ni Bluetooth.
+- [ ] **Países**: elegir los países de distribución **sin Francia** (propuesta D32, pendiente de confirmar por Javier).
+- [ ] **Prueba cerrada** con 3 o más Android reales en la misma Wi-Fi y en el punto de acceso del anfitrión (B9.3). La prueba cerrada de la v1 ya cuenta los 12 testers por separado.
+- [ ] Firma y envío: **pendientes, requieren OK explícito de Javier**. No se ha construido ni enviado nada.
+
 ## 4. Ficha de tienda (Presencia en Play Store > Ficha principal)
 - [ ] Descripción corta (<=80 car.) y larga (<=4000) en español (usar agente `redactor-es`). Sin menciones a otras marcas, sin "mejor/nº1", sin promesas de ganar dinero, sin referencias a apuestas reales.
 - [x] Icono 512x512: `docs/store/graficos/icono_512.png`. Gráfico de funciones 1024x500: `docs/store/graficos/grafico_funciones_1024x500.png` (generados con la P dorada y Alfa Slab One; revisar a ojo).
@@ -69,6 +80,7 @@ Orden de pasos para Javier. Respuestas según el código real (sin red propia, s
 - compileSdk 36 y targetSdk 36 OK.
 - Versión `1.0.0+1`.
 - `android:enableOnBackInvokedCallback="true"` presente.
+- **Desde 2026-12-10 el manifiesto principal declara `INTERNET`** (solo para la Mesa). La línea siguiente describe el manifiesto fusionado de la v1.0 y ya no vale para builds hechas desde `main`: volver a comprobarlo tras compilar.
 - Manifest fusionado del release (2026-11-25, `build/app/intermediates/merged_manifests/release`): sin `INTERNET`, sin AD_ID, sin permisos de audioplayers/share_plus/url_launcher. Único `uses-permission`: `es.jlopez0.habinson.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (permiso propio de AndroidX, firma local, no se declara en Play). `queries`: solo PROCESS_TEXT de Flutter. minSdk 24, targetSdk 36, `enableOnBackInvokedCallback="true"`.
 - `key.properties`, `*.jks`, `*.keystore` ignorados por git.
 - Aviso: sin `key.properties` el build release falla a propósito (ya no cae a la clave debug). Ver `docs/store/FIRMA_AAB.md`.

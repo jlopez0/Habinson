@@ -20,6 +20,13 @@ Base: `docs/CONTENIDO.md` (sección "Ficha de tienda y clasificación por edades
 
 ---
 
+> **Actualización B9 (10/12/2026, Mesa, D31/D32).** Todo lo anterior es la v1.x sin Mesa. En la build de Android con `--dart-define=MESA=true` cambian estas filas (detalle y fuentes en `docs/research/cumplimiento_mesa_b0.md`; respuestas pregunta por pregunta en `docs/store/CUESTIONARIOS_EDAD.md`):
+> - **Interacción entre usuarios**: de "No" a **"Sí"** (D31 preveía "No"; B0.2 lo corrige). Matiz: solo con los móviles de la misma mesa, por red local, sin chat ni texto libre, y solo el nombre es visible. No cambia la edad (PEGI 18). Comparte ubicación: No. Compras: No.
+> - **Contenido generado por usuarios**: IARC según el texto real del formulario; Apple (B10) "No" (no es distribución amplia). Mitigación: el anfitrión filtra los nombres y puede quitar a un asiento.
+> - **Seguridad de los datos (Play)**: sigue **"No se recogen ni se comparten datos"**, ahora por la excepción de cifrado de extremo a extremo (el nombre y la partida solo viajan cifrados, entre los móviles de la mesa; el desarrollador no recibe nada). Ya no vale "no hay cifrado en tránsito porque no hay envío". Plan B si Google lo cuestiona: declarar "Nombre" como efímero, opcional y no compartido.
+> - **Hechos**: la fila "Contenido de usuarios, chat, web abierta" pasa a "Solo el nombre del jugador, visible para los móviles de su mesa; sin chat". Permiso nuevo: `INTERNET`.
+> - **Ficha**: "sin conexión" pasa a "sin internet" (ver `docs/store/ficha_es.md`, sección de la Mesa).
+
 ## Google Play · Cuestionario IARC
 
 **Categoría:** Juego.
