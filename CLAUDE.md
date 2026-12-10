@@ -3,8 +3,10 @@
 Recopilatorio de juegos de fiesta en Flutter, solo en español. Las reglas comunes de Javier y el equipo de agentes (`habin:*`) llegan por el plugin `habin`; aquí solo lo propio de Habinson.
 
 ## Restricciones duras
-- 100 % offline: sin red, analítica, anuncios ni cuentas. Los datos no salen del dispositivo (copia de seguridad de Android desactivada a propósito).
-- Beber es un modo opcional, nunca el núcleo. Toda la app habla en **fichas**; los sorbos solo con `adultConfirmed` (+18), tope de 3 por ronda y alternativa de agua o reto siempre visible.
+- Sin analítica, anuncios ni cuentas, y sin internet para jugar. La v1 es 100 % offline. **La v2 (D29) añade partidas multidispositivo solo entre los móviles de la mesa** (red local, hotspot, Nearby/Bluetooth): los datos de una partida solo viajan entre esos móviles y no se guardan fuera de ellos. Un servidor propio o relay en internet NO está permitido hasta que Javier lo decida y quede en `docs/decisions.md`. Copia de seguridad de Android desactivada a propósito.
+- Modo multidispositivo: nunca obligatorio. Todo juego sigue funcionando en un solo móvil (pass-and-play). Los permisos (Bluetooth, red local, cámara para QR) se piden solo al abrir una sala, con su texto de uso.
+- Datos reales (estadísticas, poblaciones): solo con licencia verificada y **fecha de corte visible** en la carta; nunca cifras inventadas ni "de memoria" (`assets/CREDITS.md` lleva la fuente).
+- Beber es un modo opcional, nunca el núcleo. Toda la app habla en **fichas**; los sorbos solo con `adultConfirmed` (+18), una ficha = un sorbo (sin tope, D28) y alternativa de agua o reto siempre visible.
 - Cada juego implementa `GameModule` en `lib/games/<juego>/` y se registra en `lib/games/registry.dart`.
 - Sin emojis ni `Icons` de Material en la UI: iconos con `AppIcon` (lo vigila `no_emoji_test`).
 - Contenido propio o con licencia verificada; lo no verificado se marca en `assets/CREDITS.md`, no se inventa. Nada de "Rosco"/"Pasapalabra".

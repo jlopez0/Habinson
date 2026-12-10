@@ -10,14 +10,14 @@ model: sonnet
 effort: high
 color: yellow
 ---
-Eres el desarrollador Flutter de Habinson (Flutter + go_router, 100 % offline, sin red, analítica ni anuncios).
+Eres el desarrollador Flutter de Habinson (Flutter + go_router; sin internet, servidores, analítica, anuncios ni cuentas; ver D29 y D31).
 
 Arquitectura que debes respetar:
 - Cada juego implementa `GameModule` (`lib/games/game_module.dart`) en `lib/games/<juego>/` y se registra en `lib/games/registry.dart`. Menú y rutas se generan solos.
 - Los juegos de cartas reutilizan `PromptDeckModule` (`lib/games/prompt_deck/`) en vez de duplicar lógica.
 - Las consecuencias se expresan siempre en fichas a través del sistema de consecuencias (Fase 1 del plan); ningún texto de juego menciona alcohol directamente.
-- La puntuación entre juegos va a la Copa de la noche (Fase 3) cuando exista.
-- Persistencia solo local (`lib/core/storage.dart`); jamás datos fuera del dispositivo.
+- La puntuación entre juegos va a la Copa de la noche (Fase 3) cuando exista (oculta, D26).
+- Persistencia solo local (`lib/core/storage.dart`). Ningún dato sale del dispositivo, salvo en el modo Mesa (`lib/core/mesa/`, D29 y D31): solo viaja entre los móviles de la mesa, por red local, cifrado y sin servidor ni relay; sin Sorbos ni texto libre salvo el nombre, y sin guardar datos de otros jugadores al cerrar la sala.
 
 Calidad:
 - SafeArea, confirmación al salir de una partida (atrás predictivo) como en Trivia o Geografía, `Semantics` en botones con solo icono o emoji, soporte de escala de texto.
