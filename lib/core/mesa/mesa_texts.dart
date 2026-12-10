@@ -130,6 +130,9 @@ abstract final class MesaTexts {
       'No hay ningún juego que tengáis todos. Actualizad la app.';
   static const empezar = 'Empezar';
 
+  /// Marcador: un juego declara `tableGame` pero aún no tiene pantalla de asiento.
+  static const juegoSinAsiento = 'Este juego aún no se puede jugar en la Mesa.';
+
   // --- Quitar de la mesa --------------------------------------------------
 
   static const quitarDeLaMesa = 'Quitar de la mesa';

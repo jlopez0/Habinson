@@ -14,7 +14,8 @@ import 'domain/cifras_table.dart';
 /// alternativa "o agua o reto" va siempre en el importe (`ConsequenceBanner`) y
 /// en la regla de la preparación.
 ///
-/// TODO-CONTENIDO (A3.3): el nombre es "Cifras Locas" (decidido); el resto del texto es provisional.
+/// El juego se llama "Cifras Locas"; "A ojo", "Más o menos" y "El farol" son sus
+/// mecánicas. Textos revisados en A3.3.
 abstract final class CifrasTexts {
   // --- Módulo -------------------------------------------------------------
 
@@ -35,8 +36,8 @@ abstract final class CifrasTexts {
   static const sinCartas = 'No hay cartas disponibles';
   static const errorCartas = 'No se pudieron cargar las cartas';
   static const sinCuadra =
-      'Sin cuadra se juega a viva voz y sin puntos: solo cartas y valores.';
-  static const formaCuadra = 'Forma la cuadra para jugar con puntos.';
+      'Sin cuadra se juega a viva voz y no se apunta nada: solo cartas y cifras.';
+  static const formaCuadra = 'Forma la cuadra para llevar la cuenta.';
 
   static String rondasLabel(int n) => '$n rondas';
 
@@ -50,7 +51,7 @@ abstract final class CifrasTexts {
   /// Frase de reglas de la cabecera según el modo.
   static String reglaGeneral(ConsequenceMode modo) {
     const base =
-        'Cada carta esconde una cifra real. Acercaos lo máximo que podáis: ';
+        'Cada carta esconde una cifra real. Afinad todo lo que podáis: ';
     switch (modo) {
       case ConsequenceMode.puntos:
         return '${base}quien acierta suma fichas y quien falla las paga. Cada mecánica dice cuántas.';
@@ -69,7 +70,7 @@ abstract final class CifrasTexts {
     CifrasMecanica m,
     int jugadores,
   ) => modo != ConsequenceMode.puntos && m == CifrasMecanica.aOjo && jugadores == 2
-      ? 'Con 2 jugadores solo suma el que más se acerca; con 3 o más también le toca al más lejano.'
+      ? 'Con 2 jugadores no le toca a nadie: solo cuenta quien más se acerca. Con 3 o más, le toca a quien más se aleja.'
       : null;
 
   static String mecanicaNombre(CifrasMecanica m) => switch (m) {
@@ -84,16 +85,16 @@ abstract final class CifrasTexts {
     switch (m) {
       case CifrasMecanica.aOjo:
         return f
-            ? 'Cada uno da una cifra. Se acerca más: +2 (+3 si la clava). Con 3 o más, quien se va más lejos: −1.'
-            : 'Cada uno da una cifra. A quien más se aleja del valor real le toca.';
+            ? 'Cada uno da su cifra. Quien más se acerca: +2 (+3 si la clava). Con 5 o más, el segundo: +1. Con 3 o más, quien más se aleja: −1.'
+            : 'Cada uno da su cifra. Con 3 o más jugadores, a quien más se aleja le toca.';
       case CifrasMecanica.masMenos:
         return f
-            ? 'La carta da una referencia. ¿El valor real es más o menos? Acierto +1, fallo −1.'
+            ? 'La carta da una referencia. ¿El valor real es más o menos? Acierto: +1. Fallo: −1.'
             : 'La carta da una referencia. ¿El valor real es más o menos? A quien falla le toca.';
       case CifrasMecanica.farol:
         return f
-            ? 'Un Sabio ve el valor y enseña la verdad o un farol. Los demás votan. Acierto +1, fallo −1. El Sabio gana 1 por cada engañado (hasta 3).'
-            : 'Un Sabio ve el valor y enseña la verdad o un farol. Los demás votan. A quien se deja engañar le toca. Si nadie cae, le toca al Sabio.';
+            ? 'El Sabio ve el valor y enseña la verdad o se marca un farol. Los demás votan. Acierto: +1. Fallo: −1. El Sabio: +1 por cada uno que pica (máximo 3); si nadie pica, −1.'
+            : 'El Sabio ve el valor y enseña la verdad o se marca un farol. Los demás votan. A quien pica, le toca. Si nadie pica, le toca al Sabio.';
     }
   }
 
@@ -148,7 +149,7 @@ abstract final class CifrasTexts {
   static const instruccionAOjo =
       'Cada uno dice su cifra en voz alta. Cuando hayáis hablado todos, revelad el valor.';
   static const instruccionMasMenos =
-      'A la de tres: pulgar arriba si creéis que es más y pulgar abajo si creéis que es menos.';
+      'A la de tres: pulgar arriba si es más, pulgar abajo si es menos.';
   static const instruccionSinCuadra =
       'Decid vuestra cifra en voz alta y revelad el valor.';
   static const revelarValor = 'Revelar el valor';
@@ -239,10 +240,10 @@ abstract final class CifrasTexts {
   // --- Salir y vacíos -----------------------------------------------------
 
   static const salirTitulo = '¿Salir de la partida?';
-  static const salirCuerpo = 'Se perderá la partida en curso.';
+  static const salirCuerpo = 'La partida en curso se pierde.';
   static const seguir = 'Seguir';
   static const salir = 'Salir';
-  static const sinPartida = 'No hay ninguna partida en marcha.';
+  static const sinPartida = 'Aquí no hay ninguna cifra en juego.';
   static const prepararPartida = 'Preparar partida';
 
   // --- Cifras y fechas ----------------------------------------------------

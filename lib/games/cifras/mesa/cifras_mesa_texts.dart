@@ -1,8 +1,7 @@
 /// Textos de las vistas de asiento del juego de cifras en la Mesa (B7.2). Dart
 /// puro. Lo que ya existe en `CifrasTexts` o `MesaTexts` se reutiliza; aquí solo
-/// lo que es propio de jugar cada uno con su móvil.
+/// lo que es propio de jugar cada uno con su móvil. Revisados en A3.3.
 ///
-/// TODO-CONTENIDO (A3.3 / B9): provisionales, los revisa `contenido-fiesta`.
 /// Sin Sorbos: en la Mesa solo hay Fichas y Retos (D31).
 abstract final class CifrasMesaTexts {
   /// "Tu voto: Más".
@@ -14,9 +13,9 @@ abstract final class CifrasMesaTexts {
 
   /// Lo que ve el Sabio tras elegir.
   static String tuEleccion({required bool farol}) =>
-      farol ? 'Has marcado un farol.' : 'Has enseñado la verdad.';
+      farol ? 'Te has marcado un farol.' : 'Has enseñado la verdad.';
 
-  static const esperandoVotos = 'Esperando los votos de los demás.';
+  static const esperandoVotos = 'Esperando el voto de los demás.';
   static const esperandoSabio = 'Esperando al Sabio.';
 
   /// Quien se ha quedado fuera con "Seguir sin X".
@@ -27,7 +26,7 @@ abstract final class CifrasMesaTexts {
   static const revelarAviso = 'El valor sale a la vez en todos los móviles.';
 
   /// Pantalla final.
-  static const volverALaSala = 'Volver a la sala';
+  static const volverALaSala = 'Volver a la mesa';
   static const alVolverALaSala =
-      'Quien abrió la mesa os devuelve a la sala para elegir otra partida.';
+      'Quien abrió la mesa decide cuándo se elige otro juego.';
 }

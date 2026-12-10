@@ -112,10 +112,9 @@ class _MesaGameScreenState extends ConsumerState<MesaGameScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // TODO-CONTENIDO: texto definitivo; hoy solo se ve si un juego declara
-                  // `tableGame` sin `buildSeat`.
+                  // Solo se ve si un juego declara `tableGame` sin `buildSeat`.
                   const Text(
-                    'Este juego aún no está listo para la Mesa.',
+                    MesaTexts.juegoSinAsiento,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppColors.textMuted),
                   ),

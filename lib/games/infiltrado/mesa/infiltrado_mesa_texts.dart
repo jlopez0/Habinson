@@ -1,6 +1,5 @@
-/// Textos de El Infiltrado en la Mesa (B8.2). Dart puro.
+/// Textos de El Infiltrado en la Mesa (B8.2). Dart puro. Revisados en B9.
 ///
-/// TODO-CONTENIDO (B8.2 / B9): provisionales, los revisa `contenido-fiesta`.
 /// Sin Sorbos: en la Mesa solo hay Fichas y Retos (D31).
 abstract final class InfiltradoMesaTexts {
   static const titulo = 'El Infiltrado';
@@ -19,7 +18,7 @@ abstract final class InfiltradoMesaTexts {
       'Con 2 infiltrados hacen falta 5 jugadores o más.';
   static const reglas =
       'Cada uno ve su tarjeta en su móvil: todos tienen la misma palabra salvo '
-      'el infiltrado, que solo sabe la categoría. La palabra se elige sola y '
+      'el infiltrado, que solo sabe la categoría. La palabra sale al azar y '
       'nadie la ve antes.';
   static String necesita(int n) => 'Hacen falta al menos $n jugadores.';
   static const barajandoPalabras = 'Barajando palabras…';
@@ -39,7 +38,7 @@ abstract final class InfiltradoMesaTexts {
       'No sabes la palabra. Escucha, disimula y adivínala.';
   static const pistaCivil =
       'Da pistas sin decirla. El infiltrado tiene la oreja puesta.';
-  static const listo = 'Listo, ya la he visto';
+  static const listo = 'Ya la he visto';
   static const listoEsperando = 'Hecho. Esperando a que todos vean su tarjeta.';
   static const yaListo = 'Ya la ha visto';
 
@@ -56,12 +55,12 @@ abstract final class InfiltradoMesaTexts {
   static const votaAyuda =
       'Votad a la vez. Nadie ve vuestro voto hasta el recuento.';
   static String desempate(List<String> nombres) =>
-      'Empate. Se vota otra vez, solo entre ${_lista(nombres)}.';
+      'Empate. Se vuelve a votar solo entre ${_lista(nombres)}.';
 
   // --- Última oportunidad ---------------------------------------------------
   static String eraElInfiltrado(String nombre) => '¡$nombre era el infiltrado!';
   static String ultimaOportunidadPropia(String categoria) =>
-      'Última oportunidad: si aciertas la palabra de "$categoria", ganas igualmente. '
+      'Última oportunidad: si aciertas la palabra de «$categoria», ganas igualmente. '
       'Los demás no ven lo que escribes.';
   static String ultimaOportunidadAjena(String nombre) =>
       '$nombre se juega su última carta: si acierta la palabra, gana igualmente.';
@@ -88,7 +87,7 @@ abstract final class InfiltradoMesaTexts {
   static const infiltradosEran = 'Los infiltrados eran';
   static const votos = 'Votos';
   static String nVotos(int n) => n == 1 ? '1 voto' : '$n votos';
-  static const nadiePaga = 'Esta ronda nadie paga.';
+  static const nadiePaga = 'Esta ronda no le toca a nadie.';
 
   // --- Partida cortada ------------------------------------------------------
   static const abortoPocos =
@@ -99,9 +98,9 @@ abstract final class InfiltradoMesaTexts {
   // --- Fuera de la partida y salida ----------------------------------------
   static const fueraDeLaPartida =
       'Te has quedado fuera de esta ronda. Puedes seguir mirando.';
-  static const volverALaSala = 'Otra ronda en la sala';
+  static const volverALaSala = 'Volver a la mesa';
   static const alVolverALaSala =
-      'Quien abrió la mesa os devuelve a la sala para elegir otra partida.';
+      'Quien abrió la mesa decide cuándo se elige otro juego.';
 
   static String _lista(List<String> n) => n.length <= 1
       ? n.join()

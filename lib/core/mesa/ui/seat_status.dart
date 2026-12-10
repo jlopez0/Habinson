@@ -23,14 +23,14 @@ import '../protocol.dart' show MesaModo;
 /// el (con su asiento sin conexion se puede al momento). Plan §3.5.
 const int kMesaSeguirSinSegundos = 20;
 
-/// Textos de los componentes de partida que `MesaTexts` aun no recoge.
-// TODO-CONTENIDO: pasar a `MesaTexts` y a `docs/MICROCOPY.md` con la revision de
-// textos de la Mesa.
+/// Textos de los componentes de partida de la Mesa (estado de los asientos,
+/// respuesta oculta y voto secreto). Revisados en B9; se quedan aquí para no
+/// cambiar los identificadores que usan las pantallas y los tests.
 abstract final class MesaComponentTexts {
   static const yaRespondio = 'Ya respondió';
   static const yaHaVotado = 'Ya ha votado';
   static const esperando = 'Esperando';
-  static const noRespondio = 'No respondió';
+  static const noRespondio = 'Sin respuesta';
   static const elige = 'Elige una opción';
   static const votoSecreto = 'Tu voto es secreto.';
   static const confirmarVoto = 'Confirmar voto';
