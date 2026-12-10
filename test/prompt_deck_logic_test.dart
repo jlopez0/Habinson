@@ -126,10 +126,10 @@ void main() {
       expect(stakeHeadline(0, ConsequenceMode.retos), isNull);
     });
 
-    test('Sorbos: sin exclamación, con agua o reto y con tope de 3', () {
+    test('Sorbos: sin exclamación y con agua o reto (las cartas siguen en 1 a 3)', () {
       expect(stakeHeadline(1, ConsequenceMode.sorbos), 'Por 1 sorbo · o agua o reto');
       expect(stakeHeadline(2, ConsequenceMode.sorbos), 'Por 2 sorbos · o agua o reto');
-      expect(stakeHeadline(9, ConsequenceMode.sorbos), 'Por 3 sorbos · o agua o reto');
+      expect(stakeHeadline(9, ConsequenceMode.sorbos), 'Por 9 sorbos · o agua o reto');
     });
   });
 }

@@ -70,12 +70,11 @@ void main() {
     expect(find.text('Reto de prueba'), findsOneWidget);
   });
 
-  testWidgets('sorbos: alternativa visible y nunca más de 3', (t) async {
+  testWidgets('sorbos: alternativa visible y sin tope (D28)', (t) async {
     await t.pumpWidget(_wrap(const ConsequenceBanner(
         losses: {'Ana': 10, 'Luis': 1}, mode: ConsequenceMode.sorbos)));
-    expect(find.text('3 sorbos · o agua o reto'), findsOneWidget);
+    expect(find.text('10 sorbos · o agua o reto'), findsOneWidget);
     expect(find.text('1 sorbo · o agua o reto'), findsOneWidget);
-    expect(find.textContaining('10'), findsNothing);
     expect(find.textContaining('o agua o reto'), findsNWidgets(2));
   });
 

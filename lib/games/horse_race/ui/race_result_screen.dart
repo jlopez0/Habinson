@@ -91,15 +91,10 @@ class _RaceResultScreenState extends ConsumerState<RaceResultScreen> {
     if (ref.read(cupEnabledProvider)) {
       final s = settleChips(outcomes, r.allInTargets);
       // `recordZeros`: quien acertó con All-in y sale sin repartir queda a 0, pero sigue en la Copa.
-      ref.read(sessionProvider.notifier).award(
-        r.roundId,
-        'carrera',
-        {
-          for (final e in s.deltas.entries)
-            if (ids.contains(e.key)) e.key: e.value,
-        },
-        recordZeros: true,
-      );
+      ref.read(sessionProvider.notifier).award(r.roundId, 'carrera', {
+        for (final e in s.deltas.entries)
+          if (ids.contains(e.key)) e.key: e.value,
+      }, recordZeros: true);
     }
     ref.read(lastRaceResultProvider.notifier).markSettled();
   }
@@ -465,7 +460,12 @@ class _WinnerTicket extends StatelessWidget {
         stub: InkText(
           child: Row(
             children: [
-              RaceChip(outcome.chips, allIn: outcome.isAllIn, size: 40),
+              RaceChip(
+                outcome.chips,
+                allIn: outcome.isAllIn,
+                size: 40,
+                sips: raceUsesSips(mode),
+              ),
               const Spacer(),
               mode == ConsequenceMode.puntos
                   ? RaceStamp.cobra(delayMs: stampDelayMs)
@@ -621,7 +621,12 @@ class _Payers extends StatelessWidget {
             stub: InkText(
               child: Row(
                 children: [
-                  RaceChip(e.value, allIn: lostAllIn, size: 40),
+                  RaceChip(
+                    e.value,
+                    allIn: lostAllIn,
+                    size: 40,
+                    sips: raceUsesSips(mode),
+                  ),
                   const Spacer(),
                   mode == ConsequenceMode.puntos
                       ? RaceStamp.paga(delayMs: 150 * stampIndex++)
@@ -641,7 +646,7 @@ class _Payers extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Wrap: si el importe ("3 sorbos · o agua o reto") no cabe junto al
+                        // Wrap: si el importe ("10 sorbos · o agua o reto") no cabe junto al
                         // nombre, baja a su propia línea en vez de partirse en una columna estrecha.
                         Wrap(
                           alignment: WrapAlignment.spaceBetween,
@@ -656,10 +661,7 @@ class _Payers extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              ConsequenceBanner.amountText(
-                                loss,
-                                inCup: cupOn,
-                              ),
+                              ConsequenceBanner.amountText(loss, inCup: cupOn),
                               style: theme.textTheme.titleMedium?.copyWith(
                                 color: raceInk,
                               ),

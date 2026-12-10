@@ -468,7 +468,12 @@ class _Stepper extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ChipDrop(value: value, allIn: allIn, size: 40),
+                  ChipDrop(
+                    value: value,
+                    allIn: allIn,
+                    size: 40,
+                    sips: raceUsesSips(mode),
+                  ),
                   const SizedBox(height: 2),
                   FittedBox(
                     fit: BoxFit.scaleDown,
@@ -542,7 +547,7 @@ class _AllInButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const RaceChip(0, allIn: true, size: 34),
+              RaceChip(0, allIn: true, size: 34, sips: raceUsesSips(mode)),
               const SizedBox(width: 10),
               Flexible(
                 child: Text(

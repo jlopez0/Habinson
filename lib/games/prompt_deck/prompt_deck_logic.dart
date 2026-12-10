@@ -39,7 +39,7 @@ List<int> rollStakes(int count, Random random) => [
   for (var i = 0; i < count; i++) 1 + random.nextInt(kRoundCap),
 ];
 
-/// Titular de la apuesta de una carta según el modo, con el tope de [kRoundCap] ya aplicado.
+/// Titular de la apuesta de una carta según el modo (las cartas ya vienen en 1 a [kRoundCap]).
 /// Fichas: nada (null), no se ve ninguna apuesta. Retos: "¡Por un reto!" (el nivel del reto
 /// lo marca la intensidad, nunca se dice un número). Sorbos: sin exclamación y con la
 /// alternativa siempre visible: "Por 2 sorbos · o agua o reto".

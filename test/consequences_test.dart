@@ -23,8 +23,8 @@ void main() {
       expect(resolveLoss(5, ConsequenceMode.retos).hasAlternative, isFalse);
     });
 
-    test('sorbos: tope de 3 y alternativa agua o reto', () {
-      expect(chips.map((c) => resolveLoss(c, ConsequenceMode.sorbos).amount), [0, 1, 3, 3, 3]);
+    test('sorbos: una ficha, un sorbo (sin tope, D28) y alternativa agua o reto', () {
+      expect(chips.map((c) => resolveLoss(c, ConsequenceMode.sorbos).amount), [0, 1, 3, 5, 10]);
       expect(resolveLoss(10, ConsequenceMode.sorbos).hasAlternative, isTrue);
       expect(resolveLoss(0, ConsequenceMode.sorbos).hasAlternative, isFalse);
     });

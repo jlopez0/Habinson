@@ -20,7 +20,7 @@ String consequenceModeDescription(ConsequenceMode mode) => switch (mode) {
   ConsequenceMode.retos =>
     'Lo que pierdes se cumple con un reto. Más fuerte cuanto más pierdes.',
   ConsequenceMode.sorbos =>
-    'Opcional y solo +18. Hasta 3 por ronda · o agua o reto.',
+    'Opcional y solo +18. Una ficha, un sorbo · o agua o reto.',
 };
 
 /// Elige el modo. Sorbos exige confirmar la edad una sola vez; si se cancela,

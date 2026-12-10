@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:habinson/core/consequences/cup_flag.dart';
+import 'package:habinson/app/app_icons.dart';
 import 'package:habinson/app/cup_screen.dart';
 import 'package:habinson/core/consequences/consequences.dart';
 import 'package:habinson/core/session/session_controller.dart';
@@ -144,13 +145,13 @@ void main() {
       expect(settleChips(outcomes, const {}).deltas, {'a': 0});
     });
 
-    test('All-in perdedor paga 10; en retos y sorbos el tope lo limita', () {
+    test('All-in perdedor paga 10; en sorbos son 10 sin tope y en retos el nivel lo limita', () {
       final outcomes = settleBets(const [Bet(playerId: 'a', suit: Suit.oros, chips: Bet.allIn)], Suit.copas);
       final s = settleChips(outcomes, const {});
       expect(s.losses['a'], kAllInChips);
       expect(resolveLoss(s.losses['a']!, ConsequenceMode.puntos).amount, 10);
       expect(resolveLoss(s.losses['a']!, ConsequenceMode.retos).amount, kRoundCap);
-      expect(resolveLoss(s.losses['a']!, ConsequenceMode.sorbos).amount, kRoundCap);
+      expect(resolveLoss(s.losses['a']!, ConsequenceMode.sorbos).amount, kAllInChips);
     });
 
     test('quien pierde y además recibe un All-in suma ambas pérdidas', () {
@@ -420,13 +421,15 @@ void main() {
       expect(find.textContaining('Pagan'), findsNothing);
     });
 
-    testWidgets('modo sorbos: el All-in perdedor pide 3 sorbos y no enseña los 10 de la Copa', (tester) async {
+    testWidgets('modo sorbos: el All-in perdedor pide 10 sorbos (sin tope) y no habla de la Copa', (tester) async {
       await pump(
         tester,
         mode: 'sorbos',
         bets: const [Bet(playerId: 'p0', suit: Suit.oros, chips: Bet.allIn)],
       );
-      expect(find.text('3 sorbos · o agua o reto'), findsOneWidget);
+      expect(find.text('10 sorbos · o agua o reto'), findsOneWidget);
+      expect(find.byType(SipToken, skipOffstage: false), findsWidgets);
+      expect(find.byType(ChipToken, skipOffstage: false), findsNothing);
       expect(find.text('−10 en la Copa'), findsNothing);
       expect(find.text('Apostó All-in a Oros y falló'), findsOneWidget);
     });
@@ -480,13 +483,13 @@ void main() {
       expect(find.text('Fichas anotadas en la Copa de la noche.'), findsOneWidget);
     });
 
-    testWidgets('modo sorbos: reparte hasta 3 sorbos', (tester) async {
+    testWidgets('modo sorbos: cada All-in reparte 10 sorbos', (tester) async {
       await pump(
         tester,
         mode: 'sorbos',
         bets: const [Bet(playerId: 'p0', suit: Suit.copas, chips: Bet.allIn)],
       );
-      expect(find.textContaining('Reparte 2 All-in · hasta 3 sorbos cada uno · o agua o reto'), findsOneWidget);
+      expect(find.textContaining('Reparte 2 All-in · 10 sorbos cada uno · o agua o reto'), findsOneWidget);
       expect(find.textContaining('En la Copa, cada All-in vale'), findsNothing);
     });
   });
@@ -495,14 +498,14 @@ void main() {
     test('All-in según el modo', () {
       expect(allInShareText(ConsequenceMode.puntos, 2), 'Reparte 2 All-in a 2 personas distintas');
       expect(allInShareText(ConsequenceMode.puntos, 1), 'Reparte 1 All-in a 1 persona');
-      expect(allInShareText(ConsequenceMode.sorbos, 2), 'Reparte 2 All-in · hasta 3 sorbos cada uno · o agua o reto');
+      expect(allInShareText(ConsequenceMode.sorbos, 2), 'Reparte 2 All-in · 10 sorbos cada uno · o agua o reto');
     });
 
-    test('en Sorbos se dice "Les toca", con tope de 3 y agua o reto', () {
+    test('en Sorbos se dice "Les toca", sin tope y con agua o reto', () {
       expect(losersTitle(ConsequenceMode.sorbos), 'Les toca');
       expect(losersTitle(ConsequenceMode.puntos), 'Pagan');
       expect(losersLine(ConsequenceMode.sorbos, {'Ana': 2}), 'Les toca: Ana (2 sorbos · o agua o reto)');
-      expect(losersLine(ConsequenceMode.sorbos, {'Ana': 10}), 'Les toca: Ana (3 sorbos · o agua o reto)');
+      expect(losersLine(ConsequenceMode.sorbos, {'Ana': 10}), 'Les toca: Ana (10 sorbos · o agua o reto)');
       expect(losersLine(ConsequenceMode.puntos, {'Ana': 2}), 'Pagan: Ana (−2)');
       expect(whoPaysLabel(ConsequenceMode.sorbos), '¿A quién le toca?');
       expect(whoPaysLabel(ConsequenceMode.puntos), '¿Quién paga?');
@@ -543,18 +546,21 @@ void main() {
       }
     });
 
-    test('selector de apuesta: sin unidad ni "ficha" en Sorbos, con el tope a la vista', () {
+    test('selector de apuesta: vasos y sorbos en Sorbos, sin "ficha" ni tope', () {
       expect(stakeA11yText(ConsequenceMode.puntos, 1), '1 ficha');
       expect(stakeA11yText(ConsequenceMode.puntos, 3), '3 fichas');
-      expect(stakeA11yText(ConsequenceMode.sorbos, 3), 'Apuesta de 3');
+      expect(stakeA11yText(ConsequenceMode.sorbos, 1), '1 sorbo');
+      expect(stakeA11yText(ConsequenceMode.sorbos, 4), '4 sorbos');
       expect(stakeCaption(ConsequenceMode.puntos), 'fichas');
-      expect(stakeCaption(ConsequenceMode.sorbos), 'apuesta');
+      expect(stakeCaption(ConsequenceMode.sorbos), 'sorbos');
       expect(stakeCapNote(ConsequenceMode.puntos), isNull);
-      expect(stakeCapNote(ConsequenceMode.sorbos), 'Hasta 3 por ronda · o agua o reto');
+      expect(stakeCapNote(ConsequenceMode.sorbos), 'Cada vaso, un sorbo · o agua o reto');
       expect(allInA11yText(ConsequenceMode.puntos), 'All-in, 10 fichas');
-      expect(allInA11yText(ConsequenceMode.sorbos), 'All-in, 3 sorbos, o agua o reto');
+      expect(allInA11yText(ConsequenceMode.sorbos), 'All-in, 10 sorbos, o agua o reto');
       expect(allInButtonText(ConsequenceMode.puntos), 'All-in  ·  10 fichas');
-      expect(allInButtonText(ConsequenceMode.sorbos), 'All-in  ·  3 sorbos');
+      expect(allInButtonText(ConsequenceMode.sorbos), 'All-in  ·  10 sorbos');
+      expect(raceUsesSips(ConsequenceMode.puntos), isFalse);
+      expect(raceUsesSips(ConsequenceMode.sorbos), isTrue);
       expect(cupNoteText(ConsequenceMode.puntos), 'Fichas anotadas en la Copa de la noche.');
       expect(cupNoteText(ConsequenceMode.sorbos), 'Ya cuenta en la Copa de la noche.');
     });
@@ -632,23 +638,26 @@ void main() {
       expect(find.text('All-in  ·  10 fichas'), findsOneWidget);
       expect(find.byTooltip('Bajar apuesta'), findsOneWidget);
       expect(find.byTooltip('Subir apuesta'), findsOneWidget);
-      expect(find.textContaining('Hasta 3 por ronda'), findsNothing);
+      expect(find.textContaining('Cada vaso'), findsNothing);
+      expect(find.byType(SipToken), findsNothing);
       expect(_sem('2 fichas'), findsOneWidget);
       expect(find.text('Acertar gana el doble'), findsOneWidget);
       expect(find.text('Quien acierta suma el doble en la Copa'), findsOneWidget);
     });
 
     for (final (mode, button, note, a11y) in [
-      ('sorbos', 'All-in  ·  3 sorbos', 'Hasta 3 por ronda · o agua o reto', 'All-in, 3 sorbos, o agua o reto'),
+      ('sorbos', 'All-in  ·  10 sorbos', 'Cada vaso, un sorbo · o agua o reto', 'All-in, 10 sorbos, o agua o reto'),
     ]) {
-      testWidgets('en $mode el selector de apuesta no dice "ficha", enseña el tope y no cambia el rango', (tester) async {
+      testWidgets('en $mode el selector usa vasos, no dice "ficha" ni limita la apuesta', (tester) async {
         await pumpSetup(tester, players: 2, mode: mode);
         await tester.tap(find.widgetWithText(FilterChip, 'J0'));
         await tester.pump();
         expect(find.text(button), findsOneWidget);
         expect(find.text(note), findsOneWidget);
         expect(_sem(a11y), findsOneWidget);
-        expect(_sem('Apuesta de 2'), findsWidgets);
+        expect(find.byType(SipToken), findsWidgets);
+        expect(find.byType(ChipToken), findsNothing);
+        expect(_sem('2 sorbos'), findsWidgets);
         expect(find.byTooltip('Bajar apuesta'), findsOneWidget);
         expect(find.byTooltip('Subir apuesta'), findsOneWidget);
         expect(find.textContaining('ficha'), findsNothing);
@@ -659,7 +668,7 @@ void main() {
           await tester.tap(find.byTooltip('Subir apuesta'));
           await tester.pump(const Duration(milliseconds: 400));
         }
-        expect(_sem('Apuesta de 9'), findsWidgets);
+        expect(_sem('9 sorbos'), findsWidgets);
         expect(iconBtn('Subir apuesta').onPressed, isNotNull);
         await tester.tap(find.byTooltip('Subir apuesta'));
         await tester.pump(const Duration(milliseconds: 400));
@@ -667,7 +676,7 @@ void main() {
         expect(iconBtn('Subir apuesta').onPressed, isNull);
         await tester.tap(find.byTooltip('Bajar apuesta'));
         await tester.pump(const Duration(milliseconds: 400));
-        expect(_sem('Apuesta de 9'), findsWidgets);
+        expect(_sem('9 sorbos'), findsWidgets);
         expect(iconBtn('Subir apuesta').onPressed, isNotNull);
       });
     }

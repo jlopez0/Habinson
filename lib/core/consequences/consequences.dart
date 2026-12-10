@@ -5,7 +5,8 @@ enum ConsequenceMode { puntos, retos, sorbos }
 /// Máximo de fichas en una apuesta normal.
 const int kMaxChipsPerBet = 5;
 
-/// Tope de sorbos por evento (y nivel máximo de reto) en los modos retos y sorbos.
+/// Nivel máximo de reto y intensidad máxima de las cartas de los mazos (1 a 3).
+/// Ya no limita los sorbos: en Sorbos 1 ficha = 1 sorbo, sin tope (D28).
 const int kRoundCap = 3;
 
 /// Cantidad de un evento en Retos: siempre UN reto, nunca un número (D20). Lo que cambia
@@ -37,15 +38,15 @@ class ConsequenceLoss {
 }
 
 /// Traduce las [chips] perdidas a lo que paga el jugador en [mode].
-/// puntos = fichas; sorbos = `min(fichas, kRoundCap)`; retos = intensidad `min(fichas, kRoundCap)`
-/// (nivel del reto, ver `RetoPools`). Negativos cuentan como 0.
+/// puntos = fichas; sorbos = una ficha, un sorbo (sin tope, D28); retos = intensidad
+/// `min(fichas, kRoundCap)` (nivel del reto, ver `RetoPools`). Negativos cuentan como 0.
 ConsequenceLoss resolveLoss(int chips, ConsequenceMode mode) {
   final c = chips < 0 ? 0 : chips;
   switch (mode) {
     case ConsequenceMode.puntos:
+    case ConsequenceMode.sorbos:
       return ConsequenceLoss(mode, c);
     case ConsequenceMode.retos:
-    case ConsequenceMode.sorbos:
       return ConsequenceLoss(mode, c > kRoundCap ? kRoundCap : c);
   }
 }

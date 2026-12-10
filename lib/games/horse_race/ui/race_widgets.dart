@@ -13,23 +13,34 @@ const Color raceChipGreen = Color(0xFF2F6B4A);
 const Color _stampGreen = Color(0xFF1F6B3C);
 
 /// Ficha de apuesta: verde para fichas normales; el All-in es una ficha
-/// especial de [kAllInChips] en burdeos con halo dorado.
+/// especial de [kAllInChips] en burdeos con halo dorado. Con [sips] (modo Sorbos)
+/// se dibuja un vaso con la misma cifra: 1 vaso = 1 sorbo.
 class RaceChip extends StatelessWidget {
-  const RaceChip(this.value, {super.key, this.allIn = false, this.size = 44});
+  const RaceChip(
+    this.value, {
+    super.key,
+    this.allIn = false,
+    this.size = 44,
+    this.sips = false,
+  });
 
-  /// Fichas de la ficha dibujada (ignorado si [allIn]: vale [kAllInChips]).
+  /// Valor de la ficha dibujada (ignorado si [allIn]: vale [kAllInChips]).
   final int value;
   final bool allIn;
   final double size;
+  final bool sips;
 
   @override
   Widget build(BuildContext context) {
     if (!allIn) {
-      return ChipToken(value, size: size, color: raceChipGreen);
+      return sips
+          ? SipToken(value, size: size, color: raceChipGreen)
+          : ChipToken(value, size: size, color: raceChipGreen);
     }
     return DecoratedBox(
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
+        shape: sips ? BoxShape.rectangle : BoxShape.circle,
+        borderRadius: sips ? BorderRadius.circular(10) : null,
         border: Border.all(color: AppColors.gold, width: 2),
         boxShadow: [
           BoxShadow(
@@ -40,11 +51,9 @@ class RaceChip extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(2),
-        child: ChipToken(
-          kAllInChips,
-          size: size - 8,
-          color: AppColors.burgundy,
-        ),
+        child: sips
+            ? SipToken(kAllInChips, size: size - 8, color: AppColors.burgundy)
+            : ChipToken(kAllInChips, size: size - 8, color: AppColors.burgundy),
       ),
     );
   }
@@ -58,11 +67,13 @@ class ChipDrop extends StatelessWidget {
     required this.value,
     required this.allIn,
     this.size = 44,
+    this.sips = false,
   });
 
   final int value;
   final bool allIn;
   final double size;
+  final bool sips;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +94,8 @@ class ChipDrop extends StatelessWidget {
           value,
           allIn: allIn,
           size: size,
-          key: ValueKey('$value-$allIn'),
+          sips: sips,
+          key: ValueKey('$value-$allIn-$sips'),
         ),
       ),
     );
