@@ -258,7 +258,7 @@ class _Verdict extends ConsumerWidget {
       case DqeVerdictKind.noMajority:
         stamp = 'FALLO';
         headline = 'Nadie tenía mayoría';
-        consequence = const _Norm(DqeTexts.noMajorityNorm);
+        consequence = _Norm(DqeTexts.noMajorityNorm(mode));
     }
 
     return InfiltradoBody(

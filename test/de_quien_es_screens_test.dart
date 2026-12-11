@@ -316,11 +316,14 @@ void main() {
       expect(find.textContaining('+2'), findsNothing);
     });
 
-    testWidgets('sin mayoría: "Nadie tenía mayoría" y no paga nadie', (tester) async {
+    testWidgets('sin mayoría: "Nadie tenía mayoría" y paga todo el mundo, incluido el autor', (tester) async {
       final env = await toReading(tester);
       await _tapText(tester, 'Sin mayoría');
       expect(find.text('Nadie tenía mayoría'), findsOneWidget);
-      expect(find.text('Sin mayoría, no paga nadie.'), findsOneWidget);
+      expect(
+        find.text('Sin mayoría: paga 1 ficha todo el mundo, incluido el autor. Apuntaos vosotros.'),
+        findsOneWidget,
+      );
       expect(env.game.verdict.kind, DqeVerdictKind.noMajority);
     });
 

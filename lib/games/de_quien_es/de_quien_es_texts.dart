@@ -17,6 +17,13 @@ abstract final class DqeTexts {
     ConsequenceMode.sorbos => 'les toca 1 sorbo a cada uno · o agua o reto',
   };
 
+  /// Lo que le pasa a todo el mundo con "Sin mayoría".
+  static String everyone(ConsequenceMode mode) => switch (mode) {
+    ConsequenceMode.puntos => 'paga 1 ficha todo el mundo, incluido el autor',
+    ConsequenceMode.retos => 'le toca un reto suave a todo el mundo, incluido el autor',
+    ConsequenceMode.sorbos => 'le toca 1 sorbo · o agua o reto a todo el mundo, incluido el autor',
+  };
+
   /// Reglas del juego, una por línea, para la pantalla de preparación.
   static List<String> rules(ConsequenceMode mode) => [
     'Cada uno escribe un secreto sobre el tema, a escondidas, pasando el móvil.',
@@ -24,6 +31,7 @@ abstract final class DqeTexts {
     'Uno toca en la app al más señalado, o "Sin mayoría". El autor no confiesa: la app lo sabe.',
     'Si lo clavan, el autor ${pays(mode)}.',
     'Si fallan, quienes señalaron al equivocado ${paysEach(mode)}. Se apunta cada uno, por honor: la app no sabe quién votó a quién.',
+    'Si tocáis "Sin mayoría", ${everyone(mode)}. El autor suma igualmente en secreto.',
     'Si el autor se ríe o se delata antes del veredicto, ${pays(mode)}. También por honor.',
     'Quien no es pillado suma en secreto. El marcador sale al final.',
   ];
@@ -36,6 +44,8 @@ abstract final class DqeTexts {
   static String missNorm(ConsequenceMode mode, String name) =>
       'Quienes señalaron a $name: ${paysEach(mode)}. Apuntaos vosotros.';
 
-  /// Sin mayoría no hay equivocado al que haber votado: no paga nadie.
-  static const String noMajorityNorm = 'Sin mayoría, no paga nadie.';
+  /// Sin mayoría no hay equivocado al que haber votado: paga todo el mundo, incluido el autor.
+  /// Va por honor, como lo demás: la app no registra lo que pagan los votantes.
+  static String noMajorityNorm(ConsequenceMode mode) =>
+      'Sin mayoría: ${everyone(mode)}. Apuntaos vosotros.';
 }

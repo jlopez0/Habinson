@@ -33,7 +33,7 @@
       "Pasad el móvil: cada uno escribe un secreto sobre el tema y lo guarda. La pantalla se oculta antes de pasarlo.",
       "La app lee los secretos de uno en uno, en orden aleatorio. A la de tres, todos señaláis a quien creéis que lo escribió.",
       "Uno toca en la app al más señalado, o \"Sin mayoría\". Todos aparecen en la lista, también el autor.",
-      "Si lo clavéis, la app dice quién era y al autor le toca. Si falláis, la app no dice quién era y les toca a quienes señalasteis al equivocado. Os lo apuntáis vosotros: la app no sabe quién votó a quién.",
+      "Si lo clavéis, la app dice quién era y al autor le toca. Si falláis, la app no dice quién era y les toca a quienes señalasteis al equivocado. Si tocáis \"Sin mayoría\", les toca a todos, incluido el autor, que además suma en secreto. Os lo apuntáis vosotros: la app no sabe quién votó a quién.",
       "El autor no confiesa. Si se ríe o se delata antes del veredicto, también le toca. Al final, el marcador enseña quién engañó al grupo. El modo elegido decide qué se juega."
     ],
     "consejo": "Escribe algo que suene a ti y a cualquiera: si es demasiado raro, te delatas solo."
