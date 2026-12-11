@@ -20,18 +20,19 @@ void showTragosModerationNotice(BuildContext context) {
 /// deja Puntos y devuelve `false`.
 Future<bool> ensureAdult(BuildContext context, WidgetRef ref) async {
   if (ref.read(settingsProvider).adultConfirmed) return true;
+  final alcohol = ref.read(sorbosEnabledProvider);
   final ok = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
     builder: (ctx) => AlertDialog(
       title: const Text(adultDialogTitle),
-      content: const Column(
+      content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(adultDialogBody),
-          SizedBox(height: 8),
-          Text(adultDialogFallback),
+          Text(alcohol ? adultDialogBody : adultDialogBodyNoAlcohol),
+          const SizedBox(height: 8),
+          Text(alcohol ? adultDialogFallback : adultDialogFallbackNoAlcohol),
         ],
       ),
       actions: [

@@ -71,6 +71,12 @@ const String adultDialogBody =
     'Actívala solo si todos los presentes tienen 18 años o más.';
 const String adultDialogFallback =
     'Sin confirmar, se juega a Puntos y sin el nivel Atrevido.';
+/// Variante de la compilación sin alcohol (`SORBOS=false`): no habla de tragos.
+const String adultDialogBodyNoAlcohol =
+    'Esta parte incluye contenido adulto. '
+    'Actívala solo si todos los presentes tienen 18 años o más.';
+const String adultDialogFallbackNoAlcohol =
+    'Sin confirmar, se juega sin el nivel Atrevido.';
 const String adultDialogConfirm = 'Tengo 18 o más';
 const String adultDialogDecline = 'Seguir sin +18';
 

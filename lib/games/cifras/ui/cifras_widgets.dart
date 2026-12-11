@@ -279,11 +279,15 @@ class CifrasConsecuencias extends StatelessWidget {
     required this.deltas,
     required this.modo,
     required this.nombre,
+    this.roundKey,
   });
 
   final Map<String, int> deltas;
   final ConsequenceMode modo;
   final String Function(String id) nombre;
+
+  /// Identifica la ronda para que el aviso de pausa salga una sola vez.
+  final String? roundKey;
 
   @override
   Widget build(BuildContext context) {
@@ -315,6 +319,7 @@ class CifrasConsecuencias extends StatelessWidget {
             losses: losses,
             mode: modo,
             inCup: false,
+            roundKey: roundKey,
           ),
         ],
       ],

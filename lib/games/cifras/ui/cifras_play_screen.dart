@@ -545,6 +545,7 @@ class _Revelado extends StatelessWidget {
           deltas: rev.deltas,
           modo: p.modo,
           nombre: p.nombre,
+          roundKey: 'cifras-${p.id}-${v.ronda}',
         ),
       ],
     );
@@ -667,6 +668,7 @@ class _Rapida extends ConsumerWidget {
               deltas: r.deltas,
               modo: p.modo,
               nombre: p.nombre,
+              roundKey: 'cifras-${p.id}-${r.rondaNumero}',
             ),
           ],
         );

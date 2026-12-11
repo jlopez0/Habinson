@@ -236,7 +236,12 @@ void main() {
     testWidgets('con Sorbos activo los créditos conservan el aviso legal', (
       tester,
     ) async {
-      await _pump(tester, const CreditsScreen(), sorbos: true);
+      await _pump(
+        tester,
+        const CreditsScreen(),
+        sorbos: true,
+        prefsValues: {'settings.adultConfirmed.v1': true},
+      );
       await tester.scrollUntilVisible(
         find.text('Juega con responsabilidad'),
         300,
@@ -277,8 +282,8 @@ void main() {
         expect(text, isNot(contains('agua')), reason: h.id);
         expect(text, isNot(contains('beb')), reason: h.id);
       }
-      // Con Sorbos activo el texto no cambia.
-      expect(on['quien-es-mas-probable']!.pasos.join(' '), contains('agua'));
+      // Con Sorbos activo el texto no cambia y tampoco cita el agua (va por Dart).
+      expect(on['quien-es-mas-probable']!.pasos.join(' '), isNot(contains('agua')));
       expect(off['quien-es-mas-probable']!.pasos, isNotEmpty);
       expect(off['yo-nunca']!.pasos, isNotEmpty);
     });

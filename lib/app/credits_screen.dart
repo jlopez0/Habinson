@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/consequences/consequence_texts.dart';
+import '../core/consequences/consequences.dart';
 import '../core/consequences/sorbos_flag.dart';
+import '../core/settings/settings_controller.dart';
 import 'licenses_screen.dart';
 import 'theme.dart';
 
@@ -57,7 +59,11 @@ class CreditsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final sorbos = ref.watch(sorbosEnabledProvider);
+    // Moderación de Tragos solo con Tragos activo; si no, texto neutro (D35).
+    final sorbos =
+        ref.watch(sorbosEnabledProvider) &&
+        ref.watch(settingsProvider.select((s) => s.consequenceMode)) ==
+            ConsequenceMode.tragos;
     const muted = TextStyle(color: AppColors.textMuted, height: 1.5);
     return Scaffold(
       appBar: AppBar(title: const Text('Créditos')),

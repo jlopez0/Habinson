@@ -120,7 +120,80 @@ List<String> _puntosStrings() {
   ];
 }
 
+/// Cadenas literales de una línea de Dart (sin comentarios `//`).
+Iterable<String> _literals(String line) sync* {
+  final t = line.trimLeft();
+  if (t.startsWith('//')) return;
+  final lit = RegExp(r'''\'(?:[^\'\\]|\\.)*\'|"(?:[^"\\]|\\.)*"''');
+  for (final m in lit.allMatches(line)) {
+    // Las interpolaciones (`${tragosOAgua(n)}`) son código, no texto.
+    yield m.group(0)!.replaceAll(RegExp(r'\$\{[^}]*\}|\$\w+'), '');
+  }
+}
+
+// Palabras de tragos en una cadena de lib/: "trago", "beber/bebe..." y "agua" (no "paraguas").
+final _tragosWords = RegExp(r'trago|\bbeb|\bagua\b', caseSensitive: false);
+
+// Los únicos ficheros de lib/ que pueden tener esas palabras en una cadena: los textos
+// por modo (D35). Cualquier otro fichero con "trago/beber/agua" debe pasar por ellos.
+const _tragosTextFiles = {
+  'lib/core/consequences/consequence_texts.dart',
+  'lib/games/horse_race/race_texts.dart',
+  'lib/games/cifras/cifras_texts.dart',
+  'lib/games/de_quien_es/de_quien_es_texts.dart',
+  'lib/games/infiltrado/ui/infiltrado_setup_screen.dart',
+};
+
 void main() {
+  test('lib/: "trago", "beber" y "agua" solo en los ficheros de textos por modo', () {
+    final root = Directory('lib');
+    final hits = <String>[];
+    for (final e in root.listSync(recursive: true)) {
+      if (e is! File || !e.path.endsWith('.dart')) continue;
+      final rel = e.path.replaceAll('\\', '/');
+      if (_tragosTextFiles.contains(rel)) continue;
+      final lines = e.readAsLinesSync();
+      for (var i = 0; i < lines.length; i++) {
+        for (final s in _literals(lines[i])) {
+          if (_tragosWords.hasMatch(s)) hits.add('$rel:${i + 1}: $s');
+        }
+      }
+    }
+    expect(hits, isEmpty, reason: 'Texto de tragos fuera de modo Tragos:\n${hits.join('\n')}');
+  });
+
+  test('ayuda.json no habla de tragos, beber ni agua (el bloque va por Dart, solo en Tragos)', () {
+    final raw = File('assets/content/es/ayuda.json').readAsStringSync();
+    final hits = _tragosWords.allMatches(raw).map((m) => m.group(0)).toList();
+    expect(hits, isEmpty);
+  });
+
+  test('MesaTexts (Mesa en Puntos) no habla de tragos, beber ni agua', () {
+    final lines = File('lib/core/mesa/mesa_texts.dart').readAsLinesSync();
+    final hits = <String>[];
+    for (var i = 0; i < lines.length; i++) {
+      for (final s in _literals(lines[i])) {
+        if (_tragosWords.hasMatch(s)) hits.add('${i + 1}: $s');
+      }
+    }
+    expect(hits, isEmpty, reason: hits.join('\n'));
+  });
+
+  test('textos de bienvenida y diálogo +18 sin alcohol son neutros', () {
+    for (final s in [
+      moderationWelcomeNoAlcohol,
+      moderationStake,
+      adultDialogBodyNoAlcohol,
+      adultDialogFallbackNoAlcohol,
+      adultDialogTitle,
+      adultDialogConfirm,
+      adultDialogDecline,
+    ]) {
+      expect(_tragosWords.hasMatch(s), isFalse, reason: 'Neutro dice: "$s"');
+      expect(RegExp('alcohol', caseSensitive: false).hasMatch(s), isFalse, reason: s);
+    }
+  });
+
   test('lib/ no contiene emojis de bebida ni palabras de embriaguez', () {
     final root = Directory('lib');
     expect(root.existsSync(), isTrue, reason: 'Ejecutar desde la raíz del paquete');

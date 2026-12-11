@@ -361,6 +361,7 @@ class _PromptDeckPlayScreenState extends ConsumerState<PromptDeckPlayScreen> {
                     bannerKey: const ValueKey('fixed-banner'),
                     who: _ConsequenceSection.fixedWho,
                     chips: _stakeAt(_index)!,
+                    roundKey: 'deck-${game.id}-${deck[_index].id}',
                   ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
@@ -409,8 +410,10 @@ class _ConsequenceSection extends ConsumerWidget {
     required this.bannerKey,
     required this.who,
     required this.chips,
+    required this.roundKey,
   });
 
+  final String roundKey;
   final Key bannerKey;
   final String who;
   final int chips;
@@ -438,6 +441,7 @@ class _ConsequenceSection extends ConsumerWidget {
             key: bannerKey,
             losses: {who: chips},
             mode: mode,
+            roundKey: roundKey,
           ),
         ),
       ),

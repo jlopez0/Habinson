@@ -312,3 +312,4 @@ Pendiente de que lo valide Javier: el valor de 10 fichas.
 - **Mesa**: provisionalmente en Puntos hasta la fase 4 (`cs:2`, +18 por dispositivo). No se toca `protocol.dart`, `p:1` ni `cs:1`.
 - **Textos**: vocabulario en `lib/core/consequences/consequence_texts.dart` (fuente `docs/research/textos_tragos.md`). `no_alcohol_text_test` ahora permite "trago/beber/alcohol" en `lib/`, vigila que `assets/content/es` no mencione alcohol y que Puntos no diga "trago", "beber" ni "agua".
 - **Pendiente**: icono (fase 3), Mesa `cs:2` (fase 4), tiendas y COMPLIANCE (fase 5).
+- **Texto neutro antes del +18** (revision fase 2): sin +18 confirmado, en Puntos o en un build con `SORBOS=false` no se ve ningun texto de tragos, beber ni agua (bienvenida, creditos, ayuda, dialogo +18). La ayuda no nombra tragos en el JSON: el bloque "Tragos con cabeza" se pinta desde Dart solo en Tragos. `no_alcohol_text_test` vigila que esas palabras solo esten en los ficheros de textos por modo.
