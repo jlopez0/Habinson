@@ -13,6 +13,7 @@ import '../../../core/players/player.dart';
 import '../../../core/players/player_widgets.dart';
 import '../../../core/players/players_controller.dart';
 import '../../../core/session/session_controller.dart';
+import '../../../core/ui/drink_token.dart';
 import '../../../core/audio/app_sound.dart';
 import '../../../core/settings/app_feedback.dart';
 import '../../../core/settings/settings_controller.dart';
@@ -628,13 +629,25 @@ class _Payers extends StatelessWidget {
             stub: InkText(
               child: Row(
                 children: [
-                  RaceChip(
-                    e.value,
-                    allIn: lostAllIn,
-                    size: 40,
-                    sips: raceUsesSips(mode),
+                  // "o agua": el agua con el mismo tamaño que el trago; con
+                  // letra grande baja a otra línea en vez de desbordar.
+                  Expanded(
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        RaceChip(
+                          e.value,
+                          allIn: lostAllIn,
+                          size: 40,
+                          sips: raceUsesSips(mode),
+                        ),
+                        if (raceUsesSips(mode))
+                          const DrinkToken(water: true, size: 40),
+                      ],
+                    ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 8),
                   mode == ConsequenceMode.puntos
                       ? RaceStamp.resta(delayMs: 150 * stampIndex++)
                       : RaceStamp.leToca(delayMs: 150 * stampIndex++),

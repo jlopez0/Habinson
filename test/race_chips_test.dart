@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:habinson/core/consequences/cup_flag.dart';
 import 'package:habinson/app/app_icons.dart';
+import 'package:habinson/core/ui/drink_token.dart';
 import 'package:habinson/app/cup_screen.dart';
 import 'package:habinson/core/consequences/consequence_texts.dart';
 import 'package:habinson/core/consequences/consequences.dart';
@@ -428,7 +429,7 @@ void main() {
         bets: const [Bet(playerId: 'p0', suit: Suit.oros, chips: Bet.allIn)],
       );
       expect(find.text('10 tragos o agua'), findsOneWidget);
-      expect(find.byType(SipToken, skipOffstage: false), findsWidgets);
+      expect(find.byType(DrinkToken, skipOffstage: false), findsWidgets);
       expect(find.byType(ChipToken, skipOffstage: false), findsNothing);
       expect(find.text('−10 en la Copa'), findsNothing);
       expect(find.text('Apostó All-in a Oros y falló'), findsOneWidget);
@@ -637,7 +638,7 @@ void main() {
       expect(find.byTooltip('Bajar apuesta'), findsOneWidget);
       expect(find.byTooltip('Subir apuesta'), findsOneWidget);
       expect(find.textContaining('Cada vaso'), findsNothing);
-      expect(find.byType(SipToken), findsNothing);
+      expect(find.byType(DrinkToken), findsNothing);
       expect(_sem('2 puntos'), findsOneWidget);
       expect(find.text('Quien acierta suma el doble'), findsOneWidget);
       expect(find.text('Suma el doble en la Copa.'), findsOneWidget);
@@ -653,7 +654,7 @@ void main() {
         expect(find.text(button), findsOneWidget);
         expect(find.text(note), findsOneWidget);
         expect(_sem(a11y), findsOneWidget);
-        expect(find.byType(SipToken), findsWidgets);
+        expect(find.byType(DrinkToken), findsWidgets);
         expect(find.byType(ChipToken), findsNothing);
         expect(_sem('2 tragos'), findsWidgets);
         expect(find.byTooltip('Bajar apuesta'), findsOneWidget);

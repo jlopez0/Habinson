@@ -16,6 +16,13 @@ String unitText(ConsequenceMode mode, int n) =>
 /// `3 tragos o agua`: el agua con el mismo peso que la cifra, en la misma frase.
 String tragosOAgua(int n) => '${tragosText(n)} o agua';
 
+/// Etiqueta de accesibilidad del icono de trago ([DrinkToken]): "Trago",
+/// "3 tragos", "Agua" o "Agua, 3". Solo se pinta en Tragos.
+String drinkTokenLabel({required bool water, int? value}) {
+  if (water) return value == null ? 'Agua' : 'Agua, $value';
+  return value == null ? 'Trago' : tragosText(value);
+}
+
 // --- Modo ------------------------------------------------------------------
 
 String consequenceModeLabel(ConsequenceMode mode) => switch (mode) {

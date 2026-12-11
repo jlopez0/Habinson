@@ -165,7 +165,7 @@ class CreditsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Sonidos de mesa (fichas, cartas y podio): Kenney (kenney.nl), '
+              'Sonidos de mesa (cartas, apuestas y podio): Kenney (kenney.nl), '
               'licencia CC0 1.0. Atribución voluntaria. Los sonidos de acierto y fallo '
               'son obra propia, generados por código.',
               style: muted,
@@ -191,7 +191,7 @@ class CreditsScreen extends ConsumerWidget {
               'Tipografías: Alfa Slab One (© 2016 The Alfa Slab One Project Authors) y '
               'Figtree (© 2022 The Figtree Project Authors), con licencia SIL Open Font License 1.1.\n'
               'Confeti: paquete confetti (MIT), de Felix Angelov.\n'
-              'Trofeo, mascota, fichas y medallas: dibujados para esta app.',
+              'Trofeo, mascota, marcadores y medallas: dibujados para esta app.',
               style: muted,
             ),
             Align(

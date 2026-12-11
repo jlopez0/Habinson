@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_icons.dart';
 import '../../../app/theme.dart';
+import '../../../core/ui/drink_token.dart';
 import '../domain/bets.dart';
 
 /// Tinta oscura para texto sobre boleto (papel claro).
@@ -12,9 +13,10 @@ const Color raceChipGreen = Color(0xFF2F6B4A);
 
 const Color _stampGreen = Color(0xFF1F6B3C);
 
-/// Ficha de apuesta: verde para fichas normales; el All-in es una ficha
-/// especial de [kAllInChips] en burdeos con halo dorado. Con [sips] (modo Tragos)
-/// se dibuja un vaso con la misma cifra: 1 vaso = 1 trago.
+/// Marcador de apuesta: ficha verde de puntos; el All-in es una ficha especial
+/// de [kAllInChips] en burdeos con halo dorado. Con [sips] (modo Tragos) se
+/// dibuja el chupito ([DrinkToken]) con la misma cifra: 1 chupito = 1 trago.
+/// En Puntos nunca sale el chupito.
 class RaceChip extends StatelessWidget {
   const RaceChip(
     this.value, {
@@ -34,7 +36,7 @@ class RaceChip extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!allIn) {
       return sips
-          ? SipToken(value, size: size, color: raceChipGreen)
+          ? DrinkToken(value: value, size: size)
           : ChipToken(value, size: size, color: raceChipGreen);
     }
     return DecoratedBox(
@@ -52,7 +54,7 @@ class RaceChip extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(2),
         child: sips
-            ? SipToken(kAllInChips, size: size - 8, color: AppColors.burgundy)
+            ? DrinkToken(value: kAllInChips, size: size - 8)
             : ChipToken(kAllInChips, size: size - 8, color: AppColors.burgundy),
       ),
     );
