@@ -35,7 +35,7 @@ void main() {
     await tester.tap(find.text('Tragos'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
-    expect(find.textContaining('Nadie está obligado a beber'), findsOneWidget);
+    expect(find.textContaining('contenido adulto y tragos (alcohol)'), findsOneWidget);
     await tester.tap(find.text('Seguir sin +18'));
     await tester.pumpAndSettle();
     final s = c.read(settingsProvider);

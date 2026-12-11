@@ -72,7 +72,6 @@ void main() {
       for (final s in _all(m)) {
         expect(s.runes.every((r) => r < 0x2190 || r == 0x00B7), isTrue, reason: s);
         expect(s.toLowerCase(), isNot(contains('beb')));
-        expect(s.toLowerCase(), isNot(contains('trago')));
       }
     }
   });

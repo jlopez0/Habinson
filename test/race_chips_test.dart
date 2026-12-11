@@ -448,8 +448,8 @@ void main() {
         );
         await tester.pump(const Duration(seconds: 2));
         expect(find.text('Reparten'), findsOneWidget, reason: mode);
-        expect(find.text('Ana acierta'), findsOneWidget, reason: mode);
-        expect(find.text('ACIERTA', skipOffstage: false), findsOneWidget, reason: mode);
+        expect(find.text('Ana reparte 3 tragos'), findsOneWidget, reason: mode);
+        expect(find.text('REPARTE', skipOffstage: false), findsOneWidget, reason: mode);
         expect(find.text('Les toca'), findsOneWidget, reason: mode);
         expect(find.text('LE TOCA', skipOffstage: false), findsNWidgets(2), reason: mode);
         expect(find.text('Apostó a Copas'), findsOneWidget, reason: mode);
@@ -517,7 +517,7 @@ void main() {
       expect(winnersTitle(ConsequenceMode.puntos), 'Suman');
       expect(winnersTitle(ConsequenceMode.tragos), 'Reparten');
       expect(winnerTicketTitle(ConsequenceMode.puntos, 'Ana', 3), 'Ana suma 3 puntos');
-      expect(winnerTicketTitle(ConsequenceMode.tragos, 'Ana', 3), 'Ana acierta');
+      expect(winnerTicketTitle(ConsequenceMode.tragos, 'Ana', 3), 'Ana reparte 3 tragos');
       expect(betReasonText(ConsequenceMode.puntos, bet), 'Apostó 3 puntos a Oros');
       expect(betReasonText(ConsequenceMode.puntos, bet, failed: true), 'Apostó 3 puntos a Oros y falló');
       expect(betReasonText(ConsequenceMode.tragos, bet), 'Apostó a Oros');
@@ -639,8 +639,8 @@ void main() {
       expect(find.textContaining('Cada vaso'), findsNothing);
       expect(find.byType(SipToken), findsNothing);
       expect(_sem('2 puntos'), findsOneWidget);
-      expect(find.text('Acertar gana el doble'), findsOneWidget);
-      expect(find.text('Quien acierta suma el doble en la Copa'), findsOneWidget);
+      expect(find.text('Quien acierta suma el doble'), findsOneWidget);
+      expect(find.text('Suma el doble en la Copa.'), findsOneWidget);
     });
 
     for (final (mode, button, note, a11y) in [

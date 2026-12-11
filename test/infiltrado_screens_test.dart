@@ -211,7 +211,7 @@ void main() {
         prefsInit: {'settings.consequenceMode.v1': 'tragos', 'settings.adultConfirmed.v1': true},
       );
       expect(find.textContaining('le tocan 2 tragos'), findsOneWidget);
-      expect(find.textContaining('o agua'), findsOneWidget);
+      expect(find.textContaining('Siempre vale agua'), findsOneWidget);
       expect(find.textContaining('resta 2 puntos'), findsNothing);
     });
 
