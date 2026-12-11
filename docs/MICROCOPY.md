@@ -247,7 +247,7 @@ En Retos nunca se escribe "N retos". Cada evento con consecuencia muestra UN ret
 | Yo nunca ("Quien lo haya hecho") | `Un reto` + el reto de nivel según la intensidad aleatoria 1 a 3 de la carta (sin titular en la carta) |
 | Selector de modo (home y Ajustes) | `Lo que pierdes se cumple con un reto. Más fuerte cuanto más pierdes.` |
 | Carrera | No se ofrece en Retos (D21): ya no hay nota bajo `Boletos` ni All-in de reto |
-| Copa (sin Carrera) | `Cuentan: El Infiltrado` · `Aquí cuentan los votos. Manda quien acaba con más fichas.` · vacío: `Jugad a El Infiltrado y aquí saldrá quién manda.` |
+| Copa (sin Carrera) | `Cuentan: El Infiltrado` · `Aquí cuentan los votos. Manda quien acaba con más fichas.` · vacío: `Para que aquí salga quién manda, jugad a El Infiltrado y ¿De quién es?` (la lista sale del registro; sin punto si acaba en "?") |
 | Infiltrado (reglas) | `si lo pilláis, le toca un reto picante; si se escapa, un reto suave a cada uno de los demás.` |
 
 ## Mesa: cada uno con su móvil (B5.1, 2026-12-09, D29 y D31)

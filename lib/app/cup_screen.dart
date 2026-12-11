@@ -69,6 +69,11 @@ String _howItWorks(ConsequenceMode mode) {
 String _countingLine(ConsequenceMode mode) =>
     'Cuentan: ${joinNames(_countingTitles(mode))}';
 
+/// Frase del estado vacío. Los títulos van al final y la frase no repite la "y" de la lista;
+/// si el último título ya cierra con "?" (¿De quién es?), no se añade punto.
+String _emptyHint(String names) =>
+    'Para que aquí salga quién manda, jugad a $names${names.endsWith('?') ? '' : '.'}';
+
 const _removedPlayer = 'Jugador retirado';
 
 /// Mensaje de chat corto con la Copa (solo texto, sin datos personales).
@@ -231,7 +236,7 @@ class _EmptyCup extends StatelessWidget {
           const SizedBox(height: 8),
           // Los juegos que suman salen del registro: nada fijo en el texto.
           Text(
-            'Jugad a ${joinNames(_countingTitles(mode))} y aquí saldrá quién manda.',
+            _emptyHint(joinNames(_countingTitles(mode))),
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.textMuted),
           ),

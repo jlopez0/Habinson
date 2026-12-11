@@ -161,7 +161,7 @@ void main() {
     expect(find.text('Aún no hay rondas que cuenten'), findsOneWidget);
     expect(find.text('Aún no ha corrido nadie'), findsNothing);
     expect(
-      find.textContaining('Jugad a Carrera de caballos, El Infiltrado y ¿De quién es?'),
+      find.text('Para que aquí salga quién manda, jugad a Carrera de caballos, El Infiltrado y ¿De quién es?'),
       findsOneWidget,
     );
     expect(find.byTooltip('Compartir la Copa'), findsNothing);
@@ -199,7 +199,7 @@ void main() {
     );
     expect(find.text('Aún no hay rondas que cuenten'), findsOneWidget);
     expect(
-      find.textContaining('Jugad a El Infiltrado y ¿De quién es? y aquí saldrá quién manda.'),
+      find.text('Para que aquí salga quién manda, jugad a El Infiltrado y ¿De quién es?'),
       findsOneWidget,
     );
     expect(find.textContaining('Carrera'), findsNothing);
