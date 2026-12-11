@@ -166,6 +166,39 @@ class _DeQuienEsSetupScreenState extends ConsumerState<DeQuienEsSetupScreen> {
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
           children: [
             _RulesCard(rules: DqeTexts.rules(mode)),
+            const _SectionTitle('Tema'),
+            _TopicCard(
+              text: _free ? null : _topic?.text,
+              free: _free,
+              loading: topics == null,
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: canOther
+                        ? () {
+                            AppFeedback.selection();
+                            _redraw(topics, other: true);
+                          }
+                        : null,
+                    icon: AppIcon.shuffle.widget(size: 20),
+                    label: const Text('Otro tema'),
+                  ),
+                ),
+              ],
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Tema libre'),
+              subtitle: const Text('Sin tema: cada uno escribe lo que quiera'),
+              value: _free,
+              onChanged: (v) {
+                AppFeedback.selection();
+                setState(() => _free = v);
+              },
+            ),
             const _SectionTitle('¿Quién juega?'),
             if (players.isEmpty)
               const Padding(
@@ -208,39 +241,6 @@ class _DeQuienEsSetupScreenState extends ConsumerState<DeQuienEsSetupScreen> {
                   style: const TextStyle(color: GameColors.mutedText),
                 ),
               ),
-            const _SectionTitle('Tema'),
-            _TopicCard(
-              text: _free ? null : _topic?.text,
-              free: _free,
-              loading: topics == null,
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: canOther
-                        ? () {
-                            AppFeedback.selection();
-                            _redraw(topics, other: true);
-                          }
-                        : null,
-                    icon: AppIcon.shuffle.widget(size: 20),
-                    label: const Text('Otro tema'),
-                  ),
-                ),
-              ],
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Tema libre'),
-              subtitle: const Text('Sin tema: cada uno escribe lo que quiera'),
-              value: _free,
-              onChanged: (v) {
-                AppFeedback.selection();
-                setState(() => _free = v);
-              },
-            ),
             if (showLevels) ...[
               const _SectionTitle('Nivel de los temas'),
               LevelChips(
