@@ -26,6 +26,19 @@
     "consejo": "Si te toca ser infiltrado, escucha mucho y habla poco: la categoría es tu mejor pista."
   },
   {
+    "id": "de-quien-es",
+    "titulo": "¿Cómo se juega a ¿De quién es?",
+    "pasos": [
+      "Necesitáis de 3 a 10 personas. La app sortea un tema, o podéis jugar con tema libre.",
+      "Pasad el móvil: cada uno escribe un secreto sobre el tema y lo guarda. La pantalla se oculta antes de pasarlo.",
+      "La app lee los secretos de uno en uno, en orden aleatorio. A la de tres, todos señaláis a quien creéis que lo escribió.",
+      "Uno toca en la app al más señalado, o \"Sin mayoría\". Todos aparecen en la lista, también el autor.",
+      "Si lo clavéis, la app dice quién era y al autor le toca. Si falláis, la app no dice quién era y les toca a quienes señalasteis al equivocado. Os lo apuntáis vosotros: la app no sabe quién votó a quién.",
+      "El autor no confiesa. Si se ríe o se delata antes del veredicto, también le toca. Al final, el marcador enseña quién engañó al grupo. El modo elegido decide qué se juega."
+    ],
+    "consejo": "Escribe algo que suene a ti y a cualquiera: si es demasiado raro, te delatas solo."
+  },
+  {
     "id": "trivia",
     "titulo": "¿Cómo se juega a Trivia?",
     "pasos": [
@@ -111,7 +124,7 @@
     "id": "copa",
     "titulo": "¿Cómo funciona la Copa de la noche?",
     "pasos": [
-      "Solo cuentan la Carrera de caballos y El Infiltrado: lo que se apuesta y lo que se vota. En modo Retos no hay Carrera.",
+      "Solo cuentan la Carrera de caballos, El Infiltrado y ¿De quién es?: lo que se apuesta y lo que se vota. En modo Retos no hay Carrera.",
       "La Copa cuenta en fichas, sea cual sea el modo: cada ronda suma o resta. Manda quien acaba con más.",
       "Los demás juegos no se apuntan: se juegan por el gusto de jugar.",
       "Pasadas 12 horas, la Copa os ofrece empezar otra noche. También podéis tocar «Nueva noche» cuando queráis."

@@ -52,6 +52,7 @@ enum GameIconKind {
   quePreferirias('que-preferirias', Color(0xFFB57BEE)),
   yoNunca('yo-nunca', Color(0xFFE5575C)),
   cifras('cifras', Color(0xFFD98BC4)),
+  deQuienEs('de-quien-es', Color(0xFF5BB5D9)),
   copa('copa', AppColors.brass);
 
   const GameIconKind(this.id, this.color);
@@ -69,6 +70,7 @@ enum GameIconKind {
     quePreferirias => _D.scales,
     yoNunca => _D.fingerprint,
     cifras => _D.calculator,
+    deQuienEs => _D.eye,
     copa => _D.trophy,
   };
 

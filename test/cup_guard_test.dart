@@ -6,9 +6,9 @@ import 'package:habinson/games/game_module.dart';
 import 'package:habinson/games/prompt_deck/prompt_deck_module.dart';
 import 'package:habinson/games/registry.dart';
 
-/// Guardia de la Copa (opción C, docs/research/ux_previa.md): solo Carrera e Infiltrado
-/// anotan en la Copa. Si un juego nuevo quiere sumar, hay que decidirlo a propósito y
-/// tocar este test.
+/// Guardia de la Copa (opción C, docs/research/ux_previa.md): solo Carrera, Infiltrado y
+/// ¿De quién es? (D34) anotan en la Copa. Si un juego nuevo quiere sumar, hay que decidirlo
+/// a propósito y tocar este test.
 class _SinCopa extends GameModule {
   const _SinCopa();
 
@@ -29,12 +29,12 @@ void main() {
     expect(const _SinCopa().scoresCup, isFalse);
   });
 
-  test('los juegos que suman a la Copa son exactamente Carrera e Infiltrado', () {
+  test('los juegos que suman a la Copa son exactamente Carrera, Infiltrado y ¿De quién es?', () {
     final ids = {
       for (final g in gameModules)
         if (g.scoresCup) g.id,
     };
-    expect(ids, {'carrera', 'infiltrado'});
+    expect(ids, {'carrera', 'infiltrado', 'de-quien-es'});
   });
 
   test('ningún mazo de cartas suma a la Copa', () {
@@ -43,11 +43,12 @@ void main() {
     expect(decks.where((g) => g.scoresCup), isEmpty);
   });
 
-  test('solo Carrera e Infiltrado llaman a SessionNotifier.award', () {
+  test('solo Carrera, Infiltrado y ¿De quién es? llaman a SessionNotifier.award', () {
     // Los únicos archivos de lib/ que escriben en la Copa. El controlador de la sesión
-    // define el método; los otros dos son los resultados de los juegos que suman.
+    // define el método; los otros son los resultados de los juegos que suman.
     const allowed = {
       'lib/core/session/session_controller.dart',
+      'lib/games/de_quien_es/de_quien_es_store.dart',
       'lib/games/horse_race/ui/race_result_screen.dart',
       'lib/games/infiltrado/infiltrado_store.dart',
     };
