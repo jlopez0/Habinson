@@ -44,26 +44,30 @@ class SettingsController extends Notifier<AppSettings> {
   @override
   AppSettings build() {
     final prefs = ref.read(sharedPreferencesProvider);
-    final adult = _readBool(prefs.get(_adultKey), false);
-    var mode = ConsequenceMode.puntos;
-    final rawMode = prefs.get(_modeKey);
-    final stored = rawMode is String ? rawMode : null;
-    for (final m in ConsequenceMode.values) {
-      if (m.name == stored) mode = m;
-    }
-    // Sorbos sin confirmación de edad (o en una compilación sin Sorbos) nunca es válido,
-    // aunque el valor guardado lo diga. La preferencia guardada no se toca.
-    if (mode == ConsequenceMode.sorbos && (!adult || !_sorbosEnabled)) {
-      mode = ConsequenceMode.puntos;
-    }
     final s = AppSettings(
       sound: _readBool(prefs.get(_soundKey), true),
       vibration: _readBool(prefs.get(_vibrationKey), true),
-      consequenceMode: mode,
-      adultConfirmed: adult,
+      consequenceMode: _effectiveMode(_readAdult()),
+      adultConfirmed: _readAdult(),
     );
     _sync(s);
     return s;
+  }
+
+  bool _readAdult() =>
+      _readBool(ref.read(sharedPreferencesProvider).get(_adultKey), false);
+
+  /// Modo efectivo a partir de lo guardado (con migración de los valores antiguos):
+  /// `puntos` se queda; `tragos`, `sorbos`, `retos`, ausente o desconocido valen `tragos`.
+  /// Sin +18 confirmado (o en una compilación sin Sorbos) el modo efectivo es siempre
+  /// `puntos`; lo guardado no se toca.
+  ConsequenceMode _effectiveMode(bool adult) {
+    final raw = ref.read(sharedPreferencesProvider).get(_modeKey);
+    final stored = raw is String ? raw : null;
+    if (stored == ConsequenceMode.puntos.name) return ConsequenceMode.puntos;
+    return adult && _sorbosEnabled
+        ? ConsequenceMode.tragos
+        : ConsequenceMode.puntos;
   }
 
   // Tolerante: una clave con otro tipo (prefs corruptas) devuelve el valor por defecto.
@@ -83,10 +87,10 @@ class SettingsController extends Notifier<AppSettings> {
 
   bool get _sorbosEnabled => ref.read(sorbosEnabledProvider);
 
-  /// No hace nada si se pide `sorbos` sin haber confirmado la edad (`adultConfirmed`)
+  /// No hace nada si se pide `tragos` sin haber confirmado la edad (`adultConfirmed`)
   /// o en una compilación sin Sorbos.
   void setConsequenceMode(ConsequenceMode mode) {
-    if (mode == ConsequenceMode.sorbos &&
+    if (mode == ConsequenceMode.tragos &&
         (!state.adultConfirmed || !_sorbosEnabled)) {
       return;
     }
@@ -95,9 +99,13 @@ class SettingsController extends Notifier<AppSettings> {
   }
 
   /// Registra que el usuario confirmó ser mayor de edad (diálogo +18). Persistente.
+  /// El modo efectivo se recalcula con lo guardado (p. ej. `tragos` o ausente).
   void confirmAdult() {
     ref.read(sharedPreferencesProvider).setBool(_adultKey, true);
-    state = state.copyWith(adultConfirmed: true);
+    state = state.copyWith(
+      adultConfirmed: true,
+      consequenceMode: _effectiveMode(true),
+    );
   }
 
   void _sync(AppSettings s) {

@@ -73,8 +73,8 @@ void main() {
       addTearDown(c.dispose);
       c.read(settingsProvider.notifier)
         ..confirmAdult()
-        ..setConsequenceMode(ConsequenceMode.sorbos);
-      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.sorbos);
+        ..setConsequenceMode(ConsequenceMode.tragos);
+      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.tragos);
     });
 
     test('sin Sorbos, setConsequenceMode(sorbos) no hace nada', () async {
@@ -83,7 +83,7 @@ void main() {
       }, sorbos: false);
       addTearDown(c.dispose);
       final n = c.read(settingsProvider.notifier);
-      n.setConsequenceMode(ConsequenceMode.sorbos);
+      n.setConsequenceMode(ConsequenceMode.tragos);
       expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.puntos);
       expect(
         c
@@ -92,9 +92,9 @@ void main() {
         isNull,
         reason: 'no debe guardarse nada',
       );
-      // Retos sigue funcionando.
-      n.setConsequenceMode(ConsequenceMode.retos);
-      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.retos);
+      // Puntos sigue funcionando.
+      n.setConsequenceMode(ConsequenceMode.puntos);
+      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.puntos);
     });
 
     test(
@@ -119,26 +119,25 @@ void main() {
       },
     );
 
-    test('sin Sorbos, retos guardado se conserva', () async {
+    test('sin Sorbos, puntos guardado se conserva', () async {
       final c = await _container({
-        'settings.consequenceMode.v1': 'retos',
+        'settings.consequenceMode.v1': 'puntos',
       }, sorbos: false);
       addTearDown(c.dispose);
-      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.retos);
+      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.puntos);
     });
 
-    test('el enum conserva puntos, retos y sorbos (session.v1 intacto)', () {
+    test('el enum tiene tragos y puntos (los guardados antiguos se migran)', () {
       expect(ConsequenceMode.values.map((m) => m.name), [
+        'tragos',
         'puntos',
-        'retos',
-        'sorbos',
       ]);
     });
   });
 
   group('selector de modo', () {
     testWidgets(
-      'sin Sorbos el selector de Ajustes solo ofrece Fichas y Retos',
+      'sin Sorbos el selector de Ajustes solo ofrece Puntos',
       (tester) async {
         await _pump(
           tester,
@@ -146,9 +145,8 @@ void main() {
           sorbos: false,
           prefsValues: {'settings.adultConfirmed.v1': true},
         );
-        expect(find.text('Fichas'), findsOneWidget);
-        expect(find.text('Retos'), findsOneWidget);
-        expect(find.text('Sorbos'), findsNothing);
+        expect(find.text('Puntos'), findsOneWidget);
+        expect(find.text('Tragos'), findsNothing);
         expect(find.textContaining('sorbo', findRichText: true), findsNothing);
         expect(find.textContaining('+18'), findsNothing);
       },
@@ -162,11 +160,11 @@ void main() {
           const Scaffold(body: ConsequenceModeSelector()),
           sorbos: true,
         );
-        expect(find.text('Sorbos'), findsOneWidget);
+        expect(find.text('Tragos'), findsOneWidget);
       },
     );
 
-    testWidgets('sin Sorbos, un modo sorbos guardado muestra Fichas', (
+    testWidgets('sin Sorbos, un modo tragos guardado muestra Puntos', (
       tester,
     ) async {
       await _pump(
@@ -175,7 +173,7 @@ void main() {
         sorbos: false,
         prefsValues: {
           'settings.adultConfirmed.v1': true,
-          'settings.consequenceMode.v1': 'sorbos',
+          'settings.consequenceMode.v1': 'tragos',
         },
       );
       expect(
@@ -193,9 +191,8 @@ void main() {
         sorbos: false,
         prefsValues: {'settings.adultConfirmed.v1': true},
       );
-      expect(find.text('Fichas'), findsOneWidget);
-      expect(find.text('Retos'), findsOneWidget);
-      expect(find.text('Sorbos'), findsNothing);
+      expect(find.text('Puntos'), findsOneWidget);
+      expect(find.text('Tragos'), findsNothing);
     });
 
     testWidgets('sin Sorbos, selectConsequenceMode(sorbos) no abre el diálogo '
@@ -207,7 +204,7 @@ void main() {
             builder: (context, ref, _) {
               return TextButton(
                 onPressed: () =>
-                    selectConsequenceMode(context, ref, ConsequenceMode.sorbos),
+                    selectConsequenceMode(context, ref, ConsequenceMode.tragos),
                 child: const Text('probar'),
               );
             },
@@ -294,19 +291,16 @@ void main() {
     });
   });
 
-  group('textos de juego en Fichas y Retos (los únicos modos sin Sorbos)', () {
+  group('textos de juego en Puntos (el único modo sin Tragos)', () {
     test('no mencionan sorbos ni agua', () {
-      for (final m in [ConsequenceMode.puntos, ConsequenceMode.retos]) {
-        // Los textos de la Carrera solo valen en Fichas: en Retos no se ofrece (D21).
-        final race = m == ConsequenceMode.puntos
-            ? [
-                allInShareText(m, 2),
-                losersTitle(m),
-                losersLine(m, {'Ana': 2, 'Luis': 5}),
-                nobodyWonText(m),
-                whoPaysLabel(m),
-              ]
-            : const <String>[];
+      for (final m in [ConsequenceMode.puntos]) {
+        final race = [
+          allInShareText(m, 2),
+          losersTitle(m),
+          losersLine(m, {'Ana': 2, 'Luis': 5}),
+          nobodyWonText(m),
+          whoPaysLabel(m),
+        ];
         final texts = [
           ...race,
           stakeHeadline(2, m) ?? '',

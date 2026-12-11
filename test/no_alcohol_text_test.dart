@@ -32,6 +32,10 @@ final _jsonExtraPatterns = <RegExp>[
 // Frase permitida (aviso de responsabilidad), se elimina de cada línea antes de aplicar los patrones.
 final _allowedPhrase = RegExp(r'obligado a beber', caseSensitive: false);
 
+// Solo en lib/: el modo se llama `tragos` (nombre del enum y de los comentarios). Los textos
+// con "trago" en singular siguen prohibidos hasta la fase 2 del cambio de vocabulario.
+final _modeName = RegExp(r'\btragos\b', caseSensitive: false);
+
 const _excludedPrefixes = <String>[
   'lib/core/consequences/',
 ];
@@ -49,8 +53,9 @@ bool _isExcluded(String path) {
 List<String> _scan(
   Directory root,
   bool Function(String relative) accept,
-  List<RegExp> patterns,
-) {
+  List<RegExp> patterns, {
+  RegExp? alsoAllowed,
+}) {
   final hits = <String>[];
   for (final entity in root.listSync(recursive: true)) {
     if (entity is! File) continue;
@@ -59,7 +64,8 @@ List<String> _scan(
 
     final lines = entity.readAsLinesSync();
     for (var i = 0; i < lines.length; i++) {
-      final line = lines[i].replaceAll(_allowedPhrase, '');
+      var line = lines[i].replaceAll(_allowedPhrase, '');
+      if (alsoAllowed != null) line = line.replaceAll(alsoAllowed, '');
       for (final pattern in patterns) {
         if (pattern.hasMatch(line)) {
           hits.add('$relative:${i + 1}: ${lines[i].trim()}');
@@ -80,6 +86,7 @@ void main() {
       root,
       (relative) => relative.endsWith('.dart') && !_isExcluded(relative),
       [..._patterns, ..._libOnlyPatterns],
+      alsoAllowed: _modeName,
     );
 
     expect(hits, isEmpty,
