@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/rendering.dart' show SemanticsNode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -135,6 +136,22 @@ Future<void> _writeAll(WidgetTester tester, _Env env) async {
 String _currentAuthor(_Env env) =>
     env.game.currentSecret.substring('secreto de '.length);
 
+/// Todo el texto del árbol de semántica (etiquetas, valores, ayudas y tooltips).
+String _semanticsText(WidgetTester tester) {
+  final buf = StringBuffer();
+  void walk(SemanticsNode n) {
+    final d = n.getSemanticsData();
+    buf.writeln('${d.label} ${d.value} ${d.hint} ${d.tooltip}');
+    n.visitChildren((c) {
+      walk(c);
+      return true;
+    });
+  }
+
+  walk(tester.binding.renderViews.first.owner!.semanticsOwner!.rootSemanticsNode!);
+  return buf.toString();
+}
+
 Future<void> _point(WidgetTester tester, String name) async {
   await tester.tap(find.descendant(of: find.byType(DqeTargetTile), matching: find.text(name)));
   await tester.pumpAndSettle();
@@ -248,6 +265,16 @@ void main() {
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text.length, 140);
     });
 
+    testWidgets('el campo del secreto no corrige, no sugiere ni aprende', (tester) async {
+      await _pump(tester);
+      await _tapText(tester, 'Empezar a escribir');
+      await _tapText(tester, 'Soy Ana, escribir mi secreto');
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.autocorrect, isFalse);
+      expect(field.enableSuggestions, isFalse);
+      expect(field.enableIMEPersonalizedLearning, isFalse);
+    });
+
     testWidgets('al guardar se oculta y el siguiente jugador ve su portada, no el texto', (tester) async {
       final env = await _pump(tester);
       await _tapText(tester, 'Empezar a escribir');
@@ -325,6 +352,41 @@ void main() {
         findsOneWidget,
       );
       expect(env.game.verdict.kind, DqeVerdictKind.noMajority);
+    });
+
+    testWidgets('tras un fallo o sin mayoría el autor no está ni en el texto visible ni en la semántica', (tester) async {
+      final handle = tester.ensureSemantics();
+      final env = await _pump(tester);
+      await _tapText(tester, 'Empezar a escribir');
+      // Secretos que no llevan el nombre dentro: así el nombre solo podría salir por un fallo.
+      final authorOf = <String, String>{};
+      for (final (i, id) in env.game.players.indexed) {
+        final name = env.nameOf(id);
+        await _tapText(tester, 'Soy $name, escribir mi secreto');
+        final text = 'frase número ${i + 1}';
+        authorOf[text] = name;
+        await tester.enterText(find.byType(TextField), text);
+        await tester.pumpAndSettle();
+        await _tapText(tester, id == env.game.players.last ? 'Guardar y empezar a leer' : 'Guardar y ocultar');
+      }
+      for (var i = 0; i < _names.length; i++) {
+        final author = authorOf[env.game.currentSecret]!;
+        final other = _names.firstWhere((n) => n != author);
+        if (i.isEven) {
+          await _point(tester, other);
+          expect(find.text('No era $other'), findsOneWidget);
+          // Control: el recorrido de semántica sí ve el veredicto, así que la ausencia del autor vale.
+          expect(_semanticsText(tester), contains('No era $other'));
+        } else {
+          await _tapText(tester, 'Sin mayoría');
+          expect(find.text('Nadie tenía mayoría'), findsOneWidget);
+          expect(_semanticsText(tester), contains('Nadie tenía mayoría'));
+        }
+        expect(find.textContaining(author), findsNothing, reason: 'texto visible, secreto $i');
+        expect(_semanticsText(tester), isNot(contains(author)), reason: 'semántica, secreto $i');
+        await _tapText(tester, i == _names.length - 1 ? 'Ver marcador' : 'Siguiente secreto');
+      }
+      handle.dispose();
     });
 
     testWidgets('el secreto sigue visible en el veredicto y el siguiente es otro', (tester) async {

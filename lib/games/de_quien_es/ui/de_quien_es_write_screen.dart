@@ -166,7 +166,9 @@ class _WriteView extends StatelessWidget {
           maxLines: 4,
           minLines: 3,
           autofocus: true,
-          autocorrect: true,
+          // Es un secreto: el teclado no lo corrige, no sugiere ni aprende de él.
+          autocorrect: false,
+          enableSuggestions: false,
           enableIMEPersonalizedLearning: false,
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.newline,
