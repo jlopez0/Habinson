@@ -1,7 +1,7 @@
 import 'abecedario_data.dart';
 
 /// Resultado que el grupo anota para una letra. Solo es un registro para repasar:
-/// no lleva fichas ni consecuencia.
+/// no lleva puntos ni consecuencia.
 enum AbecedarioMark { hit, miss }
 
 /// Una fila del resumen: la entrada jugada y su resultado (`null` = sin marcar).

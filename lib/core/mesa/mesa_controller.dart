@@ -93,7 +93,7 @@ class MesaController extends Notifier<MesaState> {
   // Anfitrion.
   MesaAnfitrionAbierto? _abierta;
   HostSession? _sesion;
-  bool _avisoEnFichas = false;
+  bool _avisoEnPuntos = false;
   String? _direccion;
   bool _encendida = false;
   StreamSubscription<MesaInfo>? _subCambios;
@@ -165,7 +165,7 @@ class MesaController extends Notifier<MesaState> {
       final sesion = abierta.session;
       _abierta = abierta;
       _sesion = sesion;
-      _avisoEnFichas = mesaAvisaFichas(modo);
+      _avisoEnPuntos = mesaAvisaPuntos(modo);
       _direccion = abierta.direccion;
       _subCambios = sesion.changes.listen(_onCambiosAnfitrion);
       _subTick = _tick.listen((_) {
@@ -177,7 +177,7 @@ class MesaController extends Notifier<MesaState> {
         rol: MesaRol.anfitrion,
         codigo: sesion.core.code.format(),
         info: sesion.mesaInfo,
-        avisoEnFichas: _avisoEnFichas,
+        avisoEnPuntos: _avisoEnPuntos,
         direccion: _direccion,
       ));
     } on MesaRedError catch (e) {
@@ -219,7 +219,7 @@ class MesaController extends Notifier<MesaState> {
       rol: MesaRol.anfitrion,
       codigo: s.codigo,
       info: sesion.mesaInfo,
-      avisoEnFichas: _avisoEnFichas,
+      avisoEnPuntos: _avisoEnPuntos,
       direccion: _direccion,
     ));
   }

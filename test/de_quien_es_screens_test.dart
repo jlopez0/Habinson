@@ -326,7 +326,7 @@ void main() {
       await _point(tester, author);
       expect(find.text('Sí, era $author'), findsOneWidget);
       expect(find.text('ACIERTO'), findsOneWidget);
-      expect(find.text('−1 ficha'), findsOneWidget);
+      expect(find.text('−1 punto'), findsOneWidget);
     });
 
     testWidgets('fallo: dice solo "No era X", sin revelar el autor, y la norma por honor', (tester) async {
@@ -336,7 +336,7 @@ void main() {
       await _point(tester, other);
       expect(find.text('No era $other'), findsOneWidget);
       expect(find.textContaining('Sí, era'), findsNothing);
-      expect(find.textContaining('Quienes señalaron a $other: pagan 1 ficha cada uno'), findsOneWidget);
+      expect(find.textContaining('Quienes señalaron a $other: restan 1 punto cada uno'), findsOneWidget);
       // El autor no aparece en ningún texto de la pantalla de veredicto.
       expect(find.textContaining('era $author'), findsNothing);
       // Las fichas secretas del autor no se enseñan hasta el final.
@@ -348,7 +348,7 @@ void main() {
       await _tapText(tester, 'Sin mayoría');
       expect(find.text('Nadie tenía mayoría'), findsOneWidget);
       expect(
-        find.text('Sin mayoría: paga 1 ficha todo el mundo, incluido el autor. Apuntaos vosotros.'),
+        find.text('Sin mayoría: resta 1 punto todo el mundo, incluido el autor. Apuntaos vosotros.'),
         findsOneWidget,
       );
       expect(env.game.verdict.kind, DqeVerdictKind.noMajority);
@@ -416,8 +416,8 @@ void main() {
       }
       expect(env.router.state.matchedLocation, '/game/de-quien-es/result');
       expect(find.text('Se acabaron los secretos'), findsOneWidget);
-      expect(find.text('−1 ficha'), findsOneWidget);
-      expect(find.text('+2 fichas'), findsNWidgets(_names.length - 1));
+      expect(find.text('−1 punto'), findsOneWidget);
+      expect(find.text('+2 puntos'), findsNWidgets(_names.length - 1));
       // Los secretos ya no están en memoria ni en pantalla.
       expect(env.c.read(dqeGameProvider)!.game.holdsSecrets, isFalse);
       expect(find.textContaining('secreto de'), findsNothing);
@@ -426,7 +426,7 @@ void main() {
       expect(events, hasLength(_names.length));
       expect(events.every((e) => e.gameId == 'de-quien-es'), isTrue);
       expect(events.where((e) => e.delta == -1).map((e) => env.nameOf(e.playerId)), hits);
-      expect(find.text('Fichas anotadas en la Copa de la noche.'), findsOneWidget);
+      expect(find.text('Puntos anotados en la Copa de la noche.'), findsOneWidget);
       expect(find.text('Ver Copa'), findsOneWidget);
     });
 
@@ -462,7 +462,7 @@ void main() {
       expect(env.c.read(sessionProvider).events, isEmpty);
       expect(find.text('Ver Copa'), findsNothing);
       expect(find.textContaining('Copa'), findsNothing);
-      expect(find.text('+2 fichas'), findsNWidgets(_names.length));
+      expect(find.text('+2 puntos'), findsNWidgets(_names.length));
     });
 
   });

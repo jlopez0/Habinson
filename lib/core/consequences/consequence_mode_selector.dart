@@ -3,59 +3,33 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
 import '../settings/settings_controller.dart';
+import 'adult_dialog.dart';
+import 'consequence_texts.dart';
 import 'consequences.dart';
 import 'sorbos_flag.dart';
 
-/// Etiqueta visible del modo. (El vocabulario de tragos se afina en la fase 2.)
-String consequenceModeLabel(ConsequenceMode mode) => switch (mode) {
-  ConsequenceMode.tragos => 'Tragos',
-  ConsequenceMode.puntos => 'Puntos',
-};
-
-/// Descripción corta (una línea) que cambia según el modo.
-String consequenceModeDescription(ConsequenceMode mode) => switch (mode) {
-  ConsequenceMode.tragos =>
-    'Opcional y solo +18. Una ficha, un sorbo · o agua.',
-  ConsequenceMode.puntos =>
-    'Se juega por honor. Nadie cumple nada fuera de la app.',
-};
-
-/// Elige el modo. Tragos exige confirmar la edad una sola vez; si se cancela,
-/// se mantiene el modo anterior. Lo comparten Ajustes y la home.
+/// Elige el modo. Tragos exige confirmar la edad una sola vez con el diálogo +18 único;
+/// "Seguir sin +18" deja Puntos. Lo comparten Ajustes y la home.
 Future<void> selectConsequenceMode(
   BuildContext context,
   WidgetRef ref,
   ConsequenceMode mode,
 ) async {
   final controller = ref.read(settingsProvider.notifier);
-  // Compilación sin Sorbos: ni diálogo +18 ni cambio de modo.
+  // Compilación sin Tragos: ni diálogo +18 ni cambio de modo.
   if (mode == ConsequenceMode.tragos && !ref.read(sorbosEnabledProvider)) {
     return;
   }
-  if (mode == ConsequenceMode.tragos &&
-      !ref.read(settingsProvider).adultConfirmed) {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Solo para mayores de 18'),
-        content: const Text(
-          'El modo Tragos es solo para mayores de edad. '
-          'Nadie está obligado a beber: siempre se puede elegir agua.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Tengo 18 o más'),
-          ),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    controller.confirmAdult();
+  if (mode == ConsequenceMode.tragos) {
+    final wasAdult = ref.read(settingsProvider).adultConfirmed;
+    // Si el diálogo confirma, ya activa Tragos y muestra la moderación.
+    if (!wasAdult) {
+      await ensureAdult(context, ref);
+      return;
+    }
+    controller.setConsequenceMode(mode);
+    if (context.mounted) showTragosModerationNotice(context);
+    return;
   }
   controller.setConsequenceMode(mode);
 }

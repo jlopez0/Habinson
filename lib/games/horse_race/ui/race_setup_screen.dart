@@ -141,9 +141,20 @@ class _RaceSetupScreenState extends ConsumerState<RaceSetupScreen> {
             const _SectionTitle('Boletos'),
             if (capNote != null)
               Padding(
-                padding: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.only(bottom: 4),
                 child: Text(
                   capNote,
+                  style: const TextStyle(
+                    color: AppColors.textMuted,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            if (stakeModerationNote(mode) case final note?)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Text(
+                  note,
                   style: const TextStyle(
                     color: AppColors.textMuted,
                     fontSize: 13,
@@ -187,11 +198,9 @@ class _RaceSetupScreenState extends ConsumerState<RaceSetupScreen> {
                       .setSettings(settings.copyWith(obstacles: v)),
                 ),
                 SwitchListTile(
-                  title: const Text('Acertar gana el doble'),
+                  title: Text(doubleTitle(mode)),
                   subtitle: Text(
-                    ref.watch(cupEnabledProvider)
-                        ? 'Quien acierta suma el doble en la Copa'
-                        : 'Acertar vale el doble de lo apostado',
+                    doubleSubtitle(mode, cupOn: ref.watch(cupEnabledProvider)),
                   ),
                   value: settings.doubleForWinners,
                   onChanged: (v) => ref

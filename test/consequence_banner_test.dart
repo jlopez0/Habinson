@@ -17,8 +17,8 @@ void main() {
   testWidgets('tragos: alternativa del agua visible y sin tope (D28)', (t) async {
     await t.pumpWidget(_wrap(const ConsequenceBanner(
         losses: {'Ana': 10, 'Luis': 1}, mode: ConsequenceMode.tragos)));
-    expect(find.text('10 sorbos · o agua'), findsOneWidget);
-    expect(find.text('1 sorbo · o agua'), findsOneWidget);
+    expect(find.text('10 tragos o agua'), findsOneWidget);
+    expect(find.text('1 trago o agua'), findsOneWidget);
     expect(find.textContaining('o agua'), findsNWidgets(2));
     expect(find.textContaining('reto'), findsNothing);
   });

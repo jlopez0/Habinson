@@ -25,12 +25,12 @@ enum PromptPayMode {
   none,
 
   /// Cada carta lleva una intensidad aleatoria de 1 a 3 (D20) que paga quien lo haya hecho
-  /// (Yo nunca). En Tragos, banner "Quien lo haya hecho" bajo la carta ("N sorbos · o agua");
+  /// (Yo nunca). En Tragos, banner "Quien lo haya hecho" bajo la carta ("N tragos · o agua");
   /// en Puntos, nada. El titular no se
   /// repite en la carta: solo en [stake].
   fixed,
 
-  /// Cada carta anuncia una apuesta (en Tragos "Por 2 sorbos · o agua";
+  /// Cada carta anuncia una apuesta (en Tragos "Por 2 tragos · o agua";
   /// en Puntos no se muestra) y la mesa la resuelve sola (¿Quién es más probable?).
   stake,
 }

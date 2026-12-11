@@ -55,8 +55,11 @@ const List<GameModule> gameModules = [
 ];
 
 /// Juegos que se ofrecen con el modo de consecuencias [mode], en el mismo orden. Hoy es
-/// siempre la lista completa.
-List<GameModule> gamesFor(ConsequenceMode mode) => [
-  for (final g in gameModules)
+/// siempre la lista completa. [modules] solo se cambia en los tests.
+List<GameModule> gamesFor(
+  ConsequenceMode mode, {
+  List<GameModule> modules = gameModules,
+}) => [
+  for (final g in modules)
     if (g.availableIn(mode)) g,
 ];

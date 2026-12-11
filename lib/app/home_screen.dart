@@ -102,7 +102,7 @@ class HomeScreen extends ConsumerWidget {
             const SliverPadding(
               padding: EdgeInsets.fromLTRB(20, 4, 20, 0),
               sliver: SliverToBoxAdapter(
-                // Sorbos solo sale aquí si ya se confirmó la edad (+18).
+                // Tragos solo sale aquí si ya se confirmó la edad (+18).
                 child: ConsequenceModeSelector(
                   alwaysOfferSorbos: false,
                   compact: true,

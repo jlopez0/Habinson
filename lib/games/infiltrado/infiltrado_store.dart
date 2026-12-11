@@ -333,7 +333,7 @@ class InfiltradoGameController extends Notifier<InfiltradoGame?> {
     if (g != null) state = g.copyWith(lastVote: vote);
   }
 
-  /// Resuelve la ronda y, con la Copa activa, suma las fichas a ella (una sola vez por ronda).
+  /// Resuelve la ronda y, con la Copa activa, suma los puntos a ella (una sola vez por ronda).
   /// Con la Copa oculta (D26) no se anota nada: el resultado de la ronda va en `outcome`.
   /// [guess] es la palabra del infiltrado pillado en su última oportunidad.
   InfiltradoOutcome? finish({String? guess}) {

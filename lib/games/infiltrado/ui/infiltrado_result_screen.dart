@@ -7,7 +7,7 @@ import '../../../app/mascot.dart';
 import '../../../app/theme.dart';
 import '../../prompt_deck/game_colors.dart';
 import '../../../core/consequences/consequence_banner.dart';
-import '../../../core/consequences/consequences.dart';
+import '../../../core/consequences/consequence_texts.dart';
 import '../../../core/consequences/cup_flag.dart';
 import '../../../core/players/player.dart';
 import '../../../core/players/players_controller.dart';
@@ -91,7 +91,7 @@ class _InfiltradoResultScreenState
     }
 
     // Mientras falta la última oportunidad, atrás pide confirmación; con el
-    // resultado ya cerrado y las fichas en la Copa, se puede salir libremente.
+    // resultado ya cerrado y los puntos en la Copa, se puede salir libremente.
     final content = Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: outcome != null,

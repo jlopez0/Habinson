@@ -1,6 +1,6 @@
 /// Textos de El Infiltrado en la Mesa (B8.2). Dart puro. Revisados en B9.
 ///
-/// Sin Tragos: en la Mesa solo hay Fichas por ahora (D31).
+/// Sin Tragos: en la Mesa solo hay Puntos por ahora (D31).
 abstract final class InfiltradoMesaTexts {
   static const titulo = 'El Infiltrado';
   static const barajando = 'Repartiendo roles…';
@@ -87,7 +87,7 @@ abstract final class InfiltradoMesaTexts {
   static const infiltradosEran = 'Los infiltrados eran';
   static const votos = 'Votos';
   static String nVotos(int n) => n == 1 ? '1 voto' : '$n votos';
-  static const nadiePaga = 'Esta ronda no le toca a nadie.';
+  static const nadieResta = 'Esta ronda no le toca a nadie.';
 
   // --- Partida cortada ------------------------------------------------------
   static const abortoPocos =

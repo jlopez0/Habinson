@@ -12,7 +12,7 @@ import 'dart:math';
 ///   entre los empatados; si vuelve a haber empate, nadie es acusado.
 /// - Si el acusado es infiltrado ("pillado"), tiene una última oportunidad:
 ///   si acierta la palabra, gana igualmente.
-/// - Fichas: infiltrados ganan -> los demás pierden 1 cada uno. Se pilla al
+/// - Puntos: infiltrados ganan -> los demás pierden 1 cada uno. Se pilla al
 ///   infiltrado -> cada infiltrado pierde 2. (Con 2 infiltrados basta con
 ///   pillar a uno para que el grupo gane y los dos pierdan.)
 enum InfiltradoRole { civil, impostor }
@@ -115,7 +115,7 @@ class InfiltradoOutcome {
 
   final bool impostorsWin;
 
-  /// Fichas por jugador (todos los jugadores aparecen; 0 si no cambia).
+  /// Puntos por jugador (todos los jugadores aparecen; 0 si no cambia).
   final Map<String, int> deltas;
 }
 
@@ -127,10 +127,10 @@ class InfiltradoEngine {
   /// Mínimo de jugadores para jugar con 2 infiltrados.
   static const minPlayersForTwoImpostors = 5;
 
-  /// Fichas que pierde cada infiltrado pillado.
+  /// Puntos que pierde cada infiltrado pillado.
   static const caughtPenalty = 2;
 
-  /// Fichas que pierde cada civil si el infiltrado se salva.
+  /// Puntos que pierde cada civil si el infiltrado se salva.
   static const escapedPenalty = 1;
 
   /// Infiltrados permitidos para [playerCount] jugadores (0 si no hay

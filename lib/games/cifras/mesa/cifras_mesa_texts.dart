@@ -2,7 +2,7 @@
 /// puro. Lo que ya existe en `CifrasTexts` o `MesaTexts` se reutiliza; aquí solo
 /// lo que es propio de jugar cada uno con su móvil. Revisados en A3.3.
 ///
-/// Sin Sorbos: en la Mesa solo hay Fichas y Retos (D31).
+/// Sin Tragos: en la Mesa solo hay Puntos (D31).
 abstract final class CifrasMesaTexts {
   /// "Tu voto: Más".
   static String tuVoto(String voto) => 'Tu voto: $voto';

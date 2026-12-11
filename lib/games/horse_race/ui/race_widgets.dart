@@ -7,14 +7,14 @@ import '../domain/bets.dart';
 /// Tinta oscura para texto sobre boleto (papel claro).
 const Color raceInk = Color(0xFF241A00);
 
-/// Verde de las fichas normales; el All-in es burdeos con halo dorado.
+/// Verde de los puntos normales; el All-in es burdeos con halo dorado.
 const Color raceChipGreen = Color(0xFF2F6B4A);
 
 const Color _stampGreen = Color(0xFF1F6B3C);
 
-/// Ficha de apuesta: verde para fichas normales; el All-in es una ficha
-/// especial de [kAllInChips] en burdeos con halo dorado. Con [sips] (modo Sorbos)
-/// se dibuja un vaso con la misma cifra: 1 vaso = 1 sorbo.
+/// Ficha de apuesta: verde para puntos normales; el All-in es una punto
+/// especial de [kAllInChips] en burdeos con halo dorado. Con [sips] (modo Tragos)
+/// se dibuja un vaso con la misma cifra: 1 vaso = 1 trago.
 class RaceChip extends StatelessWidget {
   const RaceChip(
     this.value, {
@@ -24,7 +24,7 @@ class RaceChip extends StatelessWidget {
     this.sips = false,
   });
 
-  /// Valor de la ficha dibujada (ignorado si [allIn]: vale [kAllInChips]).
+  /// Valor de la punto dibujada (ignorado si [allIn]: vale [kAllInChips]).
   final int value;
   final bool allIn;
   final double size;
@@ -102,23 +102,23 @@ class ChipDrop extends StatelessWidget {
   }
 }
 
-/// Sello del boleto ("COBRA" / "PAGA"). Cae sobre el boleto con un pequeño
+/// Sello del boleto ("SUMA" / "REPARTE" / "RESTA" / "LE TOCA"). Cae sobre el boleto con un pequeño
 /// retardo; con `disableAnimations` aparece directamente.
 class RaceStamp extends StatelessWidget {
-  const RaceStamp.cobra({super.key, this.delayMs = 0})
-    : text = 'COBRA',
+  const RaceStamp.suma({super.key, this.delayMs = 0})
+    : text = 'SUMA',
       color = _stampGreen;
 
-  /// En Retos y Sorbos quien acierta no cobra nada: el sello dice que acierta.
-  const RaceStamp.acierta({super.key, this.delayMs = 0})
-    : text = 'ACIERTA',
+  /// En Tragos quien acierta reparte lo apostado.
+  const RaceStamp.reparte({super.key, this.delayMs = 0})
+    : text = 'REPARTE',
       color = _stampGreen;
 
-  const RaceStamp.paga({super.key, this.delayMs = 0})
-    : text = 'PAGA',
+  const RaceStamp.resta({super.key, this.delayMs = 0})
+    : text = 'RESTA',
       color = AppColors.burgundy;
 
-  /// En Retos y Sorbos "PAGA" suena a coste o a consumo: el sello dice a quién le toca.
+  /// En Tragos el sello dice a quién le toca.
   const RaceStamp.leToca({super.key, this.delayMs = 0})
     : text = 'LE TOCA',
       color = AppColors.burgundy;

@@ -45,7 +45,7 @@ void main() {
     }
     expect(raw.toLowerCase(), isNot(contains('sorbo')));
     final copa = m['copa']!.pasos.join(' ');
-    expect(copa, contains('La Copa cuenta en fichas, sea cual sea el modo'));
+    expect(copa, contains('La Copa cuenta en puntos, sea cual sea el modo'));
     expect(m['carrera']!.pasos.join(' '), contains('El modo elegido decide qué se juega.'));
     expect(m['infiltrado']!.pasos.join(' '), contains('El modo elegido decide qué se juega.'));
   });

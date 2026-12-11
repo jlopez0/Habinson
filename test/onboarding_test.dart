@@ -41,7 +41,7 @@ void main() {
     await tester.pumpWidget(_app(c));
     await tester.pumpAndSettle();
     expect(find.text('+18'), findsOneWidget);
-    expect(find.text('Nadie está obligado a beber'), findsOneWidget);
+    expect(find.text('Nadie está obligado a beber. Siempre vale agua.'), findsOneWidget);
     expect(find.byKey(const Key('welcome-privacy')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('welcome-continue')));

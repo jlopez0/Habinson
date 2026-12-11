@@ -56,7 +56,7 @@ void main() {
     // Nada de beber en la primera pantalla.
     expect(find.textContaining('sorbo'), findsNothing);
     expect(find.textContaining('agua'), findsNothing);
-    expect(find.text('Se juega por honor. Nadie cumple nada fuera de la app.'),
+    expect(find.text('Sin alcohol. Se suma y se resta por honor.'),
         findsOneWidget);
   });
 
@@ -70,13 +70,13 @@ void main() {
     expect(find.text('Tragos'), findsOneWidget);
     expect(find.text('Puntos'), findsOneWidget);
     expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.tragos);
-    expect(find.text('Opcional y solo +18. Una ficha, un sorbo · o agua.'),
+    expect(find.text('Solo +18. Un trago es un sorbo y siempre vale agua.'),
         findsOneWidget);
     await tester.tap(find.text('Puntos'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
     expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.puntos);
-    expect(find.text('Se juega por honor. Nadie cumple nada fuera de la app.'),
+    expect(find.text('Sin alcohol. Se suma y se resta por honor.'),
         findsOneWidget);
     await tester.tap(find.text('Tragos'));
     await tester.pumpAndSettle();

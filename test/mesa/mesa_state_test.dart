@@ -16,8 +16,8 @@ void main() {
     });
 
     test('solo tragos pide el aviso de que la mesa abre en Fichas', () {
-      expect(mesaAvisaFichas(ConsequenceMode.tragos), isTrue);
-      expect(mesaAvisaFichas(ConsequenceMode.puntos), isFalse);
+      expect(mesaAvisaPuntos(ConsequenceMode.tragos), isTrue);
+      expect(mesaAvisaPuntos(ConsequenceMode.puntos), isFalse);
     });
   });
 

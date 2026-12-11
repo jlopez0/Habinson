@@ -59,7 +59,7 @@ class SettingsController extends Notifier<AppSettings> {
 
   /// Modo efectivo a partir de lo guardado (con migración de los valores antiguos):
   /// `puntos` se queda; `tragos`, `sorbos`, `retos`, ausente o desconocido valen `tragos`.
-  /// Sin +18 confirmado (o en una compilación sin Sorbos) el modo efectivo es siempre
+  /// Sin +18 confirmado (o en una compilación sin Tragos) el modo efectivo es siempre
   /// `puntos`; lo guardado no se toca.
   ConsequenceMode _effectiveMode(bool adult) {
     final raw = ref.read(sharedPreferencesProvider).get(_modeKey);
@@ -88,7 +88,7 @@ class SettingsController extends Notifier<AppSettings> {
   bool get _sorbosEnabled => ref.read(sorbosEnabledProvider);
 
   /// No hace nada si se pide `tragos` sin haber confirmado la edad (`adultConfirmed`)
-  /// o en una compilación sin Sorbos.
+  /// o en una compilación sin Tragos.
   void setConsequenceMode(ConsequenceMode mode) {
     if (mode == ConsequenceMode.tragos &&
         (!state.adultConfirmed || !_sorbosEnabled)) {

@@ -339,7 +339,7 @@ void main() {
           // Ana quedó la más lejos (-1) y Luis clavó (+3).
           final loss = ConsequenceBanner.amountText(resolveLoss(1, modo), inCup: false);
           expect(find.text(loss), findsOneWidget);
-          expect(find.text(CifrasTexts.pagan(modo)), findsOneWidget);
+          expect(find.text(CifrasTexts.restan(modo)), findsOneWidget);
           if (modo == ConsequenceMode.puntos) {
             expect(find.text('Suman: Luis (+3)'), findsOneWidget);
           } else {
@@ -416,7 +416,7 @@ void main() {
           expect(find.text(CifrasTexts.todosHanRespondido), findsOneWidget);
           await _tapText(tester, CifrasTexts.revelar);
           expect(find.text(CifrasTexts.sabioEnsenoFarol(sabio, false)), findsOneWidget);
-          expect(find.text(CifrasTexts.pagan(modo)), findsOneWidget);
+          expect(find.text(CifrasTexts.restan(modo)), findsOneWidget);
           expect(find.text(CifrasTexts.siguienteRonda), findsOneWidget);
         });
       }
@@ -479,14 +479,14 @@ void main() {
           await _tapText(tester, CifrasTexts.revelarValor);
           // Nadie falló: se anota sin marcar a nadie.
           await _tapText(tester, CifrasTexts.anotar);
-          expect(find.text(CifrasTexts.nadiePaga(modo)), findsOneWidget);
+          expect(find.text(CifrasTexts.nadieResta(modo)), findsOneWidget);
           await _tapText(tester, ronda == 2 ? CifrasTexts.verResultado : CifrasTexts.siguienteRonda);
         }
 
         expect(find.text(CifrasTexts.finDePartida), findsOneWidget);
         expect(find.text(CifrasTexts.mejorOjo(_names)), findsOneWidget);
         if (modo == ConsequenceMode.puntos) {
-          expect(find.text(CifrasTexts.totalFichas(2)), findsNWidgets(3));
+          expect(find.text(CifrasTexts.totalPuntos(2)), findsNWidgets(3));
         } else {
           // Fuera de Fichas no se habla de fichas (D19).
           expect(find.textContaining('ficha'), findsNothing);

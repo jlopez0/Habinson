@@ -5,8 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_icons.dart';
+import '../consequences/consequence_texts.dart';
+import '../consequences/consequences.dart';
 import '../consequences/cup_flag.dart';
 import '../consequences/sorbos_flag.dart';
+import '../settings/settings_controller.dart';
 
 const howToPlayAsset = 'assets/content/es/ayuda.json';
 
@@ -24,7 +27,7 @@ class HowToPlay {
 }
 
 /// Parsea el JSON de ayuda; tolerante: entradas rotas se descartan, JSON roto -> {}.
-/// Con [sorbosEnabled] false (compilación sin Sorbos) se usa `pasosLite` si la entrada lo trae.
+/// Con [sorbosEnabled] false (compilación sin Tragos) se usa `pasosLite` si la entrada lo trae.
 Map<String, HowToPlay> parseHowToPlay(String raw, {bool sorbosEnabled = true}) {
   try {
     final data = jsonDecode(raw);
@@ -106,13 +109,18 @@ class HowToPlayButton extends ConsumerWidget {
   }
 }
 
-class _HowToPlaySheet extends StatelessWidget {
+class _HowToPlaySheet extends ConsumerWidget {
   const _HowToPlaySheet(this.help);
   final HowToPlay help;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context).textTheme;
+    // El bloque de moderación de Tragos se pinta desde Dart: `ayuda.json` no nombra tragos.
+    final tragos =
+        ref.watch(sorbosEnabledProvider) &&
+        ref.watch(settingsProvider.select((s) => s.consequenceMode)) ==
+            ConsequenceMode.tragos;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
@@ -141,6 +149,12 @@ class _HowToPlaySheet extends StatelessWidget {
                 'Consejo: ${help.consejo}',
                 style: t.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
               ),
+            ],
+            if (tragos) ...[
+              const SizedBox(height: 16),
+              Text(helpModerationTitle, style: t.titleSmall),
+              const SizedBox(height: 4),
+              Text(helpModerationBody, style: t.bodyMedium),
             ],
           ],
         ),

@@ -210,9 +210,9 @@ void main() {
         tester,
         prefsInit: {'settings.consequenceMode.v1': 'tragos', 'settings.adultConfirmed.v1': true},
       );
-      expect(find.textContaining('le tocan 2 sorbos'), findsOneWidget);
+      expect(find.textContaining('le tocan 2 tragos'), findsOneWidget);
       expect(find.textContaining('o agua'), findsOneWidget);
-      expect(find.textContaining('paga 2 fichas'), findsNothing);
+      expect(find.textContaining('resta 2 puntos'), findsNothing);
     });
 
     testWidgets('con 4 jugadores solo se permite 1 infiltrado', (tester) async {
@@ -271,24 +271,24 @@ void main() {
       await _tapText(tester, 'Comprobar');
       expect(find.text('−2 en la Copa'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Fichas anotadas en la Copa de la noche.'),
+        find.text('Puntos anotados en la Copa de la noche.'),
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Fichas anotadas en la Copa de la noche.'), findsOneWidget);
+      expect(find.text('Puntos anotados en la Copa de la noche.'), findsOneWidget);
 
       // Se empieza una noche nueva (desde la Copa) y se vuelve atrás: la Copa ya no tiene la ronda.
       env.c.read(sessionProvider.notifier).newNight();
       await tester.pumpAndSettle();
       expect(find.textContaining('en la Copa'), findsNothing);
-      expect(find.text('Fichas anotadas en la Copa de la noche.'), findsNothing);
-      expect(find.text('−2 fichas'), findsOneWidget); // la pérdida se sigue viendo, sin decir que está en la Copa
+      expect(find.text('Puntos anotados en la Copa de la noche.'), findsNothing);
+      expect(find.text('−2 puntos'), findsOneWidget); // la pérdida se sigue viendo, sin decir que está en la Copa
     });
 
-    testWidgets('el texto de reglas sigue el modo: "paga 2 fichas" solo en Fichas', (tester) async {
+    testWidgets('el texto de reglas sigue el modo: "resta 2 puntos" solo en Fichas', (tester) async {
       final cases = {
-        'puntos': ('si lo pilláis, paga 2 fichas; si se escapa, los demás pagan 1 cada uno.', true),
-        'tragos': ('si lo pilláis, le tocan 2 sorbos; si se escapa, 1 a cada uno de los demás. Siempre o agua.', false),
+        'puntos': ('si lo pilláis, resta 2 puntos; si se escapa, los demás restan 1 cada uno.', true),
+        'tragos': ('si lo pilláis, le tocan 2 tragos; si se escapa, 1 a cada uno de los demás. Siempre vale agua.', false),
       };
       for (final e in cases.entries) {
         await _pump(
@@ -297,7 +297,7 @@ void main() {
         );
         expect(find.textContaining(e.value.$1), findsOneWidget, reason: e.key);
         if (!e.value.$2) {
-          expect(find.textContaining('ficha'), findsNothing, reason: e.key);
+          expect(find.textContaining('punto'), findsNothing, reason: e.key);
           expect(find.textContaining('pagan'), findsNothing, reason: e.key);
           expect(find.textContaining('paga '), findsNothing, reason: e.key);
         }
@@ -342,11 +342,11 @@ void main() {
       expect(find.text('El infiltrado se escapa'), findsOneWidget);
       expect(find.text(game.deal.word), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Fichas anotadas en la Copa de la noche.'),
+        find.text('Puntos anotados en la Copa de la noche.'),
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Fichas anotadas en la Copa de la noche.'), findsOneWidget);
+      expect(find.text('Puntos anotados en la Copa de la noche.'), findsOneWidget);
       final events = env.c.read(sessionProvider).events;
       expect(events, hasLength(3));
       expect(events.any((e) => e.playerId == impostor), isFalse);
@@ -372,7 +372,7 @@ void main() {
       await _tapText(tester, 'Comprobar');
 
       expect(find.text('¡Lo habéis pillado!'), findsOneWidget);
-      expect(find.text('−2 fichas'), findsOneWidget);
+      expect(find.text('−2 puntos'), findsOneWidget);
       expect(find.textContaining('Copa'), findsNothing);
       expect(find.text('Ver Copa'), findsNothing);
       expect(find.text('Menú'), findsOneWidget);

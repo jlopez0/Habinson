@@ -36,7 +36,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(find.textContaining('Nadie está obligado a beber'), findsOneWidget);
-    await tester.tap(find.text('Cancelar'));
+    await tester.tap(find.text('Seguir sin +18'));
     await tester.pumpAndSettle();
     final s = c.read(settingsProvider);
     expect(s.consequenceMode, ConsequenceMode.puntos);

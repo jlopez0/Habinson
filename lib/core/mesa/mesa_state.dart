@@ -18,13 +18,13 @@ const String kMesaNombreKey = 'mesa.nombre.v1';
 
 // --- Modo ----------------------------------------------------------------------
 
-/// En la Mesa solo hay Fichas por ahora (D31; Tragos llega en la fase 4): Tragos se
-/// trata como Fichas. `MesaModo.retos` sigue existiendo solo para leer el cable.
+/// En la Mesa solo hay Puntos por ahora (D31; Tragos llega en la fase 4): Tragos se
+/// trata como Puntos. `MesaModo.retos` sigue existiendo solo para leer el cable.
 MesaModo modoDeMesa(ConsequenceMode m) => MesaModo.puntos;
 
-/// `true` si [m] no existe en la Mesa y la mesa abre en Fichas (hay que avisar
-/// con `MesaTexts.avisoMesaEnFichas`).
-bool mesaAvisaFichas(ConsequenceMode m) => m == ConsequenceMode.tragos;
+/// `true` si [m] no existe en la Mesa y la mesa abre en Puntos (hay que avisar
+/// con `MesaTexts.avisoMesaEnPuntos`).
+bool mesaAvisaPuntos(ConsequenceMode m) => m == ConsequenceMode.tragos;
 
 // --- Token ---------------------------------------------------------------------
 
@@ -165,7 +165,7 @@ class MesaSala extends MesaState {
     required this.rol,
     required this.codigo,
     required this.info,
-    this.avisoEnFichas = false,
+    this.avisoEnPuntos = false,
     this.direccion,
     this.reconectando = false,
   });
@@ -176,8 +176,8 @@ class MesaSala extends MesaState {
   final String codigo;
   final MesaInfo info;
 
-  /// La mesa se abrio con Sorbos activo y empieza en Fichas (D31).
-  final bool avisoEnFichas;
+  /// La mesa se abrio con Tragos activo y empieza en Puntos (D31).
+  final bool avisoEnPuntos;
 
   /// IP de la mesa (solo quien la abre): por si el codigo no basta.
   final String? direccion;
@@ -189,7 +189,7 @@ class MesaSala extends MesaState {
         rol: rol,
         codigo: codigo,
         info: i,
-        avisoEnFichas: avisoEnFichas,
+        avisoEnPuntos: avisoEnPuntos,
         direccion: direccion,
         reconectando: reconectando,
       );
@@ -198,7 +198,7 @@ class MesaSala extends MesaState {
         rol: rol,
         codigo: codigo,
         info: info,
-        avisoEnFichas: avisoEnFichas,
+        avisoEnPuntos: avisoEnPuntos,
         direccion: direccion,
         reconectando: r,
       );

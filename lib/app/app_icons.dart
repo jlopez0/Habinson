@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/consequences/consequence_texts.dart';
 import 'theme.dart';
 
 /// Sistema gráfico de la app (docs/DISENO_ALMA.md, secciones b y d).
@@ -437,11 +438,11 @@ class _ChipPainter extends CustomPainter {
 }
 
 // ---------------------------------------------------------------------------
-// Vaso de apuesta (modo Sorbos)
+// Vaso de apuesta (modo Tragos)
 // ---------------------------------------------------------------------------
 
 /// Vaso dibujado con el valor en Alfa Slab One: el equivalente de [ChipToken] en
-/// modo Sorbos (1 vaso = 1 sorbo). Misma paleta: latón de borde y [color] de relleno.
+/// modo Tragos (1 vaso = 1 trago). Misma paleta: latón de borde y [color] de relleno.
 class SipToken extends StatelessWidget {
   const SipToken(this.value, {super.key, this.size = 40, this.color});
 
@@ -454,7 +455,7 @@ class SipToken extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: value == 1 ? '1 sorbo' : '$value sorbos',
+      label: tragosText(value),
       excludeSemantics: true,
       child: SizedBox(
         width: size,
@@ -498,7 +499,7 @@ class _SipPainter extends CustomPainter {
         ..strokeWidth = w * 0.07
         ..strokeJoin = StrokeJoin.round,
     );
-    // Borde superior claro, como el aro de la ficha.
+    // Borde superior claro, como el aro de la punto.
     canvas.drawLine(
       Offset(topInset, top),
       Offset(w - topInset, top),

@@ -177,7 +177,7 @@ void main() {
         },
       );
       expect(
-        find.text('Se juega por honor. Nadie cumple nada fuera de la app.'),
+        find.text('Sin alcohol. Se suma y se resta por honor.'),
         findsOneWidget,
       );
     });

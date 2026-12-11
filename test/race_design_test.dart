@@ -142,16 +142,16 @@ void main() {
       return c;
     }
 
-    testWidgets('cada apostante tiene boleto: Cobran con sello COBRA y Pagan con sello PAGA', (tester) async {
+    testWidgets('cada apostante tiene boleto: Suman con sello SUMA y Restan con sello PAGA', (tester) async {
       await pumpResult(tester, bets: const [
         Bet(playerId: 'p0', suit: Suit.copas, chips: 3),
         Bet(playerId: 'p1', suit: Suit.oros, chips: 2),
       ]);
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text('Cobran'), findsOneWidget);
-      expect(find.text('Pagan'), findsOneWidget);
-      expect(find.text('COBRA', skipOffstage: false), findsOneWidget);
-      expect(find.text('PAGA', skipOffstage: false), findsOneWidget);
+      expect(find.text('Suman'), findsOneWidget);
+      expect(find.text('Restan'), findsOneWidget);
+      expect(find.text('SUMA', skipOffstage: false), findsOneWidget);
+      expect(find.text('RESTA', skipOffstage: false), findsOneWidget);
       expect(find.byType(TicketCard, skipOffstage: false), findsNWidgets(2));
       // El podio usa medallas dibujadas.
       expect(find.byType(MedalIcon), findsNWidgets(3));
@@ -175,15 +175,15 @@ void main() {
 
     testWidgets('con "reducir animaciones" no hay confeti ni retardo en los sellos', (tester) async {
       await pumpResult(tester, reduce: true, bets: const [Bet(playerId: 'p0', suit: Suit.copas, chips: 3)]);
-      expect(find.text('COBRA', skipOffstage: false), findsOneWidget);
+      expect(find.text('SUMA', skipOffstage: false), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('sin ganador: nadie cobra y no hay sello COBRA', (tester) async {
+    testWidgets('sin ganador: nadie cobra y no hay sello SUMA', (tester) async {
       await pumpResult(tester, bets: const [Bet(playerId: 'p0', suit: Suit.oros, chips: 3)]);
-      expect(find.text('Cobran'), findsNothing);
-      expect(find.text('COBRA', skipOffstage: false), findsNothing);
-      expect(find.text('Nadie acertó. Pagan todos.'), findsOneWidget);
+      expect(find.text('Suman'), findsNothing);
+      expect(find.text('SUMA', skipOffstage: false), findsNothing);
+      expect(find.text('Nadie acertó. Todos restan lo apostado.'), findsOneWidget);
     });
   });
 
@@ -205,7 +205,7 @@ void main() {
           home: MediaQuery(
             data: const MediaQueryData(textScaler: TextScaler.linear(2)),
             child: const Scaffold(
-              body: Row(children: [RaceChip(12), RaceChip(0, allIn: true), RaceStamp.cobra(), RaceStamp.paga()]),
+              body: Row(children: [RaceChip(12), RaceChip(0, allIn: true), RaceStamp.suma(), RaceStamp.resta()]),
             ),
           ),
         ),

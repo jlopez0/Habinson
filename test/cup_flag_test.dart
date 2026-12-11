@@ -75,11 +75,11 @@ void main() {
   });
 
   test('los textos de Carrera sin Copa no la nombran', () {
-    expect(allInCupNote(ConsequenceMode.puntos, inCup: false), 'Cada All-in vale 10 fichas');
-    expect(allInCupNote(ConsequenceMode.puntos), 'En la Copa, cada All-in vale 10 fichas');
+    expect(allInCupNote(ConsequenceMode.puntos, inCup: false), 'Cada All-in vale 10 puntos');
+    expect(allInCupNote(ConsequenceMode.puntos), 'En la Copa, cada All-in vale 10 puntos');
     expect(allInCupNote(ConsequenceMode.tragos, inCup: false), isNull);
     final loss = resolveLoss(2, ConsequenceMode.puntos);
-    expect(ConsequenceBanner.amountText(loss, inCup: false), '−2 fichas');
+    expect(ConsequenceBanner.amountText(loss, inCup: false), '−2 puntos');
     expect(ConsequenceBanner.amountText(loss), '−2 en la Copa');
   });
 }

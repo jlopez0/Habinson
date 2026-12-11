@@ -209,7 +209,7 @@ class DqeGameController extends Notifier<DqeRun?> {
   void vote(String? targetId) => _set(_game.vote(targetId));
 
   /// Siguiente secreto. Tras el último termina la partida y, con la Copa activa, anota las
-  /// fichas de todos de una vez (el id de ronda evita duplicados). Con la Copa oculta (D26)
+  /// puntos de todos de una vez (el id de ronda evita duplicados). Con la Copa oculta (D26)
   /// no se anota nada.
   void next() {
     final game = _game.next();

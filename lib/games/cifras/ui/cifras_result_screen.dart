@@ -16,7 +16,7 @@ import '../cifras_texts.dart';
 import '../domain/cifras_table.dart';
 import 'cifras_widgets.dart';
 
-/// Final de la partida: clasificación (con las fichas solo en Fichas, D19) y
+/// Final de la partida: clasificación (con los puntos solo en Puntos, D19) y
 /// salida. Lo que le tocaba a cada uno ya se dijo ronda a ronda.
 class CifrasResultScreen extends ConsumerWidget {
   const CifrasResultScreen({super.key});
@@ -107,7 +107,7 @@ class CifrasResultScreen extends ConsumerWidget {
                                       const SizedBox(width: 10),
                                       PlayerAvatar(p.jugador(x.id), size: 28),
                                       const SizedBox(width: 10),
-                                      // Nombre y fichas en columna: con letra grande no
+                                      // Nombre y puntos en columna: con letra grande no
                                       // se estrechan el uno al otro.
                                       Expanded(
                                         child: Column(
@@ -119,7 +119,7 @@ class CifrasResultScreen extends ConsumerWidget {
                                             ),
                                             if (fichas)
                                               Text(
-                                                CifrasTexts.totalFichas(x.total),
+                                                CifrasTexts.totalPuntos(x.total),
                                                 style: const TextStyle(
                                                   color: GameColors.mutedText,
                                                   fontWeight: FontWeight.w700,

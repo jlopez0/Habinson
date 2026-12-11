@@ -503,8 +503,8 @@ void main() {
       expect(find.textContaining(_intento), findsNothing);
       expect(find.text(InfiltradoMesaTexts.votos), findsOneWidget);
       // Pillado: el infiltrado paga 2; si acierta, cada civil paga 1.
-      expect(find.text('−2 fichas'), gana ? findsNothing : findsOneWidget);
-      expect(find.text('−1 ficha'), gana ? findsNWidgets(3) : findsNothing);
+      expect(find.text('−2 puntos'), gana ? findsNothing : findsOneWidget);
+      expect(find.text('−1 punto'), gana ? findsNWidgets(3) : findsNothing);
       await sinSorbos(tester);
     }
 
@@ -638,8 +638,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(InfiltradoMesaTexts.seEscapa), findsOneWidget);
-      // Pagan los civiles que siguen en la mesa: 2 (no el ausente).
-      expect(find.text('−1 ficha'), findsNWidgets(2));
+      // Restan los civiles que siguen en la mesa: 2 (no el ausente).
+      expect(find.text('−1 punto'), findsNWidgets(2));
       await sinSorbos(tester);
     },
   );

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/consequences/consequence_texts.dart';
 import '../core/consequences/sorbos_flag.dart';
 import 'licenses_screen.dart';
 import 'theme.dart';
@@ -209,8 +210,7 @@ class CreditsScreen extends ConsumerWidget {
             SizedBox(height: 8),
             Text(
               sorbos
-                  ? 'Solo para mayores de edad. Nadie está obligado a beber: '
-                        'cualquier trago se puede cambiar por un vaso de agua.'
+                  ? creditsModerationTragos
                   : 'Solo para mayores de edad. Nadie está obligado a nada: '
                         'cualquier consecuencia se puede cambiar o saltar.',
               style: muted,

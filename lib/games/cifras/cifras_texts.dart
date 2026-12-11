@@ -9,7 +9,7 @@ import 'domain/cifras_table.dart';
 /// archivo.
 ///
 /// Criterio de las dos capas (D19): la consecuencia va en la unidad del modo
-/// (sorbo) y solo en Puntos se habla de fichas. "Pagan" y "Suman" son de
+/// (trago) y solo en Puntos se habla de puntos. "Pagan" y "Suman" son de
 /// Puntos; en Tragos se dice "Les toca" y "Bien jugado". En Tragos la
 /// alternativa "o agua" va siempre en el importe (`ConsequenceBanner`) y
 /// en la regla de la preparación.
@@ -54,15 +54,15 @@ abstract final class CifrasTexts {
         'Cada carta esconde una cifra real. Afinad todo lo que podáis: ';
     switch (modo) {
       case ConsequenceMode.puntos:
-        return '${base}quien acierta suma fichas y quien falla las paga. Cada mecánica dice cuántas.';
+        return '${base}quien acierta suma puntos y quien falla los resta. Cada mecánica dice cuántos.';
       case ConsequenceMode.tragos:
-        return '${base}a quien falla le tocan sorbos, los que marque cada mecánica. Siempre hay agua.';
+        return '${base}a quien falla le tocan tragos, los que marque cada mecánica. Siempre vale agua.';
     }
   }
 
   /// Aviso de la preparación: con 2 jugadores A ojo nunca castiga (el −1 del más
-  /// lejano pide 3 o más), así que fuera de Fichas no le tocaría nada a nadie.
-  /// `null` si no procede (Fichas, otra mecánica o 3 o más jugadores).
+  /// lejano pide 3 o más), así que fuera de Puntos no le tocaría nada a nadie.
+  /// `null` si no procede (Puntos, otra mecánica o 3 o más jugadores).
   static String? avisoPocosJugadores(
     ConsequenceMode modo,
     CifrasMecanica m,
@@ -77,7 +77,7 @@ abstract final class CifrasTexts {
     CifrasMecanica.farol => 'El farol',
   };
 
-  /// Cómo se juega y se puntúa [m]. Los números solo en Fichas (D19).
+  /// Cómo se juega y se puntúa [m]. Los números solo en Puntos (D19).
   static String mecanicaReglas(CifrasMecanica m, ConsequenceMode modo) {
     final f = modo == ConsequenceMode.puntos;
     switch (m) {
@@ -189,15 +189,15 @@ abstract final class CifrasTexts {
   static const siguienteRonda = 'Siguiente ronda';
   static const verResultado = 'Ver resultado';
 
-  /// Cabecera de quien puntúa. "Suman" es de Fichas.
+  /// Cabecera de quien puntúa. "Suman" es de Puntos.
   static String ganan(ConsequenceMode modo) =>
       modo == ConsequenceMode.puntos ? 'Suman' : 'Bien jugado';
 
-  /// Cabecera de quien paga. "Pagan" es de Fichas.
-  static String pagan(ConsequenceMode modo) =>
-      modo == ConsequenceMode.puntos ? 'Pagan' : 'Les toca';
+  /// Cabecera de quien falla: "Restan" en Puntos, "Les toca" en Tragos.
+  static String restan(ConsequenceMode modo) =>
+      modo == ConsequenceMode.puntos ? 'Restan' : 'Les toca';
 
-  /// "Suman: Ana (+2), Luis (+1)" en Fichas; "Bien jugado: Ana, Luis" fuera.
+  /// "Suman: Ana (+2), Luis (+1)" en Puntos; "Bien jugado: Ana, Luis" en Tragos.
   static String gananLinea(ConsequenceMode modo, Map<String, int> porNombre) {
     final gana = {
       for (final e in porNombre.entries)
@@ -210,8 +210,8 @@ abstract final class CifrasTexts {
     return '${ganan(modo)}: ${lista.join(', ')}';
   }
 
-  static String nadiePaga(ConsequenceMode modo) => modo == ConsequenceMode.puntos
-      ? 'Nadie paga esta ronda.'
+  static String nadieResta(ConsequenceMode modo) => modo == ConsequenceMode.puntos
+      ? 'Nadie resta esta ronda.'
       : 'A nadie le toca esta ronda.';
 
   // --- Resultado ----------------------------------------------------------
@@ -233,8 +233,8 @@ abstract final class CifrasTexts {
 
   static const clasificacion = 'Clasificación';
 
-  static String totalFichas(int n) =>
-      '${n > 0 ? '+' : n < 0 ? '−' : ''}${n.abs()} ${n.abs() == 1 ? 'ficha' : 'fichas'}';
+  static String totalPuntos(int n) =>
+      '${n > 0 ? '+' : n < 0 ? '−' : ''}${n.abs()} ${n.abs() == 1 ? 'punto' : 'puntos'}';
 
   // --- Salir y vacíos -----------------------------------------------------
 

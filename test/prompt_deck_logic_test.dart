@@ -120,9 +120,9 @@ void main() {
     });
 
     test('Tragos: sin exclamación y con agua (las cartas siguen en 1 a 3)', () {
-      expect(stakeHeadline(1, ConsequenceMode.tragos), 'Por 1 sorbo · o agua');
-      expect(stakeHeadline(2, ConsequenceMode.tragos), 'Por 2 sorbos · o agua');
-      expect(stakeHeadline(9, ConsequenceMode.tragos), 'Por 9 sorbos · o agua');
+      expect(stakeHeadline(1, ConsequenceMode.tragos), 'Por 1 trago o agua');
+      expect(stakeHeadline(2, ConsequenceMode.tragos), 'Por 2 tragos o agua');
+      expect(stakeHeadline(9, ConsequenceMode.tragos), 'Por 9 tragos o agua');
     });
   });
 }

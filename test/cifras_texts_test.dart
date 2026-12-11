@@ -72,13 +72,13 @@ void main() {
         final textos = [
           CifrasTexts.reglaGeneral(modo),
           CifrasTexts.ganan(modo),
-          CifrasTexts.pagan(modo),
-          CifrasTexts.nadiePaga(modo),
+          CifrasTexts.restan(modo),
+          CifrasTexts.nadieResta(modo),
           CifrasTexts.gananLinea(modo, {'Ana': 2, 'Luis': -1}),
           for (final m in CifrasMecanica.values) CifrasTexts.mecanicaReglas(m, modo),
         ];
         for (final t in textos) {
-          expect(t.toLowerCase(), isNot(contains('ficha')), reason: '$modo: $t');
+          expect(t.toLowerCase(), isNot(contains('punto')), reason: '$modo: $t');
           expect(t.toLowerCase(), isNot(contains('pagan')), reason: '$modo: $t');
           expect(t.toLowerCase(), isNot(contains(' paga')), reason: '$modo: $t');
         }
@@ -88,7 +88,7 @@ void main() {
     test('en Fichas sí: suman, pagan y números', () {
       const m = ConsequenceMode.puntos;
       expect(CifrasTexts.ganan(m), 'Suman');
-      expect(CifrasTexts.pagan(m), 'Pagan');
+      expect(CifrasTexts.restan(m), 'Restan');
       expect(CifrasTexts.gananLinea(m, {'Ana': 2, 'Luis': -1, 'Eva': 1}), 'Suman: Ana (+2), Eva (+1)');
       expect(CifrasTexts.gananLinea(m, {'Luis': -1}), isEmpty);
     });
@@ -117,16 +117,16 @@ void main() {
     });
 
     test('la regla general dice lo que hace el motor en cada modo', () {
-      expect(CifrasTexts.reglaGeneral(ConsequenceMode.puntos), contains('fichas'));
+      expect(CifrasTexts.reglaGeneral(ConsequenceMode.puntos), contains('puntos'));
       final sorbos = CifrasTexts.reglaGeneral(ConsequenceMode.tragos);
-      expect(sorbos, contains('sorbos'));
+      expect(sorbos, contains('tragos'));
       expect(sorbos, contains('agua'));
     });
 
     test('totales en fichas', () {
-      expect(CifrasTexts.totalFichas(1), '+1 ficha');
-      expect(CifrasTexts.totalFichas(-3), '−3 fichas');
-      expect(CifrasTexts.totalFichas(0), '0 fichas');
+      expect(CifrasTexts.totalPuntos(1), '+1 punto');
+      expect(CifrasTexts.totalPuntos(-3), '−3 puntos');
+      expect(CifrasTexts.totalPuntos(0), '0 puntos');
     });
   });
 
@@ -139,7 +139,7 @@ void main() {
         expect(t, isNotNull, reason: '$modo');
         expect(t, contains('2 jugadores'));
         expect(t, contains('3 o más'));
-        expect(t!.toLowerCase(), isNot(contains('ficha')));
+        expect(t!.toLowerCase(), isNot(contains('punto')));
       }
     });
 

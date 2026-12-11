@@ -11,6 +11,7 @@ import '../core/mesa/ui/mesa_lobby_screen.dart';
 import '../core/players/players_screen.dart';
 import '../core/settings/onboarding_controller.dart';
 import '../core/settings/settings_controller.dart';
+import '../games/game_module.dart';
 import '../games/registry.dart';
 import 'credits_screen.dart';
 import 'cup_screen.dart';
@@ -46,6 +47,7 @@ GoRouter buildRouter({
   bool Function()? cupEnabled,
   bool Function()? mesaEnabled,
   Listenable? refresh,
+  List<GameModule> modules = gameModules,
 }) {
   return GoRouter(
     refreshListenable: refresh,
@@ -62,7 +64,7 @@ GoRouter buildRouter({
       final inMesa = location == '/mesa' || location.startsWith('/mesa/');
       if (inMesa && !(mesaEnabled?.call() ?? kMesaEnabled)) return '/';
       final mode = consequenceMode?.call() ?? ConsequenceMode.puntos;
-      for (final g in gameModules) {
+      for (final g in modules) {
         final inside = location == g.path || location.startsWith('${g.path}/');
         if (inside && !g.availableIn(mode)) return '/';
       }
@@ -101,7 +103,7 @@ GoRouter buildRouter({
               ),
             ],
           ),
-          for (final game in gameModules)
+          for (final game in modules)
             GoRoute(
               path: game.path.substring(1),
               builder: (context, _) => game.buildEntry(context),

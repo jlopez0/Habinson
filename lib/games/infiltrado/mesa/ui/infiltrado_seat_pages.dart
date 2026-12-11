@@ -791,7 +791,7 @@ class _Resultado extends ConsumerWidget {
         const SizedBox(height: 12),
         if (losses.isEmpty)
           const Text(
-            InfiltradoMesaTexts.nadiePaga,
+            InfiltradoMesaTexts.nadieResta,
             textAlign: TextAlign.center,
             style: TextStyle(color: GameColors.mutedText),
           )

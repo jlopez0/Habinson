@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'cards.dart';
 
-/// Fichas que vale un All-in en la Copa (supuesto del producto, ver `docs/decisions.md`).
+/// Puntos o tragos que vale un All-in (supuesto del producto, ver `docs/decisions.md`).
 const int kAllInChips = 10;
 
 /// Cuántos All-in reparte quien apuesta All-in y acierta (a personas distintas).
@@ -14,10 +14,10 @@ class Bet {
   final String playerId;
   final Suit suit;
 
-  /// Fichas apostadas (1–9), o [allIn].
+  /// Puntos apostadas (1–9), o [allIn].
   final int chips;
 
-  /// Apuesta máxima: All-in (vale [kAllInChips] fichas). En el selector, subir
+  /// Apuesta máxima: All-in (vale [kAllInChips] puntos). En el selector, subir
   /// de [maxChips] salta al All-in.
   static const allIn = 0;
 
@@ -32,7 +32,7 @@ class Bet {
     chips: chips ?? this.chips,
   );
 
-  /// Ajusta unas fichas guardadas al rango válido: 0 es All-in, el resto se recorta a 1–9.
+  /// Ajusta unas puntos guardadas al rango válido: 0 es All-in, el resto se recorta a 1–9.
   static int normalizeChips(int raw) =>
       raw == allIn ? allIn : raw.clamp(minChips, maxChips);
 
@@ -64,7 +64,7 @@ class BetOutcome {
   final Bet bet;
   final bool won;
 
-  /// Fichas que reparte (si ganó) o que pierde (si perdió). 0 si fue All-in.
+  /// Lo que reparte o suma (si ganó, ya con el doble) o lo que pierde (si perdió). 0 si fue All-in.
   final int chips;
 
   /// All-in que reparte (si ganó) o que paga (si perdió).
@@ -72,14 +72,8 @@ class BetOutcome {
 
   bool get isAllIn => allIns > 0;
 
-  /// Fichas totales en juego (un All-in vale [kAllInChips]).
+  /// Puntos totales en juego (un All-in vale [kAllInChips]).
   int get chipValue => chips + allIns * kAllInChips;
-
-  /// Texto para mostrar: `3 fichas`, `All-in` o `All-in ×2`.
-  String get label {
-    if (isAllIn) return allIns > 1 ? 'All-in ×$allIns' : 'All-in';
-    return chips == 1 ? '1 ficha' : '$chips fichas';
-  }
 }
 
 /// Quien acierta reparte lo apostado × [winMultiplier]; quien falla pierde lo apostado.
@@ -102,18 +96,18 @@ List<BetOutcome> settleBets(
 /// A cuántas personas puede repartir un All-in ganador si hay [others] jugadores más.
 int allInTargetCount(int others) => min(kAllInShares, max(0, others));
 
-/// Fichas resultantes de una carrera.
+/// Puntos resultantes de una carrera.
 class RaceSettlement {
   const RaceSettlement({required this.deltas, required this.losses});
 
   /// Neto por jugador (positivo = gana, negativo = pierde). Es lo que va a la Copa.
   final Map<String, int> deltas;
 
-  /// Fichas que paga cada jugador (sin netear con lo que gana). Es lo que muestra el banner.
+  /// Puntos que paga cada jugador (sin netear con lo que gana). Es lo que muestra el banner.
   final Map<String, int> losses;
 }
 
-/// Calcula las fichas de cada jugador. [allInTargets] es, para cada jugador con un All-in
+/// Calcula los puntos de cada jugador. [allInTargets] es, para cada jugador con un All-in
 /// ganador, a quién reparte sus All-in (se ignoran repetidos, él mismo y lo que pase de
 /// [kAllInShares]). Un All-in ganador gana [kAllInChips] por cada persona elegida.
 RaceSettlement settleChips(

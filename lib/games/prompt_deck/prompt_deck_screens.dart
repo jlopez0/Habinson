@@ -12,6 +12,7 @@ import '../../app/app_icons.dart';
 import '../../app/mascot.dart';
 import '../../app/theme.dart';
 import '../../core/consequences/consequence_banner.dart';
+import '../../core/consequences/consequence_texts.dart';
 import '../../core/consequences/consequences.dart';
 import '../../core/content/prompts.dart';
 import 'game_colors.dart';
@@ -21,7 +22,7 @@ import 'prompt_deck_logic.dart';
 import 'prompt_deck_module.dart';
 import 'setup_hero.dart';
 
-/// Mazo de retos que alimenta al [ConsequenceBanner] en los modos Retos y Sorbos.
+/// Mazo de cartas que alimenta al [ConsequenceBanner] en modo Tragos.
 
 /// Prefijo del estilo [PromptCardStyle.question] (el cierre "?" lo pone la tarjeta).
 const kQuestionPrefix = '¿Quién es más probable que';
@@ -457,7 +458,7 @@ class _PromptCard extends StatelessWidget {
   final PromptDeckModule game;
   final Prompt prompt;
 
-  /// Apuesta de la carta, si el juego las usa. Solo se ve en Retos y Sorbos.
+  /// Apuesta de la carta, si el juego las usa. Solo se ve en Tragos.
   final int? stake;
 
   final ConsequenceMode mode;
@@ -497,6 +498,15 @@ class _PromptCard extends StatelessWidget {
                     if (stake != null &&
                         stakeHeadline(stake!, mode) != null) ...[
                       _StakeHeadline(stake: stake!, mode: mode, accent: accent),
+                      const SizedBox(height: 4),
+                      Text(
+                        moderationStake,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: accent.withValues(alpha: 0.85),
+                        ),
+                      ),
                       const SizedBox(height: 12),
                     ],
                     switch (game.style) {
@@ -532,9 +542,9 @@ class _PromptCard extends StatelessWidget {
   }
 }
 
-/// "¡Por un reto!" o "Por 2 sorbos · o agua" sobre la pregunta. Es la única
-/// fuente de la cantidad (sin icono de ficha: el texto ya habla de retos o sorbos).
-/// Nunca se pinta en modo Fichas.
+/// "Por 2 tragos o agua" sobre la pregunta. Es la única
+/// fuente de la cantidad (sin icono de punto: el texto ya habla de tragos).
+/// Nunca se pinta en modo Puntos.
 class _StakeHeadline extends StatelessWidget {
   const _StakeHeadline({
     required this.stake,

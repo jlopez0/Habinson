@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/app_icons.dart';
 import '../../../app/theme.dart';
 import '../../../core/consequences/consequence_banner.dart';
+import '../../../core/consequences/consequence_texts.dart';
 import '../../../core/consequences/consequences.dart';
 import '../../../core/consequences/cup_flag.dart';
 import '../../../core/players/player.dart';
@@ -36,7 +37,7 @@ class _RaceResultScreenState extends ConsumerState<RaceResultScreen> {
   @override
   void initState() {
     super.initState();
-    // Sin All-in ganadores no hay nada que elegir: las fichas pasan a la Copa al entrar.
+    // Sin All-in ganadores no hay nada que elegir: los puntos pasan a la Copa al entrar.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _settle();
@@ -65,7 +66,7 @@ class _RaceResultScreenState extends ConsumerState<RaceResultScreen> {
       if (p.id != playerId) p,
   ];
 
-  /// Envía las fichas de esta carrera a la Copa, una sola vez (el `roundId` evita duplicados).
+  /// Envía los puntos de esta carrera a la Copa, una sola vez (el `roundId` evita duplicados).
   /// Si [force] es falso y hay All-in ganadores sin repartir, espera: la elección se puede
   /// cambiar hasta que se sale de la pantalla (entonces se llama con `force`).
   void _settle({bool force = false}) {
@@ -168,6 +169,12 @@ class _RaceResultScreenState extends ConsumerState<RaceResultScreen> {
       }
     }
     final outcomeByPlayer = {for (final o in known) o.bet.playerId: o};
+    final pauseNames = pauseCandidates(losses, mode);
+    if (pauseNames.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) showPauseNoticeOnce(context, result.roundId, pauseNames);
+      });
+    }
 
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
@@ -468,8 +475,8 @@ class _WinnerTicket extends StatelessWidget {
               ),
               const Spacer(),
               mode == ConsequenceMode.puntos
-                  ? RaceStamp.cobra(delayMs: stampDelayMs)
-                  : RaceStamp.acierta(delayMs: stampDelayMs),
+                  ? RaceStamp.suma(delayMs: stampDelayMs)
+                  : RaceStamp.reparte(delayMs: stampDelayMs),
             ],
           ),
         ),
@@ -572,8 +579,8 @@ class _WinnerTicket extends StatelessWidget {
   }
 }
 
-/// Quién paga (o a quién le toca) y por qué, un boleto por jugador con el sello "PAGA" (Fichas) o
-/// "LE TOCA" (Sorbos). Misma lógica que `ConsequenceBanner`, más el motivo. En Sorbos no se
+/// A quién le toca (o quién resta) y por qué, un boleto por jugador con el sello "RESTA" (Puntos) o
+/// "LE TOCA" (Tragos). Misma lógica que `ConsequenceBanner`, más el motivo. En Tragos no se
 /// muestra lo que va a la Copa (D19). Con la Copa oculta (D26) la cantidad va sin "en la
 /// Copa". No hay transferencias entre jugadores.
 class _Payers extends StatelessWidget {
@@ -629,7 +636,7 @@ class _Payers extends StatelessWidget {
                   ),
                   const Spacer(),
                   mode == ConsequenceMode.puntos
-                      ? RaceStamp.paga(delayMs: 150 * stampIndex++)
+                      ? RaceStamp.resta(delayMs: 150 * stampIndex++)
                       : RaceStamp.leToca(delayMs: 150 * stampIndex++),
                 ],
               ),
@@ -646,7 +653,7 @@ class _Payers extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Wrap: si el importe ("10 sorbos · o agua") no cabe junto al
+                        // Wrap: si el importe ("10 tragos · o agua") no cabe junto al
                         // nombre, baja a su propia línea en vez de partirse en una columna estrecha.
                         Wrap(
                           alignment: WrapAlignment.spaceBetween,

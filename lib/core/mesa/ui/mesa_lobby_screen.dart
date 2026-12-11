@@ -228,12 +228,12 @@ class _Sala extends ConsumerWidget {
               cuerpo: MesaTexts.conexionPerdida,
             ),
           ),
-        if (anfitrion && estado.avisoEnFichas)
+        if (anfitrion && estado.avisoEnPuntos)
           const Padding(
             padding: EdgeInsets.only(bottom: 12),
             child: MesaPunto(
               icono: AppIcon.coins,
-              texto: MesaTexts.avisoMesaEnFichas,
+              texto: MesaTexts.avisoMesaEnPuntos,
             ),
           ),
         MesaCodigoGrande(codigo: estado.codigo),

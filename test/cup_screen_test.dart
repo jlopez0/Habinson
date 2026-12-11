@@ -138,13 +138,13 @@ void main() {
     await _pump(tester, const CupScreen());
     // Ana 4, Luis 7, Pepe 1, Eva -2.
     expect(find.text('Luis'), findsWidgets);
-    expect(find.text('+7 fichas'), findsOneWidget); // solo el podio
-    expect(find.text('-2 fichas'), findsNothing); // 4.ª: no sale la cola
+    expect(find.text('+7 puntos'), findsOneWidget); // solo el podio
+    expect(find.text('-2 puntos'), findsNothing); // 4.ª: no sale la cola
     expect(find.text('Eva'), findsNothing);
     expect(find.text('Va en cabeza: Luis'), findsOneWidget);
     expect(find.text('Líder'), findsNothing);
     expect(find.text('Ganador'), findsNothing);
-    expect(find.textContaining('Manda quien acaba con más fichas'), findsOneWidget);
+    expect(find.textContaining('Manda quien acaba con más puntos'), findsOneWidget);
     expect(
       find.text('Cuentan: Carrera de caballos, El Infiltrado y ¿De quién es?'),
       findsOneWidget,
@@ -253,7 +253,7 @@ void podiumTests() {
     expect(tester.widget<Jockey>(find.byType(Jockey)).pose, JockeyPose.celebra);
     expect(find.byType(ConfettiWidget), findsNWidgets(2));
     expect(
-      find.bySemanticsLabel('Puesto 1: Luis, +7 fichas'),
+      find.bySemanticsLabel('Puesto 1: Luis, +7 puntos'),
       findsOneWidget,
     );
   });
@@ -379,9 +379,9 @@ void podiumTests() {
       expect(h('p2'), greaterThan(h('p1')));
       expect(h('p1'), greaterThan(h('p4')));
       for (final (id, name, chips) in [
-        ('p2', 'Luis', '+7 fichas'),
-        ('p1', 'Ana', '+4 fichas'),
-        ('p4', 'Pepe', '+1 ficha'),
+        ('p2', 'Luis', '+7 puntos'),
+        ('p1', 'Ana', '+4 puntos'),
+        ('p4', 'Pepe', '+1 punto'),
       ]) {
         final block = find.byKey(ValueKey('podium-block-$id'));
         expect(
@@ -433,7 +433,7 @@ void podiumTests() {
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('podium-block-p3')),
-          matching: find.text('-2 fichas'),
+          matching: find.text('-2 puntos'),
         ),
         findsOneWidget,
       );
@@ -458,7 +458,7 @@ void podiumTests() {
     expect(find.text('Menos fichas perdidas'), findsNothing);
   });
 
-  testWidgets('líder con 0 fichas: "Sin perder nada", sin "perdido" ni "Nadie ha perdido"', (
+  testWidgets('líder con 0 puntos: "Sin perder nada", sin "perdido" ni "Nadie ha perdido"', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(800, 3000);
@@ -558,7 +558,7 @@ void podiumTests() {
     expect(find.byKey(const ValueKey('podium-block-p1')), findsOneWidget);
     expect(find.byKey(const ValueKey('podium-block-p5')), findsNothing);
     expect(find.text('Rosa'), findsNothing);
-    expect(find.text('-4 fichas'), findsNothing);
+    expect(find.text('-4 puntos'), findsNothing);
     expect(find.text('Menos fichas perdidas'), findsNothing);
   });
 

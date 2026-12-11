@@ -206,7 +206,7 @@ void _sorbosTest() {
       expect(find.textContaining('ficha'), findsNothing);
       expect(find.textContaining('paga'), findsNothing);
       if (style == PromptCardStyle.question) {
-        expect(find.textContaining(RegExp(r'^Por [123] sorbos? · o agua$')), findsOneWidget);
+        expect(find.textContaining(RegExp(r'^Por [123] tragos? o agua$')), findsOneWidget);
         expect(find.byKey(const ValueKey('stake-banner')), findsNothing);
       }
     });

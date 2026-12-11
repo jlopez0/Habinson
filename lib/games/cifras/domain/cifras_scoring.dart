@@ -25,7 +25,7 @@ const _eps = 1e-9;
 /// Primer valor que se considera un ano de calendario (no una edad).
 const _anioMinimo = 1000;
 
-/// Tope de fichas que gana el Sabio de M3.
+/// Tope de puntos que gana el Sabio de M3.
 const kTopeFarolSabio = 3;
 
 // ---------------------------------------------------------------------------

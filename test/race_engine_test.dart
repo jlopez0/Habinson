@@ -105,7 +105,7 @@ void main() {
     final r = settleBets(bets, Suit.copas, winMultiplier: 2);
     expect(r[0].won, isTrue);
     expect(r[0].chips, 6);
-    expect(r[0].label, '6 fichas');
+    expect(r[0].chips, 6);
     expect(r[1].won, isFalse);
     expect(r[1].chips, 5);
     expect(r[1].chipValue, 5);
@@ -118,8 +118,8 @@ void main() {
     ];
     for (final mult in [1, 2]) {
       final r = settleBets(bets, Suit.copas, winMultiplier: mult);
-      expect([r[0].won, r[0].allIns, r[0].label], [true, 2, 'All-in ×2']);
-      expect([r[1].won, r[1].allIns, r[1].label], [false, 1, 'All-in']);
+      expect([r[0].won, r[0].allIns, r[0].isAllIn], [true, 2, true]);
+      expect([r[1].won, r[1].allIns, r[1].isAllIn], [false, 1, true]);
       expect(r[1].chipValue, kAllInChips);
     }
   });

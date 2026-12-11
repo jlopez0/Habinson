@@ -311,7 +311,7 @@ void main() {
         );
       });
       await montar(tester, yo, inicial: '/mesa/sala');
-      expect(find.text(MesaTexts.avisoMesaEnFichas), findsOneWidget);
+      expect(find.text(MesaTexts.avisoMesaEnPuntos), findsOneWidget);
       expect(find.text(MesaTexts.modoNombre), findsOneWidget);
     });
   });

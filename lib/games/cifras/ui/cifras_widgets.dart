@@ -270,9 +270,9 @@ class CifrasSeccion extends StatelessWidget {
   );
 }
 
-/// Qué ha pasado en la ronda según el modo: quién suma (solo en Fichas con
+/// Qué ha pasado en la ronda según el modo: quién suma (solo en Puntos con
 /// números) y a quién le toca, con `ConsequenceBanner`. [deltas] es
-/// `jugador → fichas`; lo negativo es lo que toca.
+/// `jugador → puntos`; lo negativo es lo que toca.
 class CifrasConsecuencias extends StatelessWidget {
   const CifrasConsecuencias({
     super.key,
@@ -299,12 +299,12 @@ class CifrasConsecuencias extends StatelessWidget {
       children: [
         if (gana.isNotEmpty) Text(gana, style: muted),
         if (losses.isEmpty)
-          Text(CifrasTexts.nadiePaga(modo), style: muted)
+          Text(CifrasTexts.nadieResta(modo), style: muted)
         else ...[
           Padding(
             padding: const EdgeInsets.only(top: 8, bottom: 8),
             child: Text(
-              CifrasTexts.pagan(modo),
+              CifrasTexts.restan(modo),
               style: const TextStyle(
                 fontWeight: FontWeight.w800,
                 fontSize: 16,

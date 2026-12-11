@@ -25,7 +25,7 @@ class RaceResult {
   /// Para cada jugador con un All-in ganador, a quién reparte sus All-in.
   final Map<String, Set<String>> allInTargets;
 
-  /// `true` cuando las fichas ya se han enviado a la Copa.
+  /// `true` cuando los puntos ya se han enviado a la Copa.
   final bool settled;
 
   RaceResult copyWith({

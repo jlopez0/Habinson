@@ -660,7 +660,7 @@ class _Revelado extends StatelessWidget {
   }
 }
 
-/// Qué ha pasado en la ronda: quién suma (solo en Fichas, con números) y a quién
+/// Qué ha pasado en la ronda: quién suma (solo en Puntos, con números) y a quién
 /// le toca, con `ConsequenceBanner`.
 class _Consecuencias extends StatelessWidget {
   const _Consecuencias(this.d, {required this.deltas});
@@ -683,12 +683,12 @@ class _Consecuencias extends StatelessWidget {
       children: [
         if (gana.isNotEmpty) Text(gana, style: muted),
         if (losses.isEmpty)
-          Text(CifrasTexts.nadiePaga(modo), style: muted)
+          Text(CifrasTexts.nadieResta(modo), style: muted)
         else ...[
           Padding(
             padding: const EdgeInsets.only(top: 8, bottom: 8),
             child: Text(
-              CifrasTexts.pagan(modo),
+              CifrasTexts.restan(modo),
               style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
             ),
           ),
@@ -780,7 +780,7 @@ class _Fin extends StatelessWidget {
                           apagado: inactivos.contains(x.id),
                         ),
                         const SizedBox(width: 10),
-                        // Nombre y fichas en columna: con letra grande no se
+                        // Nombre y puntos en columna: con letra grande no se
                         // estrechan el uno al otro.
                         Expanded(
                           child: Column(
@@ -794,7 +794,7 @@ class _Fin extends StatelessWidget {
                               ),
                               if (fichas)
                                 Text(
-                                  CifrasTexts.totalFichas(x.total),
+                                  CifrasTexts.totalPuntos(x.total),
                                   style: const TextStyle(
                                     color: GameColors.mutedText,
                                     fontWeight: FontWeight.w700,

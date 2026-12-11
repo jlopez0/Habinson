@@ -1,24 +1,24 @@
 import '../../core/consequences/consequences.dart';
 
-/// Textos de "¿De quién es?" que cambian según el modo de consecuencias (D19): "ficha" solo
-/// en Puntos y "sorbo · o agua" en Tragos (siempre con la alternativa).
+/// Textos de "¿De quién es?" que cambian según el modo de consecuencias (D19, D35): "punto"
+/// solo en Puntos y "trago o agua" en Tragos (siempre con la alternativa).
 abstract final class DqeTexts {
-  /// Lo que le pasa a una persona que paga, en singular ("paga 1 ficha").
+  /// Lo que le pasa a una persona que paga, en singular ("resta 1 punto").
   static String pays(ConsequenceMode mode) => switch (mode) {
-    ConsequenceMode.puntos => 'paga 1 ficha',
-    ConsequenceMode.tragos => 'le toca 1 sorbo · o agua',
+    ConsequenceMode.puntos => 'resta 1 punto',
+    ConsequenceMode.tragos => 'le toca 1 trago o agua',
   };
 
   /// Lo que le pasa a cada una de varias personas.
   static String paysEach(ConsequenceMode mode) => switch (mode) {
-    ConsequenceMode.puntos => 'pagan 1 ficha cada uno',
-    ConsequenceMode.tragos => 'les toca 1 sorbo a cada uno · o agua',
+    ConsequenceMode.puntos => 'restan 1 punto cada uno',
+    ConsequenceMode.tragos => 'les toca 1 trago a cada uno, o agua',
   };
 
   /// Lo que le pasa a todo el mundo con "Sin mayoría".
   static String everyone(ConsequenceMode mode) => switch (mode) {
-    ConsequenceMode.puntos => 'paga 1 ficha todo el mundo, incluido el autor',
-    ConsequenceMode.tragos => 'le toca 1 sorbo · o agua a todo el mundo, incluido el autor',
+    ConsequenceMode.puntos => 'resta 1 punto todo el mundo, incluido el autor',
+    ConsequenceMode.tragos => 'le toca 1 trago o agua a todo el mundo, incluido el autor',
   };
 
   /// Reglas del juego, una por línea, para la pantalla de preparación.
@@ -33,7 +33,7 @@ abstract final class DqeTexts {
     'Quien no es pillado suma en secreto. El marcador sale al final.',
   ];
 
-  /// Leyenda del marcador final. En Puntos la unidad ("+2 fichas") ya lo dice; en
+  /// Leyenda del marcador final. En Puntos la unidad ("+2 puntos") ya lo dice; en
   /// Tragos el marcador es solo un número, que sin esto se confundiría con lo que toca jugar.
   static String? scoreLegend(ConsequenceMode mode) => mode == ConsequenceMode.puntos
       ? null

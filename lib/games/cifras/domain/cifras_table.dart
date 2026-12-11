@@ -44,7 +44,7 @@ enum CifrasMecanica {
   /// `true` si [jugadores] bastan para jugarla.
   bool admite(int jugadores) => jugadores >= minJugadores;
 
-  /// Mecánicas que se ofrecen en [modo]: todas (ya no existe el modo Retos).
+  /// Mecánicas que se ofrecen en [modo]: todas (ya no existe el modo Tragos).
   static List<CifrasMecanica> disponiblesEn(ConsequenceMode modo) =>
       List.of(values);
 }

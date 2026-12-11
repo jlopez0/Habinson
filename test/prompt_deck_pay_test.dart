@@ -148,7 +148,7 @@ void main() {
         expect(find.byKey(const ValueKey('fixed-banner')), findsOneWidget);
         expect(find.text('Quien lo haya hecho'), findsOneWidget);
         expect(
-          find.textContaining(RegExp(r'^[123] sorbos? · o agua$')),
+          find.textContaining(RegExp(r'^[123] tragos? o agua$')),
           findsOneWidget,
         );
         expect(find.textContaining('o agua'), findsOneWidget);
@@ -162,7 +162,7 @@ void main() {
       await _pump(tester, _game(), mode: 'tragos', adult: true);
       for (var i = 0; i < 3; i++) {
         expect(
-          find.textContaining(RegExp(r'^[123] sorbos? · o agua$')),
+          find.textContaining(RegExp(r'^[123] tragos? o agua$')),
           findsOneWidget,
         );
         await _next(tester);
@@ -251,7 +251,7 @@ void main() {
     ) async {
       await _pump(tester, stakeGame(), mode: 'tragos', adult: true);
       expect(
-        find.textContaining(RegExp(r'^Por [123] sorbos? · o agua$')),
+        find.textContaining(RegExp(r'^Por [123] tragos? o agua$')),
         findsOneWidget,
       );
       expect(find.textContaining('o agua'), findsOneWidget);
