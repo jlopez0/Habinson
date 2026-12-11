@@ -210,9 +210,9 @@ class CreditsScreen extends ConsumerWidget {
             Text(
               sorbos
                   ? 'Solo para mayores de edad. Nadie está obligado a beber: '
-                        'cualquier trago se puede cambiar por un reto o un vaso de agua.'
+                        'cualquier trago se puede cambiar por un vaso de agua.'
                   : 'Solo para mayores de edad. Nadie está obligado a nada: '
-                        'cualquier reto se puede cambiar o saltar.',
+                        'cualquier consecuencia se puede cambiar o saltar.',
               style: muted,
             ),
             const SizedBox(height: 24),

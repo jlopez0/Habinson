@@ -82,13 +82,13 @@
       "Elige los niveles: Suave, Picante o Atrevido.",
       "Lee la carta en voz alta.",
       "A la de tres, todos señalan a quien ven más capaz.",
-      "Si juegas con consecuencias, la carta dice lo que se juega, por ejemplo «¡Por un reto!». Le toca al más señalado, y siempre vale agua o un reto. La app no apunta nada."
+      "Si juegas con consecuencias, la carta dice lo que se juega. Le toca al más señalado, y siempre vale agua. La app no apunta nada."
     ],
     "pasosLite": [
       "Elige los niveles: Suave, Picante o Atrevido.",
       "Lee la carta en voz alta.",
       "A la de tres, todos señalan a quien ven más capaz.",
-      "Si juegas con consecuencias, la carta dice lo que se juega, por ejemplo «¡Por un reto!». Le toca al más señalado. La app no apunta nada."
+      "Si juegas con consecuencias, la carta dice lo que se juega. Le toca al más señalado. La app no apunta nada."
     ],
     "consejo": "Si alguien protesta, que se defienda en 10 segundos. Luego, a la siguiente."
   },
@@ -110,7 +110,7 @@
       "Elige los niveles: Suave, Picante o Atrevido.",
       "Lee la carta en voz alta, empezando por «Yo nunca…».",
       "Quien lo haya hecho, lo confiesa. La app no apunta a nadie.",
-      "Si juegas con consecuencias, la carta dice lo que le toca a quien lo haya hecho. Siempre vale agua o un reto."
+      "Si juegas con consecuencias, la carta dice lo que le toca a quien lo haya hecho. Siempre vale agua."
     ],
     "pasosLite": [
       "Elige los niveles: Suave, Picante o Atrevido.",
@@ -124,7 +124,7 @@
     "id": "copa",
     "titulo": "¿Cómo funciona la Copa de la noche?",
     "pasos": [
-      "Solo cuentan la Carrera de caballos, El Infiltrado y ¿De quién es?: lo que se apuesta y lo que se vota. En modo Retos no hay Carrera.",
+      "Solo cuentan la Carrera de caballos, El Infiltrado y ¿De quién es?: lo que se apuesta y lo que se vota.",
       "La Copa cuenta en fichas, sea cual sea el modo: cada ronda suma o resta. Manda quien acaba con más.",
       "Los demás juegos no se apuntan: se juegan por el gusto de jugar.",
       "Pasadas 12 horas, la Copa os ofrece empezar otra noche. También podéis tocar «Nueva noche» cuando queráis."

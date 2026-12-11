@@ -27,7 +27,6 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final players = ref.watch(playersProvider);
     final mesaEnabled = ref.watch(mesaEnabledProvider);
-    // Con Retos la Carrera no se ofrece (D21): el resto conserva su orden.
     final games = gamesFor(
       ref.watch(settingsProvider.select((s) => s.consequenceMode)),
     );

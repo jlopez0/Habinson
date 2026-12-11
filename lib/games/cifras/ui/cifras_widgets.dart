@@ -6,11 +6,8 @@ import '../../../app/app_icons.dart';
 import '../../../app/theme.dart';
 import '../../../core/consequences/consequence_banner.dart';
 import '../../../core/consequences/consequences.dart';
-import '../../../core/consequences/retos_filter.dart';
-import '../../../core/content/prompts.dart';
 import '../../../core/players/player.dart';
 import '../../../core/players/player_widgets.dart';
-import '../../../core/settings/settings_controller.dart';
 import '../../prompt_deck/game_colors.dart';
 import '../cifras_data.dart';
 import '../cifras_store.dart';
@@ -276,28 +273,20 @@ class CifrasSeccion extends StatelessWidget {
 /// Qué ha pasado en la ronda según el modo: quién suma (solo en Fichas con
 /// números) y a quién le toca, con `ConsequenceBanner`. [deltas] es
 /// `jugador → fichas`; lo negativo es lo que toca.
-class CifrasConsecuencias extends ConsumerWidget {
+class CifrasConsecuencias extends StatelessWidget {
   const CifrasConsecuencias({
     super.key,
     required this.deltas,
     required this.modo,
     required this.nombre,
-    this.retoOffset = 0,
   });
 
   final Map<String, int> deltas;
   final ConsequenceMode modo;
   final String Function(String id) nombre;
-  final int retoOffset;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final adult = ref.watch(settingsProvider.select((s) => s.adultConfirmed));
-    final retosPrompts = ref
-        .watch(promptsProvider('assets/content/es/retos.json'))
-        .asData
-        ?.value;
-    final retoPools = RetoPools.fromPrompts(retosPrompts, adultConfirmed: adult);
+  Widget build(BuildContext context) {
     final porNombre = {for (final e in deltas.entries) nombre(e.key): e.value};
     final gana = CifrasTexts.gananLinea(modo, porNombre);
     final losses = {
@@ -325,8 +314,6 @@ class CifrasConsecuencias extends ConsumerWidget {
           ConsequenceBanner(
             losses: losses,
             mode: modo,
-            retoPools: retoPools,
-            retoOffset: retoOffset,
             inCup: false,
           ),
         ],

@@ -1,4 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_icons.dart';
@@ -6,8 +5,6 @@ import '../../../app/mascot.dart';
 import '../../../app/theme.dart';
 import '../../../core/consequences/consequence_banner.dart';
 import '../../../core/consequences/consequences.dart';
-import '../../../core/consequences/retos_filter.dart';
-import '../../../core/content/prompts.dart';
 import '../../../core/mesa/protocol.dart' show Asiento;
 import '../../../core/mesa/mesa_texts.dart';
 import '../../../core/mesa/ui/hidden_answer.dart';
@@ -39,7 +36,7 @@ class CifrasSeatDatos {
   final CifrasView v;
   final List<Asiento> asientos;
 
-  /// `puntos` o `retos`; nunca Sorbos en la Mesa (D31).
+  /// Solo `puntos` en la Mesa por ahora (Tragos llega en la fase 4).
   final ConsequenceMode modo;
   final void Function(CifrasAccion accion) enviar;
 
@@ -664,23 +661,16 @@ class _Revelado extends StatelessWidget {
 }
 
 /// Qué ha pasado en la ronda: quién suma (solo en Fichas, con números) y a quién
-/// le toca, con `ConsequenceBanner`. Los retos salen del mismo grupo en todos los
-/// móviles (sin los de +18, que dependen del ajuste de cada uno) para que a quien
-/// le toca le salga el mismo reto en todas las pantallas.
-class _Consecuencias extends ConsumerWidget {
+/// le toca, con `ConsequenceBanner`.
+class _Consecuencias extends StatelessWidget {
   const _Consecuencias(this.d, {required this.deltas});
 
   final CifrasSeatDatos d;
   final Map<String, int> deltas;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final modo = d.modo;
-    final retosPrompts = ref
-        .watch(promptsProvider('assets/content/es/retos.json'))
-        .asData
-        ?.value;
-    final retoPools = RetoPools.fromPrompts(retosPrompts, adultConfirmed: false);
     final porNombre = {for (final e in deltas.entries) d.nombre(e.key): e.value};
     final gana = CifrasTexts.gananLinea(modo, porNombre);
     final losses = {
@@ -705,8 +695,6 @@ class _Consecuencias extends ConsumerWidget {
           ConsequenceBanner(
             losses: losses,
             mode: modo,
-            retoPools: retoPools,
-            retoOffset: d.v.ronda,
             inCup: false,
           ),
         ],

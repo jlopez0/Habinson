@@ -646,7 +646,7 @@ class _Payers extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Wrap: si el importe ("10 sorbos · o agua o reto") no cabe junto al
+                        // Wrap: si el importe ("10 sorbos · o agua") no cabe junto al
                         // nombre, baja a su propia línea en vez de partirse en una columna estrecha.
                         Wrap(
                           alignment: WrapAlignment.spaceBetween,

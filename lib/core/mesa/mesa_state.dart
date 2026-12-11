@@ -18,13 +18,13 @@ const String kMesaNombreKey = 'mesa.nombre.v1';
 
 // --- Modo ----------------------------------------------------------------------
 
-/// En la Mesa solo hay Fichas y Retos (D31): Sorbos se trata como Fichas.
-MesaModo modoDeMesa(ConsequenceMode m) =>
-    m == ConsequenceMode.retos ? MesaModo.retos : MesaModo.puntos;
+/// En la Mesa solo hay Fichas por ahora (D31; Tragos llega en la fase 4): Tragos se
+/// trata como Fichas. `MesaModo.retos` sigue existiendo solo para leer el cable.
+MesaModo modoDeMesa(ConsequenceMode m) => MesaModo.puntos;
 
 /// `true` si [m] no existe en la Mesa y la mesa abre en Fichas (hay que avisar
 /// con `MesaTexts.avisoMesaEnFichas`).
-bool mesaAvisaFichas(ConsequenceMode m) => m == ConsequenceMode.sorbos;
+bool mesaAvisaFichas(ConsequenceMode m) => m == ConsequenceMode.tragos;
 
 // --- Token ---------------------------------------------------------------------
 

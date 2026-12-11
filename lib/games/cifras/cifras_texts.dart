@@ -9,9 +9,9 @@ import 'domain/cifras_table.dart';
 /// archivo.
 ///
 /// Criterio de las dos capas (D19): la consecuencia va en la unidad del modo
-/// (reto o sorbo) y solo en Fichas se habla de fichas. "Pagan" y "Suman" son de
-/// Fichas; en Retos y Sorbos se dice "Les toca" y "Bien jugado". En Sorbos la
-/// alternativa "o agua o reto" va siempre en el importe (`ConsequenceBanner`) y
+/// (sorbo) y solo en Puntos se habla de fichas. "Pagan" y "Suman" son de
+/// Puntos; en Tragos se dice "Les toca" y "Bien jugado". En Tragos la
+/// alternativa "o agua" va siempre en el importe (`ConsequenceBanner`) y
 /// en la regla de la preparación.
 ///
 /// El juego se llama "Cifras Locas"; "A ojo", "Más o menos" y "El farol" son sus
@@ -55,10 +55,8 @@ abstract final class CifrasTexts {
     switch (modo) {
       case ConsequenceMode.puntos:
         return '${base}quien acierta suma fichas y quien falla las paga. Cada mecánica dice cuántas.';
-      case ConsequenceMode.retos:
-        return '${base}a quien falla le toca un reto.';
-      case ConsequenceMode.sorbos:
-        return '${base}a quien falla le tocan sorbos, los que marque cada mecánica. Siempre o agua o reto.';
+      case ConsequenceMode.tragos:
+        return '${base}a quien falla le tocan sorbos, los que marque cada mecánica. Siempre hay agua.';
     }
   }
 

@@ -52,7 +52,7 @@ bool _celebrates(RankGroup leaders) => leaders.total > 0;
 String _noPositiveTitle(bool finished) =>
     finished ? 'Nadie ha acabado en positivo' : 'Nadie va en positivo';
 
-/// Juegos que apuntan a la Copa y se ofrecen con [mode] (sin Carrera en Retos, D21). Sale
+/// Juegos que apuntan a la Copa y se ofrecen con [mode]. Sale
 /// del registro: nada fijo en el texto. Lo ya anotado de una noche no se borra al cambiar de modo.
 List<String> _countingTitles(ConsequenceMode mode) => [
   for (final g in gamesFor(mode))

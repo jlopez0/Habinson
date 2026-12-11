@@ -17,7 +17,6 @@ import '../host_core.dart' show kHostSeatId;
 import '../mesa_controller.dart';
 import '../mesa_state.dart';
 import '../mesa_texts.dart';
-import '../protocol.dart' show MesaModo;
 
 /// Segundos que hay que esperar a alguien conectado antes de poder seguir sin
 /// el (con su asiento sin conexion se puede al momento). Plan §3.5.
@@ -101,7 +100,6 @@ class MesaSeatStatus extends StatefulWidget {
     super.key,
     required this.asientos,
     this.onSeguirSin,
-    this.retos = false,
     this.esVoto = false,
     this.etiquetaRespondio = MesaComponentTexts.yaRespondio,
     this.segundosEsperados = 0,
@@ -112,9 +110,6 @@ class MesaSeatStatus extends StatefulWidget {
 
   /// `null` salvo en el movil de quien abre la mesa: sin el, no hay boton.
   final ValueChanged<String>? onSeguirSin;
-
-  /// La mesa juega a Retos (cambia lo que se explica bajo el boton).
-  final bool retos;
 
   /// La espera es de una votacion (se explica "sigue sin el voto de X").
   final bool esVoto;
@@ -248,10 +243,7 @@ class _MesaSeatStatusState extends State<MesaSeatStatus> {
                   child: Text(
                     widget.esVoto
                         ? MesaTexts.seguirSinVoto(a.nombre)
-                        : MesaTexts.seguirSinAyuda(
-                            a.nombre,
-                            retos: widget.retos,
-                          ),
+                        : MesaTexts.seguirSinAyuda(a.nombre),
                     style: const TextStyle(
                       color: AppColors.textMuted,
                       fontSize: 13,
@@ -390,7 +382,6 @@ class MesaSeatStatusMesa extends ConsumerWidget {
       onSeguirSin: rol == MesaRol.anfitrion
           ? ref.read(mesaControllerProvider.notifier).seguirSin
           : null,
-      retos: info.modo == MesaModo.retos,
       esVoto: esVoto,
       etiquetaRespondio: etiquetaRespondio,
       segundosEsperados: segundosEsperados,

@@ -38,17 +38,15 @@ enum CifrasMecanica {
   /// Jugadores mínimos (activos) para jugarla.
   final int minJugadores;
 
-  /// Las mecánicas de apuesta (M4 y M5) no se ofrecen en Retos (P4, D21).
+  /// Las mecánicas de apuesta (M4 y M5).
   final bool apuesta;
 
   /// `true` si [jugadores] bastan para jugarla.
   bool admite(int jugadores) => jugadores >= minJugadores;
 
-  /// Mecánicas que se ofrecen en [modo]: en Retos nunca las de apuesta.
-  static List<CifrasMecanica> disponiblesEn(ConsequenceMode modo) => [
-    for (final m in values)
-      if (modo != ConsequenceMode.retos || !m.apuesta) m,
-  ];
+  /// Mecánicas que se ofrecen en [modo]: todas (ya no existe el modo Retos).
+  static List<CifrasMecanica> disponiblesEn(ConsequenceMode modo) =>
+      List.of(values);
 }
 
 /// Fase de la ronda en curso.
@@ -94,7 +92,8 @@ class CifrasConfig {
   factory CifrasConfig.fromTableConfig(TableConfig c) {
     final o = c.options;
     final mecanica = _porNombre(CifrasMecanica.values, o['mecanica'], 'mecanica');
-    final modo = o['modo'] == null
+    // `retos` (valor antiguo del cable) se trata como `puntos`.
+    final modo = o['modo'] == null || o['modo'] == 'retos'
         ? ConsequenceMode.puntos
         : _porNombre(ConsequenceMode.values, o['modo'], 'modo');
     final items = o['items'];

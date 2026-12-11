@@ -545,7 +545,6 @@ class _Revelado extends StatelessWidget {
           deltas: rev.deltas,
           modo: p.modo,
           nombre: p.nombre,
-          retoOffset: v.ronda,
         ),
       ],
     );
@@ -668,7 +667,6 @@ class _Rapida extends ConsumerWidget {
               deltas: r.deltas,
               modo: p.modo,
               nombre: p.nombre,
-              retoOffset: r.rondaNumero,
             ),
           ],
         );

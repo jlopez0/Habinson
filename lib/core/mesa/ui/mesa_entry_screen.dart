@@ -15,11 +15,11 @@ import '../mesa_texts.dart';
 import 'mesa_juegos.dart';
 import 'mesa_widgets.dart';
 
-/// Modo con el que se abre la mesa: el de los ajustes. Sorbos solo cuenta con
-/// +18 confirmado; si no, es Fichas (como en el resto de juegos).
+/// Modo con el que se abre la mesa: el de los ajustes. Tragos solo cuenta con
+/// +18 confirmado; si no, es Puntos (como en el resto de juegos).
 final mesaModoProvider = Provider<ConsequenceMode>((ref) {
   final s = ref.watch(settingsProvider);
-  if (s.consequenceMode == ConsequenceMode.sorbos && !s.adultConfirmed) {
+  if (s.consequenceMode == ConsequenceMode.tragos && !s.adultConfirmed) {
     return ConsequenceMode.puntos;
   }
   return s.consequenceMode;

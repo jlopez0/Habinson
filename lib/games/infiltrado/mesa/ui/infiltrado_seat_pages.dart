@@ -8,8 +8,6 @@ import '../../../../app/mascot.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/consequences/consequence_banner.dart';
 import '../../../../core/consequences/consequences.dart';
-import '../../../../core/consequences/retos_filter.dart';
-import '../../../../core/content/prompts.dart';
 import '../../../../core/mesa/mesa_texts.dart';
 import '../../../../core/mesa/protocol.dart' show Asiento;
 import '../../../../core/mesa/ui/seat_status.dart';
@@ -35,7 +33,7 @@ class InfiltradoSeatDatos {
   final InfiltradoView v;
   final List<Asiento> asientos;
 
-  /// `puntos` o `retos`; nunca Sorbos en la Mesa (D31).
+  /// Solo `puntos` en la Mesa por ahora (Tragos llega en la fase 4).
   final ConsequenceMode modo;
   final void Function(InfiltradoAccion accion) enviar;
 
@@ -681,17 +679,6 @@ class _Resultado extends ConsumerWidget {
     final r = d.v.resultado;
     if (r == null) return const SizedBox.shrink();
 
-    // Los retos salen del mismo grupo en todos los móviles (sin los de +18, que
-    // dependen del ajuste de cada uno): a quien le toca ve el mismo reto en todas
-    // las pantallas.
-    final retosPrompts = ref
-        .watch(promptsProvider('assets/content/es/retos.json'))
-        .asData
-        ?.value;
-    final retoPools = RetoPools.fromPrompts(
-      retosPrompts,
-      adultConfirmed: false,
-    );
     final losses = {
       for (final e in r.deltas.entries)
         if (e.value < 0) d.nombre(e.key): -e.value,
@@ -812,7 +799,6 @@ class _Resultado extends ConsumerWidget {
           ConsequenceBanner(
             losses: losses,
             mode: d.modo,
-            retoPools: retoPools,
             inCup: false,
           ),
         _esperaQuienAbre(d),

@@ -10,7 +10,7 @@ import '../core/mesa/table_game.dart';
 /// rondas...). Dibuja los controles y avisa con [alCambiar] de la configuración
 /// elegida, o de `null` mientras no se pueda empezar (mazo sin cargar, pocos
 /// asientos). [jugadores] son los asientos conectados ahora y [modo] el de la mesa
-/// (solo `puntos` o `retos`).
+/// (solo `puntos` por ahora; Tragos llega a la Mesa en la fase 4).
 typedef MesaAjustesBuilder =
     Widget Function(
       BuildContext context, {
@@ -40,8 +40,8 @@ abstract class GameModule {
   /// (hoy Carrera e Infiltrado). Lo vigila `test/cup_guard_test.dart`.
   bool get scoresCup => false;
 
-  /// `false` si el juego no se ofrece con el modo de consecuencias [mode] (hoy solo la
-  /// Carrera en Retos, D21). El menú lo oculta y su ruta redirige a `/`.
+  /// `false` si el juego no se ofrece con el modo de consecuencias [mode] (hoy todos se
+  /// ofrecen en todos los modos). El menú lo oculta y su ruta redirige a `/`.
   bool availableIn(ConsequenceMode mode) => true;
 
   String get path => '/game/$id';

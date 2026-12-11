@@ -9,8 +9,6 @@ import '../../prompt_deck/game_colors.dart';
 import '../../../core/consequences/consequence_banner.dart';
 import '../../../core/consequences/consequences.dart';
 import '../../../core/consequences/cup_flag.dart';
-import '../../../core/consequences/retos_filter.dart';
-import '../../../core/content/prompts.dart';
 import '../../../core/players/player.dart';
 import '../../../core/players/players_controller.dart';
 import '../../../core/session/session_controller.dart';
@@ -202,15 +200,6 @@ class _Outcome extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final mode = ref.watch(settingsProvider.select((s) => s.consequenceMode));
-    final adult = ref.watch(settingsProvider.select((s) => s.adultConfirmed));
-    final retosPrompts = ref
-        .watch(promptsProvider('assets/content/es/retos.json'))
-        .asData
-        ?.value;
-    final retoPools = RetoPools.fromPrompts(
-      retosPrompts,
-      adultConfirmed: adult,
-    );
     // Con la Copa oculta (D26) no se habla de ella. Si está activa pero ya no tiene esta ronda
     // (Nueva noche), el resultado no dice que está anotada.
     final cupOn = ref.watch(cupEnabledProvider);
@@ -334,7 +323,6 @@ class _Outcome extends ConsumerWidget {
                 ConsequenceBanner(
                   losses: losses,
                   mode: mode,
-                  retoPools: retoPools,
                   inCup: inCup,
                 ),
               ],

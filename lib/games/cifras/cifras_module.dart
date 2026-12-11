@@ -36,7 +36,7 @@ class CifrasModule extends GameModule {
   @override
   bool get scoresCup => false;
 
-  /// Se ofrece en los tres modos; en Retos sin las mecánicas de apuesta
+  /// Se ofrece en los tres modos; 
   /// (`CifrasMecanica.disponiblesEn`).
   @override
   bool availableIn(ConsequenceMode mode) => true;

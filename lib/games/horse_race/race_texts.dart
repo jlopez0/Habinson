@@ -3,12 +3,11 @@ import 'domain/bets.dart';
 
 /// Textos puros de la Carrera (sin Flutter) para poder probarlos.
 ///
-/// Criterio de dos capas (D19): la consecuencia va en la unidad del modo (reto o sorbo);
+/// Criterio de dos capas (D19): la consecuencia va en la unidad del modo (sorbo);
 /// la Copa sigue en fichas. Fuera de la Copa, "ficha" solo se dice en modo Fichas, y
 /// "Paga/Pagan/Cobran" también: en Sorbos se dice "Les toca" y "Aciertan".
 ///
-/// La Carrera no se ofrece en Retos (D21): aquí todo lo que no es Fichas se trata como
-/// Sorbos. Con Retos activo el menú la oculta y la ruta redirige a `/`.
+/// Aquí todo lo que no es Puntos se trata como Tragos.
 
 String chipsText(int n) => n == 1 ? '1 ficha' : '$n fichas';
 
@@ -24,7 +23,7 @@ String allInShareText(ConsequenceMode mode, int targets) {
   final who = targets == 1 ? '1 persona' : '$targets personas distintas';
   return mode == ConsequenceMode.puntos
       ? 'Reparte $targets All-in a $who'
-      : 'Reparte $targets All-in · $kAllInChips sorbos cada uno · o agua o reto';
+      : 'Reparte $targets All-in · $kAllInChips sorbos cada uno · o agua';
 }
 
 /// En la Carrera todo lo que no es Fichas se trata como Sorbos (D21): la apuesta se
@@ -75,8 +74,8 @@ String betReasonText(ConsequenceMode mode, Bet b, {bool failed = false}) {
 String losersTitle(ConsequenceMode mode) =>
     mode == ConsequenceMode.puntos ? 'Pagan' : 'Les toca';
 
-/// Línea de quiénes pierden: "Pagan: Ana (−2)" en Fichas y "Les toca: Ana (2 sorbos · o agua
-/// o reto)" en Sorbos (una ficha, un sorbo, sin tope).
+/// Línea de quiénes pierden: "Pagan: Ana (−2)" en Puntos y "Les toca: Ana (2 sorbos · o agua)"
+/// en Tragos (una ficha, un sorbo, sin tope).
 String losersLine(ConsequenceMode mode, Map<String, int> byName) {
   if (mode == ConsequenceMode.puntos) {
     return chipsLine('Pagan', byName, gain: false);
@@ -89,14 +88,14 @@ String losersLine(ConsequenceMode mode, Map<String, int> byName) {
   return parts.isEmpty ? '' : 'Les toca: ${parts.join(', ')}';
 }
 
-/// "2 sorbos · o agua o reto".
+/// "2 sorbos · o agua".
 String sorbosText(int n) =>
-    '${n == 1 ? '1 sorbo' : '$n sorbos'} · o agua o reto';
+    '${n == 1 ? '1 sorbo' : '$n sorbos'} · o agua';
 
 /// Frase cuando nadie acierta.
 String nobodyWonText(ConsequenceMode mode) => mode == ConsequenceMode.puntos
     ? 'Nadie acertó. Pagan todos.'
-    : 'Nadie acertó. Les toca a todos · o agua o reto.';
+    : 'Nadie acertó. Les toca a todos · o agua.';
 
 /// Botón que lleva al resultado tras la carrera.
 String whoPaysLabel(ConsequenceMode mode) =>
@@ -106,7 +105,7 @@ String whoPaysLabel(ConsequenceMode mode) =>
 /// alternativa. Sin tope (D28).
 String? stakeCapNote(ConsequenceMode mode) => mode == ConsequenceMode.puntos
     ? null
-    : 'Cada vaso, un sorbo · o agua o reto';
+    : 'Cada vaso, un sorbo · o agua';
 
 /// Etiqueta accesible del selector de apuesta normal.
 String stakeA11yText(ConsequenceMode mode, int value) =>
@@ -121,7 +120,7 @@ String stakeCaption(ConsequenceMode mode) =>
 /// Etiqueta accesible del All-in en el selector de apuesta.
 String allInA11yText(ConsequenceMode mode) => mode == ConsequenceMode.puntos
     ? 'All-in, $kAllInChips fichas'
-    : 'All-in, $kAllInChips sorbos, o agua o reto';
+    : 'All-in, $kAllInChips sorbos, o agua';
 
 /// Texto visible del botón All-in.
 String allInButtonText(ConsequenceMode mode) => mode == ConsequenceMode.puntos

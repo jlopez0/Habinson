@@ -39,7 +39,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 
 /// Todas las rutas cuelgan de `/`, así `context.go()` siempre deja el menú debajo.
 /// La bienvenida +18 (`/welcome`) se fuerza hasta que se ha visto una vez. Un juego que no
-/// se ofrece con el modo actual (la Carrera en Retos, D21) redirige a `/` en su ruta y subrutas.
+/// se ofrece con el modo actual redirige a `/` en su ruta y subrutas.
 GoRouter buildRouter({
   required bool Function() isWelcomeSeen,
   ConsequenceMode Function()? consequenceMode,

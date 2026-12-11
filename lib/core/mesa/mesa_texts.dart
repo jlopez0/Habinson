@@ -6,10 +6,9 @@
 ///   con su código ("Abrir mesa", "Quitar de la mesa").
 /// - Sin género: "quien abre la mesa" en lugar de "el anfitrión"; "Sin
 ///   conexión" en lugar de "desconectado".
-/// - En la Mesa solo hay Fichas y Retos (D31). Aquí no se nombra el tercer
-///   modo: si estaba activo, la mesa abre en Fichas con [avisoSoloFichasRetos].
-/// - Vocabulario por modo (D19): "suma" y "paga" solo en Fichas; en Retos,
-///   "le toca".
+/// - En la Mesa solo hay Fichas por ahora (D31; Tragos llega en la fase 4). Aquí no se
+///   nombra el otro modo: si estaba activo, la mesa abre en Fichas con
+///   [avisoSoloFichasRetos].
 /// - Lo que se dice de privacidad coincide con §3 de
 ///   `docs/PLAN_MULTIDISPOSITIVO.md` y con la política (B9.2).
 abstract final class MesaTexts {
@@ -32,7 +31,7 @@ abstract final class MesaTexts {
 
   static const noUsaInternet =
       'No usa internet: todo va de móvil a móvil por la red de la mesa.';
-  static const avisoSoloFichasRetos = 'En la Mesa se juega a Fichas o Retos.';
+  static const avisoSoloFichasRetos = 'En la Mesa se juega a Fichas.';
 
   static const abrirMesa = 'Abrir mesa';
   static const unirmeConCodigo = 'Unirme con código';
@@ -62,7 +61,7 @@ abstract final class MesaTexts {
 
   /// Aviso al abrir la mesa con un modo que no existe en la Mesa (D31).
   static const avisoMesaEnFichas =
-      'En la Mesa se juega a Fichas o Retos. Esta mesa empieza en Fichas.';
+      'En la Mesa se juega a Fichas. Esta mesa empieza en Fichas.';
 
   /// Para la opción avanzada de los invitados.
   static String ipDeEstaMesa(String ip) => 'IP de esta mesa: $ip';
@@ -122,8 +121,8 @@ abstract final class MesaTexts {
 
   static const modoTitulo = 'Se juega a';
 
-  /// Nombre del modo en la Mesa: solo hay dos (D31).
-  static String modoNombre({required bool retos}) => retos ? 'Retos' : 'Fichas';
+  /// Nombre del modo en la Mesa: solo hay Fichas por ahora.
+  static const modoNombre = 'Fichas';
 
   static const eligeJuego = 'Elige juego';
   static const sinJuegosComunes =
@@ -162,9 +161,8 @@ abstract final class MesaTexts {
       'Seguir sin $nombre ($segundos)';
 
   /// Qué pasa con quien se queda fuera de la ronda.
-  static String seguirSinAyuda(String nombre, {required bool retos}) => retos
-      ? 'Esta ronda, a $nombre no le toca nada.'
-      : 'Esta ronda, $nombre no suma ni paga.';
+  static String seguirSinAyuda(String nombre) =>
+      'Esta ronda, $nombre no suma ni paga.';
 
   static String seguirSinVoto(String nombre) =>
       'Esta votación sigue sin el voto de $nombre.';

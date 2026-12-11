@@ -19,15 +19,13 @@ import '../domain/infiltrado_engine.dart';
 import '../infiltrado_store.dart';
 import 'infiltrado_widgets.dart';
 
-/// Cola de la frase de reglas según el modo. "Pagan" y "ficha" solo en Fichas (D19).
+/// Cola de la frase de reglas según el modo. "Pagan" y "ficha" solo en Puntos (D19).
 String _consequenceTail(ConsequenceMode mode) {
   switch (mode) {
     case ConsequenceMode.puntos:
       return 'si lo pilláis, paga 2 fichas; si se escapa, los demás pagan 1 cada uno.';
-    case ConsequenceMode.retos:
-      return 'si lo pilláis, le toca un reto picante; si se escapa, un reto suave a cada uno de los demás.';
-    case ConsequenceMode.sorbos:
-      return 'si lo pilláis, le tocan 2 sorbos; si se escapa, 1 a cada uno de los demás. Siempre o agua o reto.';
+    case ConsequenceMode.tragos:
+      return 'si lo pilláis, le tocan 2 sorbos; si se escapa, 1 a cada uno de los demás. Siempre o agua.';
   }
 }
 

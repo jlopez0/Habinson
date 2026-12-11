@@ -54,8 +54,8 @@ const List<GameModule> gameModules = [
   CifrasModule(),
 ];
 
-/// Juegos que se ofrecen con el modo de consecuencias [mode], en el mismo orden. Con Retos
-/// la Carrera no está (D21); en Fichas y Sorbos es la lista completa.
+/// Juegos que se ofrecen con el modo de consecuencias [mode], en el mismo orden. Hoy es
+/// siempre la lista completa.
 List<GameModule> gamesFor(ConsequenceMode mode) => [
   for (final g in gameModules)
     if (g.availableIn(mode)) g,

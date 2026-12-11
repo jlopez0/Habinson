@@ -25,7 +25,7 @@ const kCifrasRondasOpciones = [4, 8, 12];
 /// (`adultConfirmed`); sin ella se juega en Fichas.
 final cifrasModoProvider = Provider<ConsequenceMode>((ref) {
   final s = ref.watch(settingsProvider);
-  if (s.consequenceMode == ConsequenceMode.sorbos && !s.adultConfirmed) {
+  if (s.consequenceMode == ConsequenceMode.tragos && !s.adultConfirmed) {
     return ConsequenceMode.puntos;
   }
   return s.consequenceMode;

@@ -263,7 +263,7 @@ class _Sala extends ConsumerWidget {
         if (info.asientos.length < 2) const MesaNota(MesaTexts.esperandoGente),
         const MesaSeccion(MesaTexts.modoTitulo),
         Text(
-          MesaTexts.modoNombre(retos: info.modo == MesaModo.retos),
+          MesaTexts.modoNombre,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         if (anfitrion) ...[
@@ -291,9 +291,7 @@ class _Sala extends ConsumerWidget {
               key: ValueKey('ajustes-${elegido!.id}'),
               child: constructorAjustes(
                 context,
-                modo: info.modo == MesaModo.retos
-                    ? ConsequenceMode.retos
-                    : ConsequenceMode.puntos,
+                modo: ConsequenceMode.puntos,
                 jugadores: conectados,
                 alCambiar: (c) => onAjustes(elegido!.id, c),
               ),

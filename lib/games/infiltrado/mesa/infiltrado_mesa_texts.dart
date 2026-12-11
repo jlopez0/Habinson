@@ -1,6 +1,6 @@
 /// Textos de El Infiltrado en la Mesa (B8.2). Dart puro. Revisados en B9.
 ///
-/// Sin Sorbos: en la Mesa solo hay Fichas y Retos (D31).
+/// Sin Tragos: en la Mesa solo hay Fichas por ahora (D31).
 abstract final class InfiltradoMesaTexts {
   static const titulo = 'El Infiltrado';
   static const barajando = 'Repartiendo roles…';
