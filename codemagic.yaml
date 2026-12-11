@@ -1,7 +1,9 @@
 # Codemagic: compilación de iOS de Habinson (bundle es.jlopez0.habinson).
 #
-# iOS se compila SIN el modo Sorbos (--dart-define=SORBOS=false, decisión D15).
-# Android no usa este archivo ni lleva ese flag.
+# iOS se compila CON el modo Tragos (decisión D35, 2026-12-11; antes D15 lo quitaba).
+# Build de respaldo sin alcohol si Apple rechaza por 4.3(b): añadir
+# --dart-define=SORBOS=false al comando de abajo y declarar "Alcohol: None".
+# Android no usa este archivo.
 #
 # SIN SECRETOS EN GIT. Todo lo sensible se configura en la interfaz de Codemagic:
 #
@@ -22,7 +24,7 @@
 
 workflows:
   ios-habinson:
-    name: Habinson iOS (sin Sorbos)
+    name: Habinson iOS (con Tragos, 18+)
     instance_type: mac_mini_m2
     max_build_duration: 60
 
@@ -73,10 +75,9 @@ workflows:
             echo "BUILD_NUMBER=1" >> "$CM_ENV"
           fi
 
-      - name: Compilar IPA (sin Sorbos)
+      - name: Compilar IPA (con Tragos, 18+)
         script: |
           flutter build ipa --release \
-            --dart-define=SORBOS=false \
             --build-number="$BUILD_NUMBER" \
             --export-options-plist=/Users/builder/export_options.plist
 

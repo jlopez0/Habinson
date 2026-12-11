@@ -2,13 +2,13 @@
 
 Para Play Console > Prueba cerrada > Notas de la versión, idioma `es-ES`. Límite: 500 caracteres.
 
-Recuento (D26, línea de la Copa sustituida): 60 + 145 + 95 + 66 + 52 + 54 caracteres por línea, más 5 saltos de línea = **477/500**.
+Recuento (D26, línea de la Copa sustituida; 11/12/2026, D35, sin "fichas"): 60 + 145 + 91 + 66 + 52 + 54 caracteres por línea, más 5 saltos de línea = **473/500**.
 
 ```
 <es-ES>
 Primera versión de prueba de Habinson. Gracias por probarla.
 - Ocho juegos de grupo: Carrera de caballos, El Infiltrado, Trivia, Geografía, Abecedario, ¿Quién es más probable?, ¿Qué preferirías? y Yo nunca.
-- Resultado por ronda en Carrera de caballos y El Infiltrado: quién gana y quién pierde fichas.
+- Resultado por ronda en Carrera de caballos y El Infiltrado: quién gana y a quién le toca.
 - Niveles de contenido: Suave y Picante, más un modo opcional +18.
 - Funciona sin internet, sin cuentas y sin anuncios.
 ¿Algo falla o no se entiende? Avísame: me ayuda mucho.

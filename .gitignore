@@ -66,3 +66,8 @@ Habinson-ipa_version_for_stores.zip
 
 # Worktrees de los subagentes de Claude Code
 .claude/worktrees/
+
+# IPA de pruebas (anteriores a D35, no se suben)
+Habinson-ipa_v*/
+Habinson-ipa_v*.zip
+.claude/settings.json

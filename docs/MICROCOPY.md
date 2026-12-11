@@ -3,13 +3,15 @@
 Fecha: 2026-11-24. Rama `diseno-alma`. Origen: `docs/DISENO_ALMA.md`, sección (e), idea 1.
 Solo propuesta: no se ha tocado `lib/`. Lo que no aparece en las tablas se queda como está.
 
+> **D35 (2026-12-11): Tragos y Puntos.** Ya no hay "fichas" ni Retos. Los modos son **Tragos** (por defecto con +18 confirmado) y **Puntos** (sin alcohol). Manda la sección "Tragos y Puntos" de abajo y el glosario de la casa; las tablas antiguas que dicen Fichas, Retos, Sorbos, "Pagan" o "Cobran" son historial. Fuente completa: `docs/research/textos_tragos.md`; textos en `lib/core/consequences/consequence_texts.dart`.
+
 ## Voz de la casa
 
 - Casa de apuestas de hipódromo de los años 30, de noche. Castellano de España, adulto y cómplice. Humor seco.
 - Frases cortas. Botones de 1 a 3 palabras. Como mucho un signo de exclamación por pantalla, y nunca en cadena.
 - Nada de "¡Genial!", "¡Ups!", "¡Vaya!" ni tono de asistente. La casa no se disculpa ni anima: constata.
 - Sin emoji en los textos (los iconos los pone la zona de diseño). Donde había un emoji dentro de una cadena, se quita del texto nuevo.
-- Nada de beber fuera del modo Sorbos (`test/no_alcohol_text_test.dart`). Nada de "previa", "ronda" en el sentido de copas, "brindis" ni similares.
+- Nada de beber, tragos ni agua fuera del modo Tragos y de `lib/core/consequences/` (`test/no_alcohol_text_test.dart`, D35). `assets/content/es` no nombra el alcohol. Nada de "previa", "ronda" en el sentido de copas, "brindis" ni similares.
 - Longitud: cada texto nuevo cabe en ±20 % del actual, salvo donde se indica.
 
 Columna "Test": si pone un archivo, ese test busca el texto literal y hay que actualizarlo en el mismo commit.
@@ -163,18 +165,21 @@ Solo cambia la entrada `carrera` (mismo esquema y mismos ids):
 
 | Término | Uso | No usar |
 |---|---|---|
-| **Ficha / fichas** | Unidad de todo lo que se gana o se pierde. "1 ficha", "3 fichas". Es también la etiqueta del modo (antes "Puntos") | puntos (la etiqueta ya no se muestra como "Puntos"), créditos, monedas |
-| **All-in** | Apuesta máxima. Vale **10 fichas** en la Copa. Plural invariable: "2 All-in" | "×2", all in, allin |
-| **Pagar / pagan** | Perder fichas, solo en modo Fichas (Carrera, Infiltrado). En las cartas es neutro: "Al más señalado le toca lo que diga la carta" (D19) | "bebe", "le toca beber" (fuera del modo Sorbos); "Pagan" en Retos y Sorbos |
-| **Les toca / le toca** | En Retos y Sorbos, sustituye a "Pagan". "Les toca: Ana (un reto)"; "Les toca: Ana (2 sorbos · o agua o reto)" (D19, D20) | "Pagan", "¿Quién paga?" en Retos y Sorbos |
+| **Tragos** | Modo por defecto, solo con +18 confirmado. Unidad: "1 trago", "3 tragos". Un trago es un sorbo, no un vaso (D35) | sorbos, chupito, copa, vaso, castigo, fichas |
+| **Puntos** | Modo sin alcohol y unidad de la Copa. "1 punto", "3 puntos". Masculino: "cuántos", "los resta" (D35) | fichas, créditos, monedas |
+| **o agua** | Alternativa a cualquier trago, con el mismo peso visual. Formato único: "3 tragos o agua" | "o reto", "· o agua" en gris o en letra pequeña |
+| **All-in** | Apuesta máxima. Vale **10** (puntos o tragos). Plural invariable: "2 All-in". En Tragos, la cifra va en el resultado, siempre con "o agua" | "×2", all in, allin |
+| **Le toca / les toca** | Quien pierde en Tragos, siempre con "o agua": "A Luis le tocan 2 tragos o agua"; cabecera "Les toca". En las cartas, neutro: "Al más señalado le toca lo que diga la carta" | "paga", "castigo", "bebe" sin "o agua" |
+| **Bebe** | Solo en Tragos, una línea por pantalla como mucho y con "o agua": "Bebe 2 tragos o agua" | "¡Bebe!", "a beber", "bebe más" |
+| **Reparte / reparten** | Quien acierta en Tragos: "Ana reparte 3 tragos"; sello "REPARTE". También All-in ("Reparte 2 All-in") y roles del Infiltrado | "cobra", "gana tragos" |
+| **Suma / resta** | Ganar y perder en Puntos: "Ana suma 3 puntos", "Restan: Luis (−3)"; sellos "SUMA" / "RESTA" | "cobra", "paga" |
+| **A nadie le toca / Nadie resta** | Ronda sin perdedores en Tragos / Puntos | "Nadie paga" |
 | **Cuentan** | Lo que suma a la Copa. Texto vigente: `docs/research/textos_copa_c.md`. Solo dentro de la Copa: "Cuentan: Carrera de caballos y El Infiltrado" | "suman" o "Suman a la Copa" en la home; "Sin marcador" |
-| **Cobrar / cobran** | Ganar fichas en la Carrera, solo en modo Fichas. "Ana cobra 3 fichas". En Retos y Sorbos: "Aciertan" / "Ana acierta" / sello "ACIERTA" | "reparte" cuando no hay All-in; "Cobran" en Retos y Sorbos |
-| **Repartir** | Solo para All-in y para roles del Infiltrado. "Reparte 2 All-in" | Para ganancias normales |
-| **Anotar** | Registrar fichas en la Copa. En Fichas: "Fichas anotadas en la Copa de la noche."; en Retos y Sorbos: "Ya cuenta en la Copa de la noche." | registrar, guardar |
+| **Anotar** | Registrar en la Copa. En Puntos: "Puntos anotados en la Copa de la noche."; en Tragos: "Ya cuenta en la Copa de la noche." | registrar, guardar |
 | **Copa de la noche** | Clasificación de toda la sesión. Siempre con mayúscula en "Copa" | ranking, marcador |
 | **Nueva noche** | Reiniciar la Copa | reset, reiniciar |
 | **Cuadra** | El grupo de jugadores guardado. "Forma la cuadra", "La cuadra" | equipo, plantilla |
-| **Boleto** | La apuesta de un jugador en la Carrera (palo + fichas) | ticket |
+| **Boleto** | La apuesta de un jugador en la Carrera (palo + puntos o tragos) | ticket |
 | **Habinson** | La app y su arranque. "Se abre la noche" | |
 | **Haced vuestras apuestas** | Invitación a apostar antes de la carrera | "¡Apostad ya!" |
 | **En el podio / Pleno / Gran carrera** | Escala de resultado en los juegos de preguntas: perfecto = Pleno; 80 % = Gran carrera; 50 % = En el podio; menos = Hoy no era tu carrera | "¡Genial!", "¡Perfecto!" |
@@ -183,7 +188,8 @@ Solo cambia la entrada `carrera` (mismo esquema y mismos ids):
 | **Jugar** | Botón de inicio, sin recuento (no se revela el tamaño del mazo). Antes "Jugar · N preguntas" | Empezar, Jugar · N preguntas |
 | **Pregunta N / Carta N** | Cabecera de progreso, sin total. Nunca "n / total" (salvo "Jugador 1 de 4" y "Voto 1 de 4", que cuentan jugadores) | 1/10, 1 de 10, barra de progreso |
 | **Suave / Picante / Atrevido** | Niveles de los mazos y del Infiltrado | |
-| **Fichas / Retos / Sorbos** | Modos de consecuencias (antes "Puntos" en la etiqueta; el enum interno sigue llamándose `puntos`). "Sorbos" es el único sitio donde se habla de beber, siempre con "o agua o reto" y solo +18 | "Puntos" como etiqueta |
+| **Tragos / Puntos** | Los dos modos de "Qué hay en juego" (D35; Retos ya no existe). Tragos es el único sitio donde se habla de beber, siempre con "o agua" y solo +18 | Fichas, Retos, Sorbos como etiqueta |
+| **Tengo 18 o más / Seguir sin +18** | Botones del único diálogo +18 ("Solo para mayores de 18"), para el modo y para Atrevido. Sin "Cancelar": el secundario dice qué pasa | Cancelar, Aceptar |
 | **Ni idea** | Rendirse en una pregunta | No lo sé |
 | **Seguir / Salir** | Botones del diálogo "¿Salir de la partida?" en todos los juegos | |
 
@@ -250,7 +256,44 @@ En Retos nunca se escribe "N retos". Cada evento con consecuencia muestra UN ret
 | Copa (sin Carrera) | `Cuentan: El Infiltrado` · `Aquí cuentan los votos. Manda quien acaba con más fichas.` · vacío: `Para que aquí salga quién manda, jugad a El Infiltrado y ¿De quién es?` (la lista sale del registro; sin punto si acaba en "?") |
 | Infiltrado (reglas) | `si lo pilláis, le toca un reto picante; si se escapa, un reto suave a cada uno de los demás.` |
 
+## Tragos y Puntos (D35, 2026-12-11)
+
+Sustituye a "Vocabulario por modo (D19)" y a "Retos: un solo reto por evento (D20)", que quedan como historial. Detalle y equivalencias archivo por archivo: `docs/research/textos_tragos.md`.
+
+Criterio: en Tragos se informa sin empujar. "Le toca" antes que "bebe"; el agua siempre en la misma línea y con el mismo peso; nunca se cuenta, celebra ni compara lo que bebe cada uno. En Puntos no aparece "trago", "beber" ni "agua".
+
+| Dónde | Tragos | Puntos |
+|---|---|---|
+| Selector de modo (etiqueta y descripción) | `Tragos` · `Solo +18. Un trago es un sorbo y siempre vale agua.` | `Puntos` · `Sin alcohol. Se suma y se resta por honor.` |
+| Cantidad en el banner | `2 tragos o agua` | `−2 puntos` / `−1 punto` (con Copa: `−2 en la Copa`) |
+| Carrera, ganador | `Reparten` · `REPARTE` · `Ana reparte 3 tragos` | `Suman` · `SUMA` · `Ana suma 3 puntos` |
+| Carrera, perdedor | `Les toca` · `LE TOCA` · `Les toca: Luis (3 tragos o agua)` | `Restan` · `RESTA` · `Restan: Luis (−3)` |
+| Carrera, nadie acierta | `Nadie acertó. A cada uno le toca lo suyo, o agua.` | `Nadie acertó. Todos restan lo apostado.` |
+| Carrera, botón tras la carrera | `¿A quién le toca?` | `Ver resultado` |
+| Carrera, nota bajo `Boletos` | `Un trago es un sorbo. Siempre vale agua.` + `Juega a tu ritmo. Nadie lleva la cuenta de nadie.` | (nada) |
+| Regla del doble (título · subtítulo) | `Quien acierta reparte el doble` · `Reparte el doble de tragos de los que apostó.` | `Quien acierta suma el doble` · `Suma el doble de lo que apostó.` |
+| Infiltrado (reglas) | `si lo pilláis, le tocan 2 tragos; si se escapa, 1 a cada uno de los demás. Siempre vale agua.` | `si lo pilláis, resta 2 puntos; si se escapa, los demás restan 1 cada uno.` |
+| Mazos, apuesta de la carta | `Por 2 tragos o agua` + `Juega a tu ritmo. Nadie lleva la cuenta de nadie.` | (nada) |
+| Cifras, nadie pierde | `A nadie le toca esta ronda.` | `Nadie resta esta ronda.` |
+
+Moderación (solo en Tragos; en Puntos o sin +18, `Nadie está obligado a nada.`):
+
+| Dónde | Texto |
+|---|---|
+| Bienvenida | `Nadie está obligado a beber. Siempre vale agua.` · `Si bebes, no conduzcas.` |
+| Al activar Tragos | `Un trago es un sorbo y siempre vale agua. Si bebes, no conduzcas.` |
+| Aviso de pausa (no bloquea; 10 o más tragos a una persona en una ronda) | `Esta ronda ha ido fuerte. ¿Una pausa con agua?` · botón `Seguir` |
+| Ayuda (pintado desde Dart, no en `ayuda.json`) | `Tragos con cabeza` · `Un trago es un sorbo, no un vaso. Cada uno bebe a su ritmo o pide agua, sin explicaciones. Si bebes, no conduzcas.` |
+| Créditos | `Solo para mayores de edad. Nadie está obligado a beber: cualquier trago se cambia por agua. Si bebes, no conduzcas.` |
+| Diálogo +18 | `Solo para mayores de 18` · `Esta parte incluye contenido adulto y tragos (alcohol). Actívala solo si todos los presentes tienen 18 años o más.` · `Sin confirmar, se juega a Puntos y sin el nivel Atrevido.` · `Tengo 18 o más` / `Seguir sin +18` |
+
+Nunca, en ningún modo: "chupito", "copa" (como bebida), "vaso entero", "de golpe", "fondo", "hasta el final", "aguantar", "el que más bebe", "borrachera", marcas de bebida.
+
+Tiendas y web (`docs/store/ficha_es.md`, `ficha_es_ios.md`, `docs/soporte.html`): Habinson es un "recopilatorio de juegos de fiesta"; Tragos se presenta como opcional y solo +18, con la definición del trago, el agua y "Si bebes, no conduzcas". Nada de tragos en títulos, subtítulos, palabras clave ni capturas.
+
 ## Mesa: cada uno con su móvil (B5.1, 2026-12-09, D29 y D31)
+
+> D35: hasta la fase 4 (`cs:2`, +18 en cada móvil) la Mesa se juega a **Puntos**. Donde abajo pone "Fichas o Retos", léase "Puntos" (`mesa_texts.dart`: `En la Mesa se juega a Puntos.`).
 
 Todos los textos están en `lib/core/mesa/mesa_texts.dart` (Dart puro). Las pantallas de B6 y B7 no llevan cadenas sueltas.
 

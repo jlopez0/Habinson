@@ -1,33 +1,35 @@
-# Ficha de tienda (es-ES) · Habinson v1.0 · App Store (iOS)
+# Ficha de tienda (es-ES) · Habinson · App Store (iOS)
 
-Variante para la build de iOS compilada con `--dart-define=SORBOS=false` (D15): sin modo Sorbos ni textos de beber. La ficha de Google Play sigue en `docs/store/ficha_es.md`.
+**Revisión del 11/12/2026 (D35, fase 5 de Tragos).** La build de iOS ya **no** se compila con `SORBOS=false`: lleva Puntos y Tragos igual que Android, con alcohol declarado ("Alcohol, Tobacco or Drug Use or References: Frequent", 18+). La descripción es la misma que la de Google Play (`docs/store/ficha_es.md`); aquí cambian el subtítulo y las palabras clave, que solo existen en Apple.
 
-Cambios respecto a la ficha de Android (`docs/store/CUESTIONARIOS_EDAD.md`, riesgos 2 y 5):
-- Fuera la línea de "Consecuencias opcionales +18… agua o reto": en iOS no existe (Apple 2.3, los metadatos describen la app real).
-- Revisión del 01/12/2026 (D26): la Copa de la noche está oculta en la app (`kCupEnabled`) y la ficha ya no la menciona (el riesgo de que "Copa" se lea como bebida desaparece mientras siga oculta). Si se reactiva, presentarla siempre como trofeo y clasificación, nunca a secas, y restaurar el texto desde git.
-- Ni "beber", "sorbo", "shot", "apuesta", "casino" ni nombres de bebidas, tampoco en las palabras clave.
+Criterios (Apple 1.4.3, 2.3 y 4.3(b)):
+- Recopilatorio de juegos de fiesta, no "juego de beber". Los tragos salen en un solo bloque, opcionales, con el +18, el agua y la moderación al lado.
+- Ni marcas de bebida, ni "borrachera", ni beber como competición o reto de aguante.
+- Ni "el doble" ni "haz tu apuesta" (recomendación pendiente de confirmar con Javier): la regla del doble se explica en la app y en las notas del revisor, no en la ficha ni en las notas de versión (`docs/store/CHECKLIST_PUBLICACION.md` §2).
+- Sin la Mesa (no está en esta versión) ni la Copa de la noche (oculta, D26).
 
-## Título
+**Respaldo (D35):** si Apple rechaza por 4.3(b), la build sin alcohol (`--dart-define=SORBOS=false`) va con la variante sin Tragos de más abajo, el cuestionario de edad sin alcohol y sus notas del revisor. No reenviar varias veces seguidas.
 
-`Habinson: Juegos de fiesta` · 26/30 caracteres.
+## Título (máx. 30)
+
+`Habinson: Juegos de fiesta` · 26/30.
 
 ## Subtítulo (máx. 30)
 
-`Carreras, trivia y retos` · 24/30.
+`Carreras, trivia e infiltrado` · 29/30.
 
-## Descripción
+## Descripción (máx. 4.000)
 
-Unos 2.000 caracteres con saltos de línea (límite: 4.000).
+Unos 2.390 caracteres. Mismo texto que Google Play:
 
 ```
-Habinson reúne ocho juegos para jugar en grupo con un solo móvil. Apuntáis los nombres, elegís juego y a jugar. Sin cuentas, sin anuncios y sin conexión.
-
-Fichas en cada ronda
-Carrera de caballos y El Infiltrado se juegan con fichas: al acabar cada ronda, la pantalla de resultado dice quién gana y quién pierde fichas. Las fichas no tienen valor ni se compran. No hay marcador acumulado: cada ronda empieza de cero.
+Habinson reúne diez juegos de fiesta para jugar en grupo con un solo móvil. Apuntáis los nombres, elegís juego y a jugar. Sin cuentas, sin anuncios y sin internet.
 
 Los juegos
-- Carrera de caballos: elige un palo de la baraja, juega de 1 a 5 fichas y sigue la carrera hasta la meta.
+- Carrera de caballos: elige un palo de la baraja y sigue la carrera hasta la meta.
 - El Infiltrado: todos conocen la palabra menos uno, que solo sabe la categoría. Habla, sospecha y vota. Desde 3 jugadores, pasando el móvil.
+- ¿De quién es?: cada uno escribe un secreto sin firma y el grupo adivina quién lo escribió.
+- Cifras Locas: poblaciones, récords y alturas reales, siempre con la fecha del dato. Se juega a ojo, a más o menos o de farol.
 - Trivia: cultura general con cuatro opciones por pregunta.
 - Geografía: banderas, capitales, siluetas y mapas.
 - Abecedario: una palabra por cada letra, de la A a la Z. Anota aciertos y fallos y repasa al final las palabras falladas.
@@ -42,9 +44,12 @@ Las cartas y las palabras del Infiltrado se adaptan al grupo:
 - Modo +18: opcional y desactivado de serie. Solo se activa tras confirmar que todos sois mayores de 18.
 
 Qué hay en juego
-Perder fichas significa lo que decidáis en Ajustes:
-- Fichas (por defecto): se anotan en el resultado de cada ronda.
-- Retos: un reto por evento, más fuerte cuanto más se pierde. La Carrera de caballos no se juega en este modo.
+En la Carrera, El Infiltrado, ¿De quién es?, Cifras Locas, ¿Quién es más probable? y Yo nunca, cada ronda dice quién gana y a quién le toca. Vosotros elegís cómo se juega:
+- Puntos: sin alcohol. Se suma y se resta por honor. Los puntos no tienen valor ni se compran.
+- Tragos: opcional y solo para mayores de 18. Se activa tras confirmar que todos los presentes tenéis 18 años o más. Un trago es un sorbo, no un vaso, y cualquier trago se cambia por agua.
+Nadie está obligado a beber. Cada uno va a su ritmo y, si bebes, no conduzcas.
+
+Trivia, Geografía, Abecedario y ¿Qué preferirías? no apuntan nada: se juegan por el gusto de jugar.
 
 Pensada para la mesa
 - Un solo móvil para todo el grupo.
@@ -52,31 +57,49 @@ Pensada para la mesa
 - Sin registro, sin anuncios y sin compras.
 - Habinson no recoge datos: nombres y ajustes se guardan en tu móvil.
 
-Habinson está pensada para mayores de 18 años. Juega con responsabilidad.
+Habinson es solo para mayores de 18 años. Juega con responsabilidad.
 
 Algunas preguntas de Trivia proceden de Open Trivia DB (opentdb.com), CC BY-SA 4.0, traducidas y adaptadas al español.
+```
+
+### Variante sin Tragos (solo para la build de respaldo `SORBOS=false`)
+
+Sustituye el bloque "Qué hay en juego" por este:
+
+```
+Qué hay en juego
+En la Carrera, El Infiltrado, ¿De quién es?, Cifras Locas, ¿Quién es más probable? y Yo nunca, cada ronda dice quién suma y quién resta. Se juega a Puntos, por honor: los puntos no tienen valor ni se compran. Nadie está obligado a nada.
 ```
 
 ## Palabras clave (máx. 100)
 
 ```
-yo nunca,infiltrado,impostor,amigos,cartas,cultura,geografia,banderas,abecedario,preferirias
+yo nunca,impostor,amigos,cartas,cultura,geografia,banderas,abecedario,preferirias,cifras,secretos
 ```
 
-92/100 caracteres. Igual que en Android: sin espacios tras las comas, sin repetir palabras del título ni del subtítulo, sin marcas de terceros ni términos de alcohol. No añadir "copa" como palabra clave: suelta se lee como bebida.
+97/100. Sin espacios tras las comas y sin repetir palabras del título ("juegos", "fiesta") ni del subtítulo ("carreras", "trivia", "infiltrado"): Apple ya las indexa.
 
-## Notas de la versión 1.0
+## Qué NO mostrar
 
-```
-Primera versión de Habinson:
-- Ocho juegos de grupo: Carrera de caballos, El Infiltrado, Trivia, Geografía, Abecedario, ¿Quién es más probable?, ¿Qué preferirías? y Yo nunca.
-- Resultado por ronda en Carrera de caballos y El Infiltrado: quién gana y quién pierde fichas.
-- Niveles de contenido: Suave y Picante, más un modo opcional +18.
-- Qué hay en juego: Fichas o Retos (en Retos no hay Carrera de caballos).
-```
+### Palabras clave, subtítulo y texto promocional
+- Ni "beber", "bebida", "trago", "tragos", "sorbo", "chupito", "shot", "copa", "copas", "alcohol", "borrachera", "drinking", "juego de beber" ni nombres o marcas de bebidas. El alcohol se declara en el cuestionario de edad y se explica en la descripción, nunca como reclamo de búsqueda.
+- Ni "apuesta", "casino", "dinero" ni "retos" (el modo ya no existe) ni "fichas".
+- Ni "Rosco", "Pasapalabra" ni marcas de terceros.
 
-## Capturas (iOS)
+### Capturas
+- Todas en **Puntos**: sin "N tragos o agua", sin el icono de trago (`DrinkToken`), sin el diálogo +18 ni el aviso de pausa.
+- Ninguna imagen de bebida, vasos, botellas ni brindis.
+- Sin cartas del nivel +18 ni la palabra "Atrevido".
+- Sin la Copa de la noche ni su podio (D26) y sin la Mesa.
+- Sin nombres reales: nombres de ejemplo.
+- **Rehacer:** `01_home.png` muestra el selector "Fichas" de antes y las de la Carrera pueden llevar la ficha antigua. Repetirlas en Puntos.
 
-- Sin capturas de la Copa ni del podio de la Copa (D26, oculta). `04_copa_podio.png` ya está retirada; en su lugar va `capturas/04_yo_nunca.png` (carta Suave). `01_home.png` está rehecha (Fichas, sin icono de la Copa).
-- Sin cartas del modo +18, sin la palabra "Atrevido" y sin Carrera con apuesta en primer plano (ver "Qué NO mostrar" en `docs/store/CUESTIONARIOS_EDAD.md`).
-- Hacerlas con la build `SORBOS=false`: la bienvenida debe decir "Nadie está obligado a nada".
+## Notas de la versión (propuesta)
+
+Mismo texto que Google Play (`docs/store/ficha_es.md`). Comprobar antes qué juegos son nuevos respecto a lo ya publicado en el App Store.
+
+## Historial
+
+- 11/12/2026 (revisión final de D35): fuera "haz tu apuesta" y "acertar vale el doble" de la descripción (CHECKLIST_PUBLICACION §2). Pendiente de que Javier lo confirme.
+- 11/12/2026 (D35): la build de iOS pasa a llevar Tragos. Descripción igual que la de Android; subtítulo sin "retos"; palabras clave sin "infiltrado" (ya en el subtítulo) y con "cifras" y "secretos". La variante sin alcohol queda como respaldo.
+- 01/12/2026 (D26): la Copa de la noche queda oculta. Si se reactiva, presentarla siempre como clasificación de la noche, nunca a secas, y no usar "copa" como palabra clave (suelta se lee como bebida).
