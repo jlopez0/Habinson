@@ -13,7 +13,7 @@ import 'dart:math';
 /// - El marcador solo se puede leer al terminar, y al terminar se borran los secretos.
 ///
 /// El estado es inmutable: cada acción devuelve un estado nuevo. El autor del secreto en
-/// curso y los puntos acumuladas son privados: la única forma pública de conocer un autor es
+/// curso y los puntos acumulados son privados: la única forma pública de conocer un autor es
 /// [DqeVerdict.revealedAuthorId], que solo se rellena en un acierto.
 enum DqePhase {
   /// Cada jugador escribe su secreto por turnos.

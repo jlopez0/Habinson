@@ -63,7 +63,6 @@ void main() {
       expect(l, contains('+2'));
       expect(l, contains('−1'));
       expect(l.toLowerCase(), isNot(contains('punto')));
-      expect(l.toLowerCase(), isNot(contains('punto')));
     }
   });
 

@@ -14,7 +14,7 @@ class Bet {
   final String playerId;
   final Suit suit;
 
-  /// Puntos apostadas (1–9), o [allIn].
+  /// Fichas apostadas (1–9), o [allIn].
   final int chips;
 
   /// Apuesta máxima: All-in (vale [kAllInChips] puntos). En el selector, subir
@@ -32,7 +32,7 @@ class Bet {
     chips: chips ?? this.chips,
   );
 
-  /// Ajusta unas puntos guardadas al rango válido: 0 es All-in, el resto se recorta a 1–9.
+  /// Ajusta unas fichas guardadas al rango válido: 0 es All-in, el resto se recorta a 1–9.
   static int normalizeChips(int raw) =>
       raw == allIn ? allIn : raw.clamp(minChips, maxChips);
 

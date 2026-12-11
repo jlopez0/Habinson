@@ -12,7 +12,7 @@ const Color raceChipGreen = Color(0xFF2F6B4A);
 
 const Color _stampGreen = Color(0xFF1F6B3C);
 
-/// Ficha de apuesta: verde para puntos normales; el All-in es una punto
+/// Ficha de apuesta: verde para fichas normales; el All-in es una ficha
 /// especial de [kAllInChips] en burdeos con halo dorado. Con [sips] (modo Tragos)
 /// se dibuja un vaso con la misma cifra: 1 vaso = 1 trago.
 class RaceChip extends StatelessWidget {
@@ -24,7 +24,7 @@ class RaceChip extends StatelessWidget {
     this.sips = false,
   });
 
-  /// Valor de la punto dibujada (ignorado si [allIn]: vale [kAllInChips]).
+  /// Valor de la ficha dibujada (ignorado si [allIn]: vale [kAllInChips]).
   final int value;
   final bool allIn;
   final double size;

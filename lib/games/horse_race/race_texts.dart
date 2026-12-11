@@ -21,7 +21,7 @@ String allInShareText(ConsequenceMode mode, int targets) {
       : 'Reparte $targets All-in · $kAllInChips tragos a cada persona, o agua';
 }
 
-/// Dibujo de la apuesta: en Tragos el vaso, en Puntos la punto.
+/// Dibujo de la apuesta: en Tragos el vaso, en Puntos la ficha.
 bool raceUsesSips(ConsequenceMode mode) => mode != ConsequenceMode.puntos;
 
 /// Aclaración fija de lo que vale un All-in. Solo en Puntos: en Tragos la cifra
@@ -101,7 +101,7 @@ String? stakeModerationNote(ConsequenceMode mode) =>
 /// Etiqueta accesible del selector de apuesta normal.
 String stakeA11yText(ConsequenceMode mode, int value) => unitText(mode, value);
 
-/// Rótulo bajo la punto (o el vaso) del selector.
+/// Rótulo bajo la ficha (o el vaso) del selector.
 String stakeCaption(ConsequenceMode mode) =>
     mode == ConsequenceMode.puntos ? 'puntos' : 'tragos';
 

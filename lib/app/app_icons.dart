@@ -499,7 +499,7 @@ class _SipPainter extends CustomPainter {
         ..strokeWidth = w * 0.07
         ..strokeJoin = StrokeJoin.round,
     );
-    // Borde superior claro, como el aro de la punto.
+    // Borde superior claro, como el aro de la ficha.
     canvas.drawLine(
       Offset(topInset, top),
       Offset(w - topInset, top),

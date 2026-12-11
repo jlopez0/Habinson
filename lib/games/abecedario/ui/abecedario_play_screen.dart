@@ -584,7 +584,7 @@ class _Abecedario extends StatelessWidget {
   }
 }
 
-/// Baldosa del abecedario: una punto dibujada con la letra. La actual rebota
+/// Baldosa del abecedario: una ficha dibujada con la letra. La actual rebota
 /// al llegar su turno (salvo con "quitar animaciones").
 class _Tile extends StatelessWidget {
   const _Tile({required this.letter, required this.size, required this.state});
@@ -672,7 +672,7 @@ class _LetterChipPainter extends CustomPainter {
     canvas.drawCircle(c, r, Paint()..color = rim);
     canvas.drawCircle(c, r * 0.9, Paint()..color = disc);
 
-    // Aro punteado: solo si la punto es lo bastante grande para que se lea.
+    // Aro punteado: solo si la ficha es lo bastante grande para que se lea.
     if (state != LetterChipState.pending && size.shortestSide >= 24) {
       final dash = Paint()
         ..color = ink.withValues(alpha: 0.85)
