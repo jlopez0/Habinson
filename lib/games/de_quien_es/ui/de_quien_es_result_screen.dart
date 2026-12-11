@@ -14,6 +14,7 @@ import '../../../core/settings/settings_controller.dart';
 import '../../infiltrado/ui/infiltrado_widgets.dart';
 import '../../prompt_deck/game_colors.dart';
 import '../de_quien_es_store.dart';
+import '../de_quien_es_texts.dart';
 import '../domain/de_quien_es_engine.dart';
 import 'de_quien_es_widgets.dart';
 
@@ -99,6 +100,14 @@ class DeQuienEsResultScreen extends ConsumerWidget {
                           ),
                         ),
                       ),
+                    if (DqeTexts.scoreLegend(mode) case final legend?) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        legend,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: GameColors.mutedText, fontSize: 13),
+                      ),
+                    ],
                     if (inCup) ...[
                       const SizedBox(height: 8),
                       Text(

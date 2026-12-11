@@ -64,6 +64,17 @@ void main() {
     }
   });
 
+  test('la leyenda del marcador solo existe en Retos y Sorbos y no habla de fichas', () {
+    expect(DqeTexts.scoreLegend(ConsequenceMode.puntos), isNull);
+    for (final m in [ConsequenceMode.retos, ConsequenceMode.sorbos]) {
+      final l = DqeTexts.scoreLegend(m)!;
+      expect(l, contains('+2'));
+      expect(l, contains('−1'));
+      expect(l.toLowerCase(), isNot(contains('ficha')));
+      expect(l.toLowerCase(), isNot(contains('punto')));
+    }
+  });
+
   test('sin emojis ni la palabra beber', () {
     for (final m in ConsequenceMode.values) {
       for (final s in _all(m)) {

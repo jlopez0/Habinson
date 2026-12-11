@@ -36,6 +36,12 @@ abstract final class DqeTexts {
     'Quien no es pillado suma en secreto. El marcador sale al final.',
   ];
 
+  /// Leyenda del marcador final. En Fichas la unidad ("+2 fichas") ya lo dice; en Retos y
+  /// Sorbos el marcador es solo un número, que sin esto se confundiría con lo que toca jugar.
+  static String? scoreLegend(ConsequenceMode mode) => mode == ConsequenceMode.puntos
+      ? null
+      : 'Los números solo cuentan engaños: +2 si no te pillaron, −1 si te pillaron.';
+
   /// Recordatorio corto bajo cada secreto leído.
   static String laughReminder(ConsequenceMode mode) =>
       'Si el autor se ríe o se delata, ${pays(mode)}.';

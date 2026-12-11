@@ -430,6 +430,29 @@ void main() {
       expect(find.text('Ver Copa'), findsOneWidget);
     });
 
+    for (final (mode, legend) in [('retos', true), ('sorbos', true), ('puntos', false)]) {
+      testWidgets('el marcador en $mode ${legend ? 'lleva' : 'no lleva'} leyenda de +2 y −1', (tester) async {
+        // Sorbos solo existe con el +18 confirmado (si no, vuelve a Fichas).
+        final env = await _pump(
+          tester,
+          prefsInit: {
+            'settings.consequenceMode.v1': mode,
+            if (mode == 'sorbos') 'settings.adultConfirmed.v1': true,
+          },
+        );
+        await _tapText(tester, 'Empezar a escribir');
+        await _writeAll(tester, env);
+        for (var i = 0; i < _names.length; i++) {
+          await _tapText(tester, 'Sin mayoría');
+          await _tapText(tester, i == _names.length - 1 ? 'Ver marcador' : 'Siguiente secreto');
+        }
+        expect(find.text('Se acabaron los secretos'), findsOneWidget);
+        expect(find.textContaining('+2 si no te pillaron'), legend ? findsOneWidget : findsNothing);
+        // En Fichas la unidad ya lo dice; en los otros modos, solo el número.
+        expect(find.text('+2'), legend ? findsNWidgets(_names.length) : findsNothing);
+      });
+    }
+
     testWidgets('con la Copa oculta no se anota ni se habla de ella', (tester) async {
       final env = await toReading(tester, cup: false);
       for (var i = 0; i < _names.length; i++) {
