@@ -145,7 +145,10 @@ void main() {
     expect(find.text('Líder'), findsNothing);
     expect(find.text('Ganador'), findsNothing);
     expect(find.textContaining('Manda quien acaba con más fichas'), findsOneWidget);
-    expect(find.text('Cuentan: Carrera de caballos y El Infiltrado'), findsOneWidget);
+    expect(
+      find.text('Cuentan: Carrera de caballos, El Infiltrado y ¿De quién es?'),
+      findsOneWidget,
+    );
     expect(find.text('Podio'), findsOneWidget);
     expect(find.text('Clasificación'), findsNothing);
     expect(find.text('Por juego'), findsOneWidget);
@@ -158,7 +161,7 @@ void main() {
     expect(find.text('Aún no hay rondas que cuenten'), findsOneWidget);
     expect(find.text('Aún no ha corrido nadie'), findsNothing);
     expect(
-      find.textContaining('Jugad a Carrera de caballos y El Infiltrado'),
+      find.text('Para que aquí salga quién manda, jugad a Carrera de caballos, El Infiltrado y ¿De quién es?'),
       findsOneWidget,
     );
     expect(find.byTooltip('Compartir la Copa'), findsNothing);
@@ -179,7 +182,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Podio'), findsOneWidget);
     expect(find.text('Va en cabeza: Luis'), findsOneWidget);
-    expect(find.text('Cuentan: El Infiltrado'), findsOneWidget);
+    expect(find.text('Cuentan: El Infiltrado y ¿De quién es?'), findsOneWidget);
     expect(find.textContaining('Carrera de caballos'), findsNWidgets(1)); // solo en "Por juego"
     expect(find.text('Aquí cuentan los votos. Manda quien acaba con más fichas.'), findsOneWidget);
     expect(find.textContaining('apuestas'), findsNothing);
@@ -195,7 +198,10 @@ void main() {
       prefsValues: {'settings.consequenceMode.v1': 'retos'},
     );
     expect(find.text('Aún no hay rondas que cuenten'), findsOneWidget);
-    expect(find.textContaining('Jugad a El Infiltrado y aquí saldrá quién manda.'), findsOneWidget);
+    expect(
+      find.text('Para que aquí salga quién manda, jugad a El Infiltrado y ¿De quién es?'),
+      findsOneWidget,
+    );
     expect(find.textContaining('Carrera'), findsNothing);
   });
 

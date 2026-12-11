@@ -325,6 +325,72 @@ void main() {
 
   });
 
+  // ¿De quién es? (D34): el mazo son temas, no cartas de PromptDeckModule, así que no entra en
+  // `mazos`. Pasa las mismas validaciones que los mazos (ids, duplicados, lista negra, Suave
+  // apto para todos) salvo la de "hay cartas de los tres niveles": el mazo es todo Suave.
+  group('de-quien-es (assets/content/es/de_quien_es.json)', () {
+    const ruta = 'assets/content/es/de_quien_es.json';
+    final lista = items(ruta);
+
+    test('lo ve la app: el juego está registrado con ese fichero', () {
+      expect(gameModules.map((g) => g.id), contains('de-quien-es'));
+      expect(lista, isNotEmpty);
+    });
+
+    test('ids únicos, con formato y mismo prefijo', () {
+      final ids = lista.map((p) => p['id'] as String).toList();
+      expect(ids.toSet().length, ids.length, reason: 'ids duplicados');
+      final formato = RegExp(r'^([a-z]+_?)\d{3}$');
+      final prefijos = <String>{};
+      for (final id in ids) {
+        final m = formato.firstMatch(id);
+        expect(m, isNotNull, reason: 'id con formato raro: $id');
+        prefijos.add(m!.group(1)!);
+        expect(idsRetirados.contains(id), isFalse, reason: 'id retirado reutilizado: $id');
+      }
+      expect(prefijos, {'dq'});
+    });
+
+    test('solo id, nivel y texto, y los niveles son válidos (sin exigir los tres)', () {
+      for (final p in lista) {
+        expect(p.keys.toSet(), {'id', 'nivel', 'texto'}, reason: '${p['id']}');
+        expect(niveles.contains(p['nivel']), isTrue, reason: '${p['id']}: nivel "${p['nivel']}"');
+      }
+    });
+
+    test('texto obligatorio y sin repetir', () {
+      final vistos = <String>{};
+      for (final p in lista) {
+        final v = p['texto'];
+        expect(v is String && v.trim().isNotEmpty, isTrue, reason: '${p['id']} sin "texto"');
+        expect(vistos.add((v as String).toLowerCase().trim()), isTrue, reason: '${p['id']} repetido');
+      }
+    });
+
+    test('lista negra: alcohol, drogas, insultos y explícito', () {
+      for (final p in lista) {
+        final texto = p['texto'] as String;
+        final mala = buscaProhibida(texto, prohibidasExactas, prohibidasRaices) ??
+            buscaProhibida(texto, bebidasExactas, const []) ??
+            buscaProhibida(texto, explicitasExactas, explicitasRaices) ??
+            buscaFrase(texto, explicitasFrases);
+        expect(mala, isNull, reason: '${p['id']}: "$mala" en "$texto"');
+      }
+    });
+
+    test('Suave apto para cualquier grupo; el resto, sin contexto escolar ni de menores', () {
+      for (final p in lista) {
+        final texto = p['texto'] as String;
+        final mala = p['nivel'] == 'suave'
+            ? buscaProhibida(texto, noSuaveExactas, const [])
+            : buscaProhibida(texto, escolarExactas, escolarRaices) ??
+                  buscaFrase(texto, menoresFrases) ??
+                  buscaFamiliaIntima(texto);
+        expect(mala, isNull, reason: '${p['id']} (${p['nivel']}): "$mala" en "$texto"');
+      }
+    });
+  });
+
   // Alcohol, bebidas, drogas e insultos: misma lista en TODOS los JSON de
   // contenido (mazos, trivia, abecedario, geografía, infiltrado, retos...).
   group('lista negra en todo el contenido', () {

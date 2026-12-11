@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/consequences/consequences.dart';
 import 'cifras/cifras_module.dart';
+import 'de_quien_es/de_quien_es_module.dart';
 import 'game_module.dart';
 import 'geography/geography_module.dart';
 import 'horse_race/horse_race_module.dart';
@@ -37,6 +38,7 @@ const List<GameModule> gameModules = [
     rounds: 20,
   ),
   InfiltradoModule(),
+  DeQuienEsModule(),
   PromptDeckModule(
     id: 'que-preferirias',
     title: '¿Qué preferirías?',
