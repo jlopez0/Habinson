@@ -306,13 +306,13 @@ void main() {
       await real(tester, () async {
         await yo.ctrl.abrir(
           nombre: 'Luis',
-          modo: ConsequenceMode.sorbos,
+          modo: ConsequenceMode.tragos,
           juegos: const {'toy': 1},
         );
       });
       await montar(tester, yo, inicial: '/mesa/sala');
       expect(find.text(MesaTexts.avisoMesaEnFichas), findsOneWidget);
-      expect(find.text(MesaTexts.modoNombre(retos: false)), findsOneWidget);
+      expect(find.text(MesaTexts.modoNombre), findsOneWidget);
     });
   });
 

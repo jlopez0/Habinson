@@ -205,13 +205,13 @@ void main() {
       expect(find.text('Repartir roles'), findsOneWidget);
     });
 
-    testWidgets('el texto de la configuración cambia en Sorbos: le tocan sorbos, siempre o agua o reto', (tester) async {
+    testWidgets('el texto de la configuración cambia en Tragos: le tocan sorbos, siempre o agua', (tester) async {
       await _pump(
         tester,
-        prefsInit: {'settings.consequenceMode.v1': 'sorbos', 'settings.adultConfirmed.v1': true},
+        prefsInit: {'settings.consequenceMode.v1': 'tragos', 'settings.adultConfirmed.v1': true},
       );
       expect(find.textContaining('le tocan 2 sorbos'), findsOneWidget);
-      expect(find.textContaining('o agua o reto'), findsOneWidget);
+      expect(find.textContaining('o agua'), findsOneWidget);
       expect(find.textContaining('paga 2 fichas'), findsNothing);
     });
 
@@ -288,8 +288,7 @@ void main() {
     testWidgets('el texto de reglas sigue el modo: "paga 2 fichas" solo en Fichas', (tester) async {
       final cases = {
         'puntos': ('si lo pilláis, paga 2 fichas; si se escapa, los demás pagan 1 cada uno.', true),
-        'retos': ('si lo pilláis, le toca un reto picante; si se escapa, un reto suave a cada uno de los demás.', false),
-        'sorbos': ('si lo pilláis, le tocan 2 sorbos; si se escapa, 1 a cada uno de los demás. Siempre o agua o reto.', false),
+        'tragos': ('si lo pilláis, le tocan 2 sorbos; si se escapa, 1 a cada uno de los demás. Siempre o agua.', false),
       };
       for (final e in cases.entries) {
         await _pump(
@@ -303,32 +302,6 @@ void main() {
           expect(find.textContaining('paga '), findsNothing, reason: e.key);
         }
       }
-    });
-
-    testWidgets('en Retos la nota del resultado no habla de fichas: "Ya cuenta en la Copa de la noche."', (tester) async {
-      final env = await _pump(
-        tester,
-        prefsInit: {'settings.consequenceMode.v1': 'retos', 'settings.adultConfirmed.v1': true},
-      );
-      await _tapText(tester, 'Repartir roles');
-      final game = env.game;
-      final impostor = game.deal.impostors.single;
-      await _reveal(tester, env);
-      final other = game.deal.civils.first;
-      await _vote(tester, env, {
-        for (final id in game.deal.players) id: id == impostor ? other : impostor,
-      });
-      await tester.enterText(find.byType(TextField), 'palabra equivocada');
-      await _tapText(tester, 'Comprobar');
-      await tester.scrollUntilVisible(
-        find.text('Ya cuenta en la Copa de la noche.'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(find.text('Ya cuenta en la Copa de la noche.'), findsOneWidget);
-      expect(find.text('Fichas anotadas en la Copa de la noche.'), findsNothing);
-      expect(find.text('Un reto'), findsOneWidget);
-      expect(find.textContaining(RegExp(r'\d reto')), findsNothing);
     });
 
     testWidgets('si el infiltrado acierta la palabra gana y los demás pierden 1', (tester) async {

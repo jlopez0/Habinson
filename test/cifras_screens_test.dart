@@ -1,6 +1,6 @@
 // Pantallas y partida del juego de cifras en un móvil (A3.2): humo de cada
-// pantalla en los tres modos con jugadores falsos, sin desbordes a letra 2.0
-// en 320x568, sin mecánicas de apuesta en Retos y sin secretos en "pasa el
+// pantalla en los dos modos con jugadores falsos, sin desbordes a letra 2.0
+// en 320x568, sin secretos en "pasa el
 // móvil".
 import 'dart:math';
 
@@ -83,7 +83,7 @@ Future<ProviderContainer> _pump(
 
   SharedPreferences.setMockInitialValues({
     'settings.consequenceMode.v1': modo.name,
-    if (modo == ConsequenceMode.sorbos) 'settings.adultConfirmed.v1': true,
+    if (modo == ConsequenceMode.tragos) 'settings.adultConfirmed.v1': true,
   });
   final prefs = await SharedPreferences.getInstance();
   final c = ProviderContainer(
@@ -199,7 +199,7 @@ String _valorTexto(CifraItem i) => CifrasTexts.cifraConUnidad(
 
 void main() {
   group('módulo', () {
-    test('se registra como "cifras", sin Copa y en los tres modos', () {
+    test('se registra como "cifras", sin Copa y en los dos modos', () {
       expect(_module.id, 'cifras');
       expect(_module.path, '/game/cifras');
       expect(_module.scoresCup, isFalse);
@@ -207,10 +207,6 @@ void main() {
         expect(_module.availableIn(m), isTrue);
       }
       expect(_module.subRoutes.whereType<GoRoute>().map((r) => r.path), ['play', 'result']);
-    });
-
-    test('en Retos no se ofrecen las mecánicas de apuesta', () {
-      expect(CifrasMecanica.disponiblesEn(ConsequenceMode.retos).where((m) => m.apuesta), isEmpty);
     });
   });
 
@@ -228,7 +224,7 @@ void main() {
             reason: '${m.name} en ${modo.name}',
           );
         }
-        // Las apuestas (M4 y M5) no existen todavía y en Retos no se ofrecerán nunca.
+        // Las apuestas (M4 y M5) no existen todavía todavía.
         expect(find.textContaining('Horquilla'), findsNothing);
         expect(find.textContaining('Carrera de cifras'), findsNothing);
         expect(find.text(CifrasTexts.empezar), findsOneWidget);
@@ -243,7 +239,7 @@ void main() {
     });
 
     testWidgets('con 2 jugadores fuera de Fichas avisa de que A ojo solo suma al mejor', (tester) async {
-      for (final modo in [ConsequenceMode.retos, ConsequenceMode.sorbos]) {
+      for (final modo in [ConsequenceMode.tragos]) {
         await _pump(tester, players: ['Ana', 'Luis'], modo: modo);
         expect(
           find.text(CifrasTexts.avisoPocosJugadores(modo, CifrasMecanica.aOjo, 2)!),
@@ -254,16 +250,16 @@ void main() {
     });
 
     testWidgets('el aviso de 2 jugadores no sale en Fichas ni con 3 jugadores', (tester) async {
-      final aviso = CifrasTexts.avisoPocosJugadores(ConsequenceMode.retos, CifrasMecanica.aOjo, 2)!;
+      final aviso = CifrasTexts.avisoPocosJugadores(ConsequenceMode.tragos, CifrasMecanica.aOjo, 2)!;
       await _pump(tester, players: ['Ana', 'Luis']);
       expect(find.text(aviso), findsNothing);
-      await _pump(tester, modo: ConsequenceMode.retos);
+      await _pump(tester, modo: ConsequenceMode.tragos);
       expect(find.text(aviso), findsNothing);
     });
 
     testWidgets('el aviso de 2 jugadores desaparece al elegir Más o menos', (tester) async {
-      await _pump(tester, players: ['Ana', 'Luis'], modo: ConsequenceMode.retos);
-      final aviso = CifrasTexts.avisoPocosJugadores(ConsequenceMode.retos, CifrasMecanica.aOjo, 2)!;
+      await _pump(tester, players: ['Ana', 'Luis'], modo: ConsequenceMode.tragos);
+      final aviso = CifrasTexts.avisoPocosJugadores(ConsequenceMode.tragos, CifrasMecanica.aOjo, 2)!;
       expect(find.text(aviso), findsOneWidget);
       await _tap(tester, find.widgetWithText(ChoiceChip, CifrasTexts.mecanicaNombre(CifrasMecanica.masMenos)));
       expect(find.text(aviso), findsNothing);

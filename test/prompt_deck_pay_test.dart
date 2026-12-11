@@ -66,15 +66,6 @@ Future<ProviderContainer> _pump(
       sharedPreferencesProvider.overrideWithValue(prefs),
       sessionClockProvider.overrideWithValue(() => _now),
       promptsProvider(_asset).overrideWith((ref) async => _cards(game.style)),
-      promptsProvider(promptRetosAsset).overrideWith(
-        (ref) async => const [
-          Prompt(
-            id: 'rt_x',
-            level: PromptLevel.suave,
-            fields: {'texto': 'Reto de prueba'},
-          ),
-        ],
-      ),
     ],
   );
   addTearDown(c.dispose);
@@ -150,41 +141,28 @@ void main() {
       expect(find.textContaining('reto'), findsNothing);
     });
 
-    testWidgets('modo Retos: banner fijo con "Un reto" y nunca un número', (
-      tester,
-    ) async {
-      await _pump(tester, _game(), mode: 'retos');
-      expect(find.byKey(const ValueKey('fixed-banner')), findsOneWidget);
-      expect(find.text('Quien lo haya hecho'), findsOneWidget);
-      expect(find.text('Un reto'), findsOneWidget);
-      expect(find.textContaining(RegExp(r'\d reto')), findsNothing);
-      expect(find.text('Reto de prueba'), findsOneWidget);
-      // El titular de la carta es solo de las cartas de apuesta: no se duplica.
-      expect(find.textContaining('¡Por'), findsNothing);
-    });
-
     testWidgets(
-      'modo Sorbos: intensidad 1 a 3 con la alternativa de agua o reto a la vista',
+      'modo Tragos: intensidad 1 a 3 con la alternativa del agua a la vista',
       (tester) async {
-        await _pump(tester, _game(), mode: 'sorbos', adult: true);
+        await _pump(tester, _game(), mode: 'tragos', adult: true);
         expect(find.byKey(const ValueKey('fixed-banner')), findsOneWidget);
         expect(find.text('Quien lo haya hecho'), findsOneWidget);
         expect(
-          find.textContaining(RegExp(r'^[123] sorbos? · o agua o reto$')),
+          find.textContaining(RegExp(r'^[123] sorbos? · o agua$')),
           findsOneWidget,
         );
-        expect(find.textContaining('o agua o reto'), findsOneWidget);
+        expect(find.textContaining('o agua'), findsOneWidget);
         expect(find.textContaining('Por '), findsNothing);
       },
     );
 
-    testWidgets('la intensidad de Sorbos es de 1 a 3 en todas las cartas', (
+    testWidgets('la intensidad de Tragos es de 1 a 3 en todas las cartas', (
       tester,
     ) async {
-      await _pump(tester, _game(), mode: 'sorbos', adult: true);
+      await _pump(tester, _game(), mode: 'tragos', adult: true);
       for (var i = 0; i < 3; i++) {
         expect(
-          find.textContaining(RegExp(r'^[123] sorbos? · o agua o reto$')),
+          find.textContaining(RegExp(r'^[123] sorbos? · o agua$')),
           findsOneWidget,
         );
         await _next(tester);
@@ -194,7 +172,7 @@ void main() {
     testWidgets('el banner sigue en la carta siguiente y sin jugadores', (
       tester,
     ) async {
-      final c = await _pump(tester, _game(), mode: 'retos', withPlayers: false);
+      final c = await _pump(tester, _game(), mode: 'tragos', adult: true, withPlayers: false);
       expect(find.byKey(const ValueKey('fixed-banner')), findsOneWidget);
       await _next(tester);
       expect(find.text('Carta 2'), findsOneWidget);
@@ -203,7 +181,7 @@ void main() {
     });
 
     testWidgets('al final de la partida el banner desaparece', (tester) async {
-      await _pump(tester, _game(), mode: 'sorbos', adult: true);
+      await _pump(tester, _game(), mode: 'tragos', adult: true);
       await _next(tester);
       await _next(tester);
       await _next(tester);
@@ -213,7 +191,7 @@ void main() {
   });
 
   testWidgets('payMode none no muestra banner ni jugadores', (tester) async {
-    await _pump(tester, _game(payMode: PromptPayMode.none), mode: 'retos');
+    await _pump(tester, _game(payMode: PromptPayMode.none), mode: 'tragos', adult: true);
     expect(find.byType(FilterChip), findsNothing);
     expect(find.byKey(const ValueKey('fixed-banner')), findsNothing);
     expect(find.byKey(const ValueKey('stake-banner')), findsNothing);
@@ -268,26 +246,15 @@ void main() {
       expect(find.textContaining('−', findRichText: true), findsNothing);
     });
 
-    testWidgets('modo Retos: titular "¡Por un reto!" sin ficha ni número', (
+    testWidgets('modo Tragos: una sola vez la apuesta, con "o agua" y sin ficha', (
       tester,
     ) async {
-      await _pump(tester, stakeGame(), mode: 'retos');
-      expect(find.text('¡Por un reto!'), findsOneWidget);
-      expect(find.textContaining('ficha'), findsNothing);
-      expect(find.byType(ChipToken), findsNothing);
-      expect(find.textContaining(RegExp(r'\d reto')), findsNothing);
-      expect(find.text('Un reto'), findsNothing);
-    });
-
-    testWidgets('modo Sorbos: una sola vez la apuesta, con "o agua o reto" y sin ficha', (
-      tester,
-    ) async {
-      await _pump(tester, stakeGame(), mode: 'sorbos', adult: true);
+      await _pump(tester, stakeGame(), mode: 'tragos', adult: true);
       expect(
-        find.textContaining(RegExp(r'^Por [123] sorbos? · o agua o reto$')),
+        find.textContaining(RegExp(r'^Por [123] sorbos? · o agua$')),
         findsOneWidget,
       );
-      expect(find.textContaining('o agua o reto'), findsOneWidget);
+      expect(find.textContaining('o agua'), findsOneWidget);
       expect(find.textContaining('¡Por'), findsNothing);
       expect(find.textContaining('ficha'), findsNothing);
       expect(find.byType(ChipToken), findsNothing);
@@ -295,24 +262,14 @@ void main() {
       expect(find.text('El más señalado'), findsNothing);
     });
 
-    testWidgets('modo Sorbos: "o agua o reto" sigue visible en todas las cartas', (
+    testWidgets('modo Tragos: "o agua" sigue visible en todas las cartas', (
       tester,
     ) async {
-      await _pump(tester, stakeGame(), mode: 'sorbos', adult: true);
+      await _pump(tester, stakeGame(), mode: 'tragos', adult: true);
       for (var i = 0; i < 3; i++) {
-        expect(find.textContaining('o agua o reto'), findsOneWidget);
+        expect(find.textContaining('o agua'), findsOneWidget);
         await _next(tester);
       }
-    });
-
-    testWidgets('modo retos: el banner solo aporta el reto concreto', (
-      tester,
-    ) async {
-      await _pump(tester, stakeGame(), mode: 'retos');
-      expect(find.byKey(const ValueKey('stake-banner')), findsOneWidget);
-      expect(find.text('El más señalado'), findsOneWidget);
-      expect(find.text('Un reto'), findsNothing);
-      expect(find.text('Reto de prueba'), findsOneWidget);
     });
 
     testWidgets('sin jugadores el juego funciona igual', (tester) async {
@@ -320,9 +277,10 @@ void main() {
         tester,
         stakeGame(),
         withPlayers: false,
-        mode: 'retos',
+        mode: 'tragos',
+        adult: true,
       );
-      expect(find.textContaining('¡Por '), findsOneWidget);
+      expect(find.textContaining('Por '), findsOneWidget);
       await _next(tester);
       expect(find.text('Carta 2'), findsOneWidget);
       expect(c.read(sessionProvider).events, isEmpty);

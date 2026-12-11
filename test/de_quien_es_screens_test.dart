@@ -430,14 +430,14 @@ void main() {
       expect(find.text('Ver Copa'), findsOneWidget);
     });
 
-    for (final (mode, legend) in [('retos', true), ('sorbos', true), ('puntos', false)]) {
+    for (final (mode, legend) in [('tragos', true), ('puntos', false)]) {
       testWidgets('el marcador en $mode ${legend ? 'lleva' : 'no lleva'} leyenda de +2 y −1', (tester) async {
-        // Sorbos solo existe con el +18 confirmado (si no, vuelve a Fichas).
+        // Tragos solo existe con el +18 confirmado (si no, vuelve a Puntos).
         final env = await _pump(
           tester,
           prefsInit: {
             'settings.consequenceMode.v1': mode,
-            if (mode == 'sorbos') 'settings.adultConfirmed.v1': true,
+            if (mode == 'tragos') 'settings.adultConfirmed.v1': true,
           },
         );
         await _tapText(tester, 'Empezar a escribir');
@@ -465,16 +465,6 @@ void main() {
       expect(find.text('+2 fichas'), findsNWidgets(_names.length));
     });
 
-    testWidgets('en Retos todo va en retos, sin fichas', (tester) async {
-      final env = await _pump(tester, prefsInit: {'settings.consequenceMode.v1': 'retos'});
-      expect(find.textContaining('ficha'), findsNothing);
-      await _tapText(tester, 'Empezar a escribir');
-      await _writeAll(tester, env);
-      final author = _currentAuthor(env);
-      await _point(tester, _names.firstWhere((n) => n != author));
-      expect(find.textContaining('les toca un reto suave a cada uno'), findsOneWidget);
-      expect(find.textContaining('ficha'), findsNothing);
-    });
   });
 
   group('salir y estados vacíos', () {

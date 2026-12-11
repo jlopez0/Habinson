@@ -220,14 +220,8 @@ void main() {
       expect(s.avisoEnFichas, isFalse);
     });
 
-    test('Retos se respeta', () async {
-      final a = await anfitrionAbierto(modo: ConsequenceMode.retos);
-      expect((a.estado as MesaSala).info.modo, MesaModo.retos);
-      expect(red.modoPedido, MesaModo.retos);
-    });
-
     test('Sorbos se trata como Fichas y se avisa', () async {
-      final a = await anfitrionAbierto(modo: ConsequenceMode.sorbos);
+      final a = await anfitrionAbierto(modo: ConsequenceMode.tragos);
       expect(red.modoPedido, MesaModo.puntos);
       final s = a.estado as MesaSala;
       expect(s.info.modo, MesaModo.puntos);

@@ -124,6 +124,7 @@ void main() {
       _phone(tester, tall: scale == 1);
       final c = await _container({
         'settings.adultConfirmed.v1': true,
+        'settings.consequenceMode.v1': 'puntos',
         'players.v1': _players(4),
       });
       c.read(lastRaceResultProvider.notifier).set(

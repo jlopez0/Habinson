@@ -84,15 +84,6 @@ Future<ProviderContainer> _pump(
       sharedPreferencesProvider.overrideWithValue(prefs),
       sessionClockProvider.overrideWithValue(() => _now),
       promptsProvider(_asset).overrideWith((ref) async => _cards(game.style)),
-      promptsProvider(promptRetosAsset).overrideWith(
-        (ref) async => [
-          const Prompt(
-            id: 'rt_x',
-            level: PromptLevel.suave,
-            fields: {'texto': 'Cuenta un secreto que nadie sepa de ti ahora'},
-          ),
-        ],
-      ),
     ],
   );
   addTearDown(c.dispose);
@@ -142,7 +133,7 @@ void main() {
           final c = await _pump(
             tester,
             _game(style, _payModeOf(style)),
-            mode: 'retos',
+            mode: 'tragos',
             reduceMotion: reduce,
           );
           final ex0 = tester.takeException();
@@ -175,11 +166,11 @@ void main() {
             expect(find.byKey(const ValueKey('fixed-banner')), findsNothing);
           }
           if (style == PromptCardStyle.question) {
-            // La apuesta se anuncia sobre la pregunta y en Retos sale el banner.
-            expect(find.textContaining('¡Por '), findsOneWidget);
-            expect(find.byKey(const ValueKey('stake-banner')), findsOneWidget);
+            // La apuesta se anuncia sobre la pregunta; no hay banner aparte.
+            expect(find.textContaining('Por '), findsOneWidget);
+            expect(find.byKey(const ValueKey('stake-banner')), findsNothing);
           } else {
-            expect(find.textContaining('¡Por '), findsNothing);
+            expect(find.textContaining('Por '), findsNothing);
           }
 
           // Siguiente carta (nivel suave) y fin de la partida.
@@ -205,17 +196,17 @@ void main() {
 
 void _sorbosTest() {
   for (final style in [PromptCardStyle.question, PromptCardStyle.statement]) {
-    testWidgets('modo Sorbos $style: titular con "o agua o reto" sin duplicado ni desbordes (letra 2.0)', (
+    testWidgets('modo Tragos $style: titular con "o agua" sin duplicado ni desbordes (letra 2.0)', (
       tester,
     ) async {
-      await _pump(tester, _game(style, _payModeOf(style)), mode: 'sorbos');
+      await _pump(tester, _game(style, _payModeOf(style)), mode: 'tragos');
       final ex = tester.takeException();
       expect(ex, isNull, reason: ex is FlutterError ? ex.toStringDeep() : '$ex');
-      expect(find.textContaining('o agua o reto'), findsOneWidget);
+      expect(find.textContaining('o agua'), findsOneWidget);
       expect(find.textContaining('ficha'), findsNothing);
       expect(find.textContaining('paga'), findsNothing);
       if (style == PromptCardStyle.question) {
-        expect(find.textContaining(RegExp(r'^Por [123] sorbos? · o agua o reto$')), findsOneWidget);
+        expect(find.textContaining(RegExp(r'^Por [123] sorbos? · o agua$')), findsOneWidget);
         expect(find.byKey(const ValueKey('stake-banner')), findsNothing);
       }
     });
@@ -229,7 +220,7 @@ void _gapTest() {
       await _pump(
         tester,
         _game(PromptCardStyle.statement, PromptPayMode.fixed),
-        mode: 'retos',
+        mode: 'tragos',
       );
       final title = tester.getRect(find.text('¿Quién es más probable?'));
       final counter = tester.getRect(find.text('Carta 1'));

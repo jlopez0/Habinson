@@ -122,9 +122,6 @@ void main() {
           reason: '$modo',
         );
       }
-      for (final m in CifrasMecanica.disponiblesEn(ConsequenceMode.retos)) {
-        expect(m.apuesta, isFalse, reason: 'En Retos nunca hay apuestas: $m');
-      }
     });
 
     test('minimo de jugadores por mecanica: 2, 2 y 3', () {
