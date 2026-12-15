@@ -1,4 +1,6 @@
-# Cuestionarios de clasificación por edad · Habinson v1.0
+# OBSOLETO · Cuestionarios de clasificación por edad · Habinson v1.0
+
+> **OBSOLETO desde el 11/12/2026 (D35). No usar para rellenar ningún formulario.** Describe el modelo anterior (fichas, Retos y Sorbos opcional), que ya no existe. Las respuestas vigentes están en `docs/store/CUESTIONARIOS_EDAD.md` y el orden de publicación en `docs/store/CHECKLIST_PUBLICACION.md`. Se conserva solo como histórico.
 
 Objetivo: **Apple 18+** y **PEGI 16–18** en Google Play (IARC).
 Base: `docs/CONTENIDO.md` (sección "Ficha de tienda y clasificación por edades"), `docs/decisions.md` (D2, D4, D5, D11), `docs/privacidad.html` y el código de `lib/`.

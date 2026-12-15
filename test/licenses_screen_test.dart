@@ -6,6 +6,8 @@ import 'package:habinson/app/credits_screen.dart';
 import 'package:habinson/app/licenses.dart';
 import 'package:habinson/app/licenses_screen.dart';
 import 'package:habinson/app/theme.dart';
+import 'package:habinson/core/storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _app(Widget home, {double scale = 1}) => MaterialApp(
   theme: buildAppTheme(),
@@ -79,7 +81,14 @@ void main() {
     tester.view.physicalSize = const Size(320, 568);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(ProviderScope(child: _app(const CreditsScreen())));
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        child: _app(const CreditsScreen()),
+      ),
+    );
     await tester.scrollUntilVisible(
       find.text('Licencias de paquetes'),
       300,

@@ -41,13 +41,25 @@ void main() {
     await tester.pumpWidget(_app(c));
     await tester.pumpAndSettle();
     expect(find.text('+18'), findsOneWidget);
-    expect(find.text('Nadie está obligado a beber'), findsOneWidget);
+    // Sin +18 confirmado el texto es neutro: nada de beber ni de agua.
+    expect(find.text('Nadie está obligado a nada.'), findsOneWidget);
+    expect(find.textContaining('beber'), findsNothing);
+    expect(find.textContaining('agua'), findsNothing);
     expect(find.byKey(const Key('welcome-privacy')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('welcome-continue')));
     await tester.pumpAndSettle();
     expect(find.text('+18'), findsNothing);
     expect(c.read(onboardingProvider), isTrue);
+  });
+
+  testWidgets('la bienvenida con Tragos activo lleva la moderación de Tragos', (tester) async {
+    final c = await _container({'settings.adultConfirmed.v1': true});
+    addTearDown(c.dispose);
+    await tester.pumpWidget(_app(c));
+    await tester.pumpAndSettle();
+    expect(find.text('Nadie está obligado a beber. Siempre vale agua.'), findsOneWidget);
+    expect(find.text('Si bebes, no conduzcas.'), findsOneWidget);
   });
 
   testWidgets('si ya está vista no se muestra', (tester) async {

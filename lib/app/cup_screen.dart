@@ -37,7 +37,7 @@ const kShareLink = '';
 String _signed(int n) => n > 0 ? '+$n' : '$n';
 
 String _chips(int n) =>
-    '${_signed(n)} ${n == 1 || n == -1 ? 'ficha' : 'fichas'}';
+    '${_signed(n)} ${n == 1 || n == -1 ? 'punto' : 'puntos'}';
 
 /// Verde si es positivo; neutro en cero y en negativo (la Copa no marca pérdidas en rojo).
 Color _balanceColor(int n) => n > 0 ? AppColors.success : AppColors.textMuted;
@@ -46,13 +46,13 @@ String _date(DateTime d) =>
     '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
 
 /// Solo se celebra (trofeo, medallas, confeti, "Va en cabeza") si quien manda tiene
-/// fichas a favor. A cero o en negativo, la Copa constata y no corona a nadie.
+/// puntos a favor. A cero o en negativo, la Copa constata y no corona a nadie.
 bool _celebrates(RankGroup leaders) => leaders.total > 0;
 
 String _noPositiveTitle(bool finished) =>
     finished ? 'Nadie ha acabado en positivo' : 'Nadie va en positivo';
 
-/// Juegos que apuntan a la Copa y se ofrecen con [mode] (sin Carrera en Retos, D21). Sale
+/// Juegos que apuntan a la Copa y se ofrecen con [mode]. Sale
 /// del registro: nada fijo en el texto. Lo ya anotado de una noche no se borra al cambiar de modo.
 List<String> _countingTitles(ConsequenceMode mode) => [
   for (final g in gamesFor(mode))
@@ -63,7 +63,7 @@ List<String> _countingTitles(ConsequenceMode mode) => [
 String _howItWorks(ConsequenceMode mode) {
   final bets = gamesFor(mode).any((g) => g.id == 'carrera');
   return 'Aquí cuentan ${bets ? 'las apuestas y los votos' : 'los votos'}. '
-      'Manda quien acaba con más fichas.';
+      'Manda quien acaba con más puntos.';
 }
 
 String _countingLine(ConsequenceMode mode) =>
@@ -382,7 +382,7 @@ class _CupBodyState extends State<_CupBody> {
   }
 }
 
-/// "Líder: Ana" si quien manda en ese juego tiene fichas a favor; si no, no se corona a nadie.
+/// "Líder: Ana" si quien manda en ese juego tiene puntos a favor; si no, no se corona a nadie.
 String _gameLeaderText(GameStats g, String Function(String) nameOf) {
   final top = g.standings.where((s) => s.rank == 1).toList();
   if (top.isEmpty || top.first.total <= 0) return 'Nadie en positivo';
@@ -533,7 +533,7 @@ class _PodiumConfetti extends StatelessWidget {
   );
 }
 
-/// Quién manda. Con empate en positivo: "Empate a +3 fichas" y los nombres debajo.
+/// Quién manda. Con empate en positivo: "Empate a +3 puntos" y los nombres debajo.
 /// Sin nadie en positivo no se celebra: "Nadie va en positivo" y quién ha perdido menos.
 class _LeaderBanner extends StatelessWidget {
   const _LeaderBanner({
@@ -621,7 +621,7 @@ class _Podium extends StatefulWidget {
   final Set<int> tiedRanks;
   final List<Player> players;
 
-  /// `false` si nadie tiene fichas a favor: sin medallas que caen, sin háptico ni sonido.
+  /// `false` si nadie tiene puntos a favor: sin medallas que caen, sin háptico ni sonido.
   final bool celebrate;
   final VoidCallback onWinnerLanded;
 

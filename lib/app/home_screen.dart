@@ -27,7 +27,6 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final players = ref.watch(playersProvider);
     final mesaEnabled = ref.watch(mesaEnabledProvider);
-    // Con Retos la Carrera no se ofrece (D21): el resto conserva su orden.
     final games = gamesFor(
       ref.watch(settingsProvider.select((s) => s.consequenceMode)),
     );
@@ -103,7 +102,7 @@ class HomeScreen extends ConsumerWidget {
             const SliverPadding(
               padding: EdgeInsets.fromLTRB(20, 4, 20, 0),
               sliver: SliverToBoxAdapter(
-                // Sorbos solo sale aquí si ya se confirmó la edad (+18).
+                // Tragos solo sale aquí si ya se confirmó la edad (+18).
                 child: ConsequenceModeSelector(
                   alwaysOfferSorbos: false,
                   compact: true,

@@ -1,7 +1,7 @@
 // B7.2: el juego de cifras en la Mesa (M1 A ojo, M2 Más o menos y M3 El farol).
 // Partidas completas por widgets con tres móviles sobre la red en memoria (cifrado
 // real, sin sockets): ajustes de la sala, respuesta propia y secreta, estado de los
-// demás, "Seguir sin X", revelado, consecuencias en Fichas o Retos (nunca Sorbos),
+// demás, "Seguir sin X", revelado, consecuencias en Fichas (nunca Tragos, por ahora),
 // salida con confirmación y letra 2.0 en 320x568. Importa Flutter: lo ejecuta el
 // CI (`flutter test`); el arnés de Dart puro lo salta.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -357,8 +357,8 @@ void main() {
       expect(find.text('1.000.000 habitantes'), findsOneWidget);
       expect(find.text(CifrasTexts.clavado), findsOneWidget);
       expect(find.text('Suman: Luis (+3)'), findsOneWidget);
-      expect(find.text(CifrasTexts.pagan(ConsequenceMode.puntos)), findsOneWidget);
-      expect(find.textContaining('−1 ficha'), findsOneWidget);
+      expect(find.text(CifrasTexts.restan(ConsequenceMode.puntos)), findsOneWidget);
+      expect(find.textContaining('−1 punto'), findsOneWidget);
       await sinSorbos(tester);
 
       // Luis ve lo mismo y pasa a lo siguiente.
@@ -374,8 +374,8 @@ void main() {
     // Final: clasificación en Fichas; Luis vuelve a la sala y los demás con él.
     expect(find.text(CifrasTexts.finDePartida), findsOneWidget);
     expect(find.text(CifrasTexts.mejorOjo(['Luis'])), findsOneWidget);
-    expect(find.text('+6 fichas'), findsOneWidget);
-    expect(find.text('−2 fichas'), findsOneWidget);
+    expect(find.text('+6 puntos'), findsOneWidget);
+    expect(find.text('−2 puntos'), findsOneWidget);
     expect(find.text(CifrasMesaTexts.volverALaSala), findsOneWidget);
     await montar(tester, ana, pantalla: pantalla);
     expect(find.text(CifrasTexts.finDePartida), findsOneWidget);
@@ -440,7 +440,7 @@ void main() {
     expect(find.text('1.000.000 habitantes'), findsNothing);
     expect(find.text('Suman: Luis (+3)'), findsOneWidget);
     // Sin la respuesta de Eva y con dos jugadores, nadie paga.
-    expect(find.text(CifrasTexts.nadiePaga(ConsequenceMode.puntos)), findsOneWidget);
+    expect(find.text(CifrasTexts.nadieResta(ConsequenceMode.puntos)), findsOneWidget);
 
     // Eva se queda mirando, sin botones de juego.
     await montar(tester, eva);
@@ -475,7 +475,7 @@ void main() {
     expect(find.text('VALOR REAL'), findsOneWidget);
     expect(find.text(CifrasTexts.acerto), findsOneWidget);
     expect(find.text(CifrasTexts.fallo), findsOneWidget);
-    expect(find.textContaining('−1 ficha'), findsOneWidget);
+    expect(find.textContaining('−1 punto'), findsOneWidget);
     await sinSorbos(tester);
   });
 
@@ -531,26 +531,7 @@ void main() {
     expect(find.text('VALOR REAL'), findsOneWidget);
     expect(find.text(CifrasTexts.sabioEnsenoFarol(sabio.nombre, true)), findsOneWidget);
     expect(find.text(CifrasTexts.fallo), findsNWidgets(2));
-    expect(find.textContaining('−1 ficha'), findsNWidgets(2));
-    await sinSorbos(tester);
-  });
-
-  // ---------------------------------------------------------------------------
-  // Retos
-  // ---------------------------------------------------------------------------
-
-  testWidgets('en Retos a quien falla le toca un reto y no hay fichas ni Sorbos', (tester) async {
-    final m = await mesa(tester, modo: ConsequenceMode.retos);
-    final (luis, ana, eva) = (m[0], m[1], m[2]);
-    await empezar(tester, luis);
-    for (final (movil, digito) in [(luis, '7'), (ana, '5'), (eva, '1')]) {
-      await montar(tester, movil);
-      await responder(tester, digito);
-    }
-    await tocar(tester, find.text(CifrasTexts.revelar));
-    expect(find.text(CifrasTexts.pagan(ConsequenceMode.retos)), findsOneWidget);
-    expect(find.textContaining('ficha'), findsNothing);
-    expect(find.textContaining('+3'), findsNothing);
+    expect(find.textContaining('−1 punto'), findsNWidgets(2));
     await sinSorbos(tester);
   });
 

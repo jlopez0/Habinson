@@ -3,14 +3,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:habinson/app/credits_screen.dart';
 import 'package:habinson/app/theme.dart';
+import 'package:habinson/core/storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  Future<void> pump(WidgetTester tester, {double scale = 1}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    double scale = 1,
+    bool adult = false,
+  }) async {
     tester.view.physicalSize = const Size(320, 568);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      if (adult) 'settings.adultConfirmed.v1': true,
+    });
+    final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
         child: MaterialApp(
           theme: buildAppTheme(),
           home: Builder(
@@ -89,6 +100,21 @@ void main() {
     await pump(tester);
     expect(find.text('Baraja española'), findsOneWidget);
     expect(find.text('Ver licencia CC BY-SA 3.0'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Juega con responsabilidad'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    // Sin +18 confirmado: texto neutro, sin beber ni agua.
+    expect(find.textContaining('Nadie está obligado a nada'), findsOneWidget);
+    expect(find.textContaining('beber'), findsNothing);
+    expect(find.textContaining('agua'), findsNothing);
+  });
+
+  testWidgets('con Tragos activo los créditos llevan la moderación de Tragos', (
+    tester,
+  ) async {
+    await pump(tester, adult: true);
     await tester.scrollUntilVisible(
       find.text('Juega con responsabilidad'),
       300,

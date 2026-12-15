@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import '../../core/consequences/consequence_texts.dart';
 import '../../core/consequences/consequences.dart';
 import '../../core/content/prompts.dart';
 
@@ -40,18 +41,15 @@ List<int> rollStakes(int count, Random random) => [
 ];
 
 /// Titular de la apuesta de una carta según el modo (las cartas ya vienen en 1 a [kRoundCap]).
-/// Fichas: nada (null), no se ve ninguna apuesta. Retos: "¡Por un reto!" (el nivel del reto
-/// lo marca la intensidad, nunca se dice un número). Sorbos: sin exclamación y con la
-/// alternativa siempre visible: "Por 2 sorbos · o agua o reto".
+/// Puntos: nada (null), no se ve ninguna apuesta. Tragos: sin exclamación y con la
+/// alternativa siempre visible: "Por 2 tragos o agua".
 String? stakeHeadline(int stake, ConsequenceMode mode) {
   final n = resolveLoss(stake, mode).amount;
   if (n == 0) return null;
   switch (mode) {
     case ConsequenceMode.puntos:
       return null;
-    case ConsequenceMode.retos:
-      return '¡Por un reto!';
-    case ConsequenceMode.sorbos:
-      return 'Por $n ${n == 1 ? 'sorbo' : 'sorbos'} · o agua o reto';
+    case ConsequenceMode.tragos:
+      return 'Por ${tragosOAgua(n)}';
   }
 }

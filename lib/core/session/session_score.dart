@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-/// Una variación de fichas de un jugador en una ronda de un juego.
+/// Una variación de puntos de un jugador en una ronda de un juego.
 class ScoreEvent {
   const ScoreEvent({
     required this.roundId,
@@ -34,7 +34,7 @@ class ScoreEvent {
   );
 }
 
-/// Total de fichas de un jugador, con su puesto (los empates comparten puesto: 1, 1, 3...).
+/// Total de puntos de un jugador, con su puesto (los empates comparten puesto: 1, 1, 3...).
 class Standing {
   const Standing({
     required this.playerId,
@@ -143,7 +143,7 @@ class Session {
     );
   }
 
-  /// Clasificación general, de más a menos fichas. Los empates comparten puesto
+  /// Clasificación general, de más a menos puntos. Los empates comparten puesto
   /// y conservan el orden en que aparecieron por primera vez.
   List<Standing> get standings => _rank(events);
 

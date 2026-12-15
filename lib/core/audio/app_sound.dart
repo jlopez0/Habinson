@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../settings/app_feedback.dart';
 
-/// Efectos de sonido de mesa (fichas, cartas, aciertos...). Sonidos CC0 de Kenney,
+/// Efectos de sonido de mesa (puntos, cartas, aciertos...). Sonidos CC0 de Kenney,
 /// ver `assets/audio/LICENSE-Kenney-CC0.txt`.
 ///
 /// Cómo engancharlo (sin `ref`, respeta Ajustes > Sonido por sí solo):

@@ -19,19 +19,19 @@ enum PromptCardStyle {
 }
 
 /// Qué consecuencia enseña la carta. Ningún mazo marca personas ni anota en la Copa: la
-/// mesa lo resuelve sola y la app solo recuerda lo que toca en Retos y Sorbos.
+/// mesa lo resuelve sola y la app solo recuerda lo que toca en Tragos.
 enum PromptPayMode {
   /// Sin consecuencia (¿Qué preferirías?).
   none,
 
   /// Cada carta lleva una intensidad aleatoria de 1 a 3 (D20) que paga quien lo haya hecho
-  /// (Yo nunca). En Retos y Sorbos, banner "Quien lo haya hecho" bajo la carta (un reto del
-  /// nivel que toca, o "N sorbos · o agua o reto"); en Fichas, nada. El titular no se
+  /// (Yo nunca). En Tragos, banner "Quien lo haya hecho" bajo la carta ("N tragos · o agua");
+  /// en Puntos, nada. El titular no se
   /// repite en la carta: solo en [stake].
   fixed,
 
-  /// Cada carta anuncia una apuesta (en Retos "¡Por un reto!", en Sorbos "Por 2 sorbos";
-  /// en Fichas no se muestra) y la mesa la resuelve sola (¿Quién es más probable?).
+  /// Cada carta anuncia una apuesta (en Tragos "Por 2 tragos · o agua";
+  /// en Puntos no se muestra) y la mesa la resuelve sola (¿Quién es más probable?).
   stake,
 }
 

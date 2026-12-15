@@ -228,12 +228,12 @@ class _Sala extends ConsumerWidget {
               cuerpo: MesaTexts.conexionPerdida,
             ),
           ),
-        if (anfitrion && estado.avisoEnFichas)
+        if (anfitrion && estado.avisoEnPuntos)
           const Padding(
             padding: EdgeInsets.only(bottom: 12),
             child: MesaPunto(
               icono: AppIcon.coins,
-              texto: MesaTexts.avisoMesaEnFichas,
+              texto: MesaTexts.avisoMesaEnPuntos,
             ),
           ),
         MesaCodigoGrande(codigo: estado.codigo),
@@ -263,7 +263,7 @@ class _Sala extends ConsumerWidget {
         if (info.asientos.length < 2) const MesaNota(MesaTexts.esperandoGente),
         const MesaSeccion(MesaTexts.modoTitulo),
         Text(
-          MesaTexts.modoNombre(retos: info.modo == MesaModo.retos),
+          MesaTexts.modoNombre,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         if (anfitrion) ...[
@@ -291,9 +291,7 @@ class _Sala extends ConsumerWidget {
               key: ValueKey('ajustes-${elegido!.id}'),
               child: constructorAjustes(
                 context,
-                modo: info.modo == MesaModo.retos
-                    ? ConsequenceMode.retos
-                    : ConsequenceMode.puntos,
+                modo: ConsequenceMode.puntos,
                 jugadores: conectados,
                 alCambiar: (c) => onAjustes(elegido!.id, c),
               ),

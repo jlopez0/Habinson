@@ -1,30 +1,26 @@
-/// Modo de consecuencias: qué pasa "en la vida real" cuando un jugador pierde fichas.
+/// Modo de consecuencias: qué pasa "en la vida real" cuando un jugador pierde.
+/// `tragos` (por defecto, solo con +18 confirmado) y `puntos` (neutro, sin alcohol).
 /// Lógica pura (sin Flutter) para poder probarla.
-enum ConsequenceMode { puntos, retos, sorbos }
+enum ConsequenceMode { tragos, puntos }
 
-/// Máximo de fichas en una apuesta normal.
+/// Máximo en una apuesta normal.
 const int kMaxChipsPerBet = 5;
 
-/// Nivel máximo de reto y intensidad máxima de las cartas de los mazos (1 a 3).
-/// Ya no limita los sorbos: en Sorbos 1 ficha = 1 sorbo, sin tope (D28).
+/// Intensidad máxima de las cartas de los mazos (1 a 3).
+/// No limita los tragos: 1 punto = 1 trago, sin tope (D28, D35).
 const int kRoundCap = 3;
 
-/// Cantidad de un evento en Retos: siempre UN reto, nunca un número (D20). Lo que cambia
-/// con la intensidad es el nivel del reto, no cuántos son.
-const String kUnReto = 'Un reto';
-
-/// Lo que paga un jugador tras perder [chips] fichas.
+/// Lo que le toca a un jugador tras perder [chips] (puntos o tragos).
 class ConsequenceLoss {
   const ConsequenceLoss(this.mode, this.amount);
 
   final ConsequenceMode mode;
 
-  /// Puntos (fichas) o sorbos según [mode]. En retos es la intensidad 1 a 3 (el nivel del
-  /// único reto que toca), no una cantidad de retos.
+  /// Puntos o tragos según [mode].
   final int amount;
 
-  /// En sorbos, la alternativa "agua o reto" debe estar siempre a la vista.
-  bool get hasAlternative => mode == ConsequenceMode.sorbos && amount > 0;
+  /// En tragos, la alternativa del agua debe estar siempre a la vista.
+  bool get hasAlternative => mode == ConsequenceMode.tragos && amount > 0;
 
   @override
   bool operator ==(Object other) =>
@@ -37,22 +33,7 @@ class ConsequenceLoss {
   String toString() => 'ConsequenceLoss($mode, $amount)';
 }
 
-/// Traduce las [chips] perdidas a lo que paga el jugador en [mode].
-/// puntos = fichas; sorbos = una ficha, un sorbo (sin tope, D28); retos = intensidad
-/// `min(fichas, kRoundCap)` (nivel del reto, ver `RetoPools`). Negativos cuentan como 0.
-ConsequenceLoss resolveLoss(int chips, ConsequenceMode mode) {
-  final c = chips < 0 ? 0 : chips;
-  switch (mode) {
-    case ConsequenceMode.puntos:
-    case ConsequenceMode.sorbos:
-      return ConsequenceLoss(mode, c);
-    case ConsequenceMode.retos:
-      return ConsequenceLoss(mode, c > kRoundCap ? kRoundCap : c);
-  }
-}
-
-/// Nota bajo el resultado de un juego que suma a la Copa. La Copa va en fichas (D19): solo
-/// en Fichas se nombra la unidad; en Retos y Sorbos no se habla de fichas fuera de la Copa.
-String cupNoteText(ConsequenceMode mode) => mode == ConsequenceMode.puntos
-    ? 'Fichas anotadas en la Copa de la noche.'
-    : 'Ya cuenta en la Copa de la noche.';
+/// Traduce lo perdido ([chips]) a lo que le toca al jugador en [mode].
+/// Un punto, un trago (sin tope, D28 y D35; plan B: tope aquí). Negativos cuentan como 0.
+ConsequenceLoss resolveLoss(int chips, ConsequenceMode mode) =>
+    ConsequenceLoss(mode, chips < 0 ? 0 : chips);

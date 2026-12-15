@@ -22,53 +22,43 @@ Future<ProviderContainer> _pump(WidgetTester tester, Map<String, Object> initial
 }
 
 void main() {
-  testWidgets('Fichas (enum puntos) es el modo por defecto', (tester) async {
+  testWidgets('sin +18 el modo es Puntos y Tragos se ofrece en Ajustes', (tester) async {
     final c = await _pump(tester, {});
     expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.puntos);
-    expect(find.text('Fichas'), findsOneWidget);
-    expect(find.text('Retos'), findsOneWidget);
-    expect(find.text('Sorbos'), findsOneWidget);
+    expect(find.text('Puntos'), findsOneWidget);
+    expect(find.text('Tragos'), findsOneWidget);
+    expect(find.text('Retos'), findsNothing);
   });
 
-  testWidgets('Retos se elige sin diálogo', (tester) async {
+  testWidgets('Tragos pide confirmación +18; cancelar mantiene Puntos', (tester) async {
     final c = await _pump(tester, {});
-    await tester.tap(find.text('Retos'));
-    await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsNothing);
-    expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.retos);
-  });
-
-  testWidgets('Sorbos pide confirmación +18; cancelar mantiene el modo anterior', (tester) async {
-    final c = await _pump(tester, {});
-    await tester.tap(find.text('Retos'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Sorbos'));
+    await tester.tap(find.text('Tragos'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
-    expect(find.textContaining('Nadie está obligado a beber'), findsOneWidget);
-    await tester.tap(find.text('Cancelar'));
+    expect(find.textContaining('contenido adulto y tragos (alcohol)'), findsOneWidget);
+    await tester.tap(find.text('Seguir sin +18'));
     await tester.pumpAndSettle();
     final s = c.read(settingsProvider);
-    expect(s.consequenceMode, ConsequenceMode.retos);
+    expect(s.consequenceMode, ConsequenceMode.puntos);
     expect(s.adultConfirmed, isFalse);
   });
 
-  testWidgets('confirmar activa Sorbos, y la segunda vez no vuelve a preguntar', (tester) async {
+  testWidgets('confirmar activa Tragos, y la segunda vez no vuelve a preguntar', (tester) async {
     final c = await _pump(tester, {});
-    await tester.tap(find.text('Sorbos'));
+    await tester.tap(find.text('Tragos'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tengo 18 o más'));
     await tester.pumpAndSettle();
     var s = c.read(settingsProvider);
-    expect(s.consequenceMode, ConsequenceMode.sorbos);
+    expect(s.consequenceMode, ConsequenceMode.tragos);
     expect(s.adultConfirmed, isTrue);
 
-    await tester.tap(find.text('Fichas'));
+    await tester.tap(find.text('Puntos'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Sorbos'));
+    await tester.tap(find.text('Tragos'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
     s = c.read(settingsProvider);
-    expect(s.consequenceMode, ConsequenceMode.sorbos);
+    expect(s.consequenceMode, ConsequenceMode.tragos);
   });
 }

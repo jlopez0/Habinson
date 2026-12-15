@@ -12,8 +12,8 @@ import '../../app/app_icons.dart';
 import '../../app/mascot.dart';
 import '../../app/theme.dart';
 import '../../core/consequences/consequence_banner.dart';
+import '../../core/consequences/consequence_texts.dart';
 import '../../core/consequences/consequences.dart';
-import '../../core/consequences/retos_filter.dart';
 import '../../core/content/prompts.dart';
 import 'game_colors.dart';
 import 'level_chips.dart';
@@ -22,8 +22,7 @@ import 'prompt_deck_logic.dart';
 import 'prompt_deck_module.dart';
 import 'setup_hero.dart';
 
-/// Mazo de retos que alimenta al [ConsequenceBanner] en los modos Retos y Sorbos.
-const promptRetosAsset = 'assets/content/es/retos.json';
+/// Mazo de cartas que alimenta al [ConsequenceBanner] en modo Tragos.
 
 /// Prefijo del estilo [PromptCardStyle.question] (el cierre "?" lo pone la tarjeta).
 const kQuestionPrefix = '¿Quién es más probable que';
@@ -137,9 +136,6 @@ class _PromptDeckPlayScreenState extends ConsumerState<PromptDeckPlayScreen> {
   /// Intensidad 1 a 3 de cada carta (en [PromptPayMode.stake] y [PromptPayMode.fixed]).
   List<int> _stakes = const [];
 
-  /// Punto de partida aleatorio de la rotación de retos: no sale siempre el mismo primero.
-  int _retoBase = 0;
-
   /// Cartas ya vistas en esta sesión de pantalla: la partida siguiente no las repite.
   Set<String> _played = {};
 
@@ -157,7 +153,6 @@ class _PromptDeckPlayScreenState extends ConsumerState<PromptDeckPlayScreen> {
     _stakes = widget.game.payMode == PromptPayMode.none
         ? const []
         : rollStakes(draw.cards.length, random);
-    _retoBase = random.nextInt(1000);
     _index = 0;
   }
 
@@ -360,23 +355,13 @@ class _PromptDeckPlayScreenState extends ConsumerState<PromptDeckPlayScreen> {
                   ),
                 ),
                 if (!finished &&
-                    game.payMode == PromptPayMode.stake &&
-                    _stakeAt(_index) != null)
-                  _ConsequenceSection(
-                    bannerKey: const ValueKey('stake-banner'),
-                    who: _ConsequenceSection.stakeWho,
-                    chips: _stakeAt(_index)!,
-                    retoOffset: _retoBase + _index,
-                    retoOnly: true,
-                  ),
-                if (!finished &&
                     game.payMode == PromptPayMode.fixed &&
                     _stakeAt(_index) != null)
                   _ConsequenceSection(
                     bannerKey: const ValueKey('fixed-banner'),
                     who: _ConsequenceSection.fixedWho,
                     chips: _stakeAt(_index)!,
-                    retoOffset: _retoBase + _index,
+                    roundKey: 'deck-${game.id}-${deck[_index].id}',
                   ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
@@ -416,32 +401,22 @@ class _PromptDeckPlayScreenState extends ConsumerState<PromptDeckPlayScreen> {
   }
 }
 
-/// Lo que le toca a [who] en Retos y Sorbos, con el tope de 3 y, en Sorbos, la alternativa
-/// de agua o reto siempre visible (todo lo resuelve [ConsequenceBanner]). Sirve al "más
-/// señalado" de una apuesta y a "Quien lo haya hecho" de Yo nunca. En Retos sale UN reto
-/// cuyo nivel depende de la intensidad [chips] (1 suave, 2 picante, 3 atrevido con +18).
-/// En modo Fichas no muestra nada: no se anota nada en la Copa y la mesa lo resuelve sola.
+/// Lo que le toca a [who] en Tragos, con la alternativa del agua siempre visible (todo lo
+/// resuelve [ConsequenceBanner]). Sirve a "Quien lo haya hecho" de Yo nunca (en las cartas
+/// de apuesta el titular de la carta ya lo dice). En modo Puntos no muestra nada: no se
+/// anota nada en la Copa y la mesa lo resuelve sola.
 class _ConsequenceSection extends ConsumerWidget {
   const _ConsequenceSection({
     required this.bannerKey,
     required this.who,
     required this.chips,
-    required this.retoOffset,
-    this.retoOnly = false,
+    required this.roundKey,
   });
 
-  /// El titular de la carta ya dice la cantidad: aquí solo el reto concreto.
-  final bool retoOnly;
-
+  final String roundKey;
   final Key bannerKey;
   final String who;
   final int chips;
-
-  /// Rotación de retos: distinta en cada carta para no repetir el mismo reto.
-  final int retoOffset;
-
-  /// Quién paga una apuesta: nadie en concreto, lo decide la mesa al señalar.
-  static const stakeWho = 'El más señalado';
 
   /// Quién cumple en Yo nunca: nadie marcado, lo dice cada uno.
   static const fixedWho = 'Quien lo haya hecho';
@@ -450,18 +425,6 @@ class _ConsequenceSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final mode = ref.watch(settingsProvider.select((s) => s.consequenceMode));
     if (mode == ConsequenceMode.puntos) return const SizedBox.shrink();
-    // En Sorbos el titular de la carta ya lo dice todo: nada que añadir.
-    if (retoOnly && mode == ConsequenceMode.sorbos) {
-      return const SizedBox.shrink();
-    }
-    final adult = ref.watch(settingsProvider.select((s) => s.adultConfirmed));
-    final retosPrompts = mode == ConsequenceMode.retos
-        ? ref.watch(promptsProvider(promptRetosAsset)).asData?.value
-        : null;
-    final retoPools = RetoPools.fromPrompts(
-      retosPrompts,
-      adultConfirmed: adult,
-    );
     final maxHeight = MediaQuery.sizeOf(context).height * 0.3;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
@@ -471,16 +434,14 @@ class _ConsequenceSection extends ConsumerWidget {
           // Hueco reservado: pasar de carta no mueve el resto de la pantalla.
           minHeight: MediaQuery.textScalerOf(
             context,
-          ).scale(mode == ConsequenceMode.retos ? 78 : 60).clamp(0, maxHeight),
+          ).scale(60).clamp(0, maxHeight),
         ),
         child: SingleChildScrollView(
           child: ConsequenceBanner(
             key: bannerKey,
             losses: {who: chips},
             mode: mode,
-            retoPools: retoPools,
-            retoOffset: retoOffset,
-            retoOnly: retoOnly,
+            roundKey: roundKey,
           ),
         ),
       ),
@@ -501,7 +462,7 @@ class _PromptCard extends StatelessWidget {
   final PromptDeckModule game;
   final Prompt prompt;
 
-  /// Apuesta de la carta, si el juego las usa. Solo se ve en Retos y Sorbos.
+  /// Apuesta de la carta, si el juego las usa. Solo se ve en Tragos.
   final int? stake;
 
   final ConsequenceMode mode;
@@ -541,6 +502,15 @@ class _PromptCard extends StatelessWidget {
                     if (stake != null &&
                         stakeHeadline(stake!, mode) != null) ...[
                       _StakeHeadline(stake: stake!, mode: mode, accent: accent),
+                      const SizedBox(height: 4),
+                      Text(
+                        moderationStake,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: accent.withValues(alpha: 0.85),
+                        ),
+                      ),
                       const SizedBox(height: 12),
                     ],
                     switch (game.style) {
@@ -576,9 +546,9 @@ class _PromptCard extends StatelessWidget {
   }
 }
 
-/// "¡Por un reto!" o "Por 2 sorbos · o agua o reto" sobre la pregunta. Es la única
-/// fuente de la cantidad (sin icono de ficha: el texto ya habla de retos o sorbos).
-/// Nunca se pinta en modo Fichas.
+/// "Por 2 tragos o agua" sobre la pregunta. Es la única
+/// fuente de la cantidad (sin icono de punto: el texto ya habla de tragos).
+/// Nunca se pinta en modo Puntos.
 class _StakeHeadline extends StatelessWidget {
   const _StakeHeadline({
     required this.stake,

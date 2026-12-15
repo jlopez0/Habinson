@@ -217,21 +217,15 @@ void main() {
       expect(s.codigo, 'KTR-37');
       expect(s.info.asientos.single.nombre, 'Javi');
       expect(s.info.modo, MesaModo.puntos);
-      expect(s.avisoEnFichas, isFalse);
-    });
-
-    test('Retos se respeta', () async {
-      final a = await anfitrionAbierto(modo: ConsequenceMode.retos);
-      expect((a.estado as MesaSala).info.modo, MesaModo.retos);
-      expect(red.modoPedido, MesaModo.retos);
+      expect(s.avisoEnPuntos, isFalse);
     });
 
     test('Sorbos se trata como Fichas y se avisa', () async {
-      final a = await anfitrionAbierto(modo: ConsequenceMode.sorbos);
+      final a = await anfitrionAbierto(modo: ConsequenceMode.tragos);
       expect(red.modoPedido, MesaModo.puntos);
       final s = a.estado as MesaSala;
       expect(s.info.modo, MesaModo.puntos);
-      expect(s.avisoEnFichas, isTrue);
+      expect(s.avisoEnPuntos, isTrue);
     });
 
     test('guarda el ultimo nombre usado', () async {

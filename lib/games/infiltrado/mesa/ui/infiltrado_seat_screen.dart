@@ -7,7 +7,7 @@ import '../../../../core/consequences/consequences.dart';
 import '../../../../core/mesa/local_transport.dart' show TableTransport;
 import '../../../../core/mesa/mesa_controller.dart';
 import '../../../../core/mesa/mesa_state.dart';
-import '../../../../core/mesa/protocol.dart' show Asiento, MesaInfo, MesaModo;
+import '../../../../core/mesa/protocol.dart' show Asiento, MesaInfo;
 import '../../../../core/mesa/table_game.dart' show RejectedAction;
 import '../../../../core/mesa/ui/mesa_partida_marco.dart';
 import '../../../../core/mesa/ui/mesa_widgets.dart' show MesaEspera;
@@ -86,10 +86,8 @@ class _InfiltradoSeatScreenState extends ConsumerState<InfiltradoSeatScreen> {
       _ => (null, false),
     };
     final List<Asiento> asientos = info?.asientos ?? const [];
-    // En la Mesa solo hay Fichas y Retos (D31).
-    final modo = info?.modo == MesaModo.retos
-        ? ConsequenceMode.retos
-        : ConsequenceMode.puntos;
+    // En la Mesa solo hay Puntos por ahora; `retos` del cable se trata como `puntos`.
+    const modo = ConsequenceMode.puntos;
     final v = _vista;
 
     return MesaPartidaMarco(

@@ -23,7 +23,7 @@ class CifrasMesaOpciones extends ConsumerStatefulWidget {
     required this.alCambiar,
   });
 
-  /// `puntos` o `retos`: en la Mesa no hay Sorbos.
+  /// Solo `puntos` en la Mesa por ahora (Tragos llega en la fase 4).
   final ConsequenceMode modo;
 
   /// Asientos conectados ahora.

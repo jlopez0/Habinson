@@ -123,7 +123,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('level-atrevido')));
     await tester.pumpAndSettle();
     expect(find.text('Solo para mayores de 18'), findsOneWidget);
-    await tester.tap(find.text('Cancelar'));
+    await tester.tap(find.text('Seguir sin +18'));
     await tester.pumpAndSettle();
     expect(levels.contains(PromptLevel.atrevido), isFalse);
 

@@ -15,7 +15,7 @@ import 'package:habinson/games/infiltrado/domain/infiltrado_engine.dart';
 //   votacion    voto secreto simultáneo; si hay empate, una segunda votación solo
 //               entre los empatados; si vuelve a empatar, nadie es acusado.
 //   ultimaOportunidad  el infiltrado pillado teclea la palabra en su móvil.
-//   resultado   fichas por asiento (o aborto si la mesa se queda sin jugadores
+//   resultado   puntos por asiento (o aborto si la mesa se queda sin jugadores
 //               o sin infiltrado).
 // Pasar de `revelacion` a `debate` y cerrar cada votación es automático cuando
 // responden todos los asientos activos ("Seguir sin X" también lo dispara).
@@ -287,7 +287,7 @@ class InfiltradoResultadoView {
   final bool acerto;
   final bool ganaInfiltrado;
 
-  /// Fichas por asiento (negativo = lo que le toca; 0 si no cambia o se fue).
+  /// Puntos por asiento (negativo = lo que le toca; 0 si no cambia o se fue).
   final Map<SeatId, int> deltas;
 
   Map<String, Object?> toJson() => {
@@ -568,7 +568,7 @@ class InfiltradoTable
     return _resolver(s, palabra);
   }
 
-  /// Cierra la ronda con las mismas reglas y fichas que el motor
+  /// Cierra la ronda con las mismas reglas y puntos que el motor
   /// (`InfiltradoRound.resolve`), pero quien se ha ido no cobra ni paga. La
   /// palabra tecleada se descarta: solo queda si acertó.
   InfiltradoState _resolver(InfiltradoState s, String? intento) {

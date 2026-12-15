@@ -136,7 +136,7 @@ class AbecedarioSetupScreen extends ConsumerWidget {
   }
 }
 
-/// Opciones de una sola elección como fichas que pasan de línea con letra grande
+/// Opciones de una sola elección como puntos que pasan de línea con letra grande
 /// (un SegmentedButton de cuatro huecos no cabe a 320 px con escala 2.0).
 class _Options<T> extends StatelessWidget {
   const _Options({

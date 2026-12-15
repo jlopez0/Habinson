@@ -6,20 +6,18 @@ import 'package:habinson/core/mesa/mesa_state.dart';
 import 'package:habinson/core/mesa/protocol.dart';
 
 void main() {
-  group('modoDeMesa (D31: solo Fichas y Retos)', () {
-    test('puntos y retos se respetan', () {
+  group('modoDeMesa (D31: solo Fichas por ahora)', () {
+    test('puntos se respeta', () {
       expect(modoDeMesa(ConsequenceMode.puntos), MesaModo.puntos);
-      expect(modoDeMesa(ConsequenceMode.retos), MesaModo.retos);
     });
 
-    test('sorbos se trata como Fichas', () {
-      expect(modoDeMesa(ConsequenceMode.sorbos), MesaModo.puntos);
+    test('tragos se trata como Fichas', () {
+      expect(modoDeMesa(ConsequenceMode.tragos), MesaModo.puntos);
     });
 
-    test('solo sorbos pide el aviso de que la mesa abre en Fichas', () {
-      expect(mesaAvisaFichas(ConsequenceMode.sorbos), isTrue);
-      expect(mesaAvisaFichas(ConsequenceMode.puntos), isFalse);
-      expect(mesaAvisaFichas(ConsequenceMode.retos), isFalse);
+    test('solo tragos pide el aviso de que la mesa abre en Fichas', () {
+      expect(mesaAvisaPuntos(ConsequenceMode.tragos), isTrue);
+      expect(mesaAvisaPuntos(ConsequenceMode.puntos), isFalse);
     });
   });
 

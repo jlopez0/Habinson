@@ -21,11 +21,11 @@ const kCifrasId = 'cifras';
 /// Rondas que se ofrecen en la preparación (por defecto, [kCifrasRondas]).
 const kCifrasRondasOpciones = [4, 8, 12];
 
-/// Modo de consecuencias que usa el juego: Sorbos solo con la edad confirmada
-/// (`adultConfirmed`); sin ella se juega en Fichas.
+/// Modo de consecuencias que usa el juego: Tragos solo con la edad confirmada
+/// (`adultConfirmed`); sin ella se juega en Puntos.
 final cifrasModoProvider = Provider<ConsequenceMode>((ref) {
   final s = ref.watch(settingsProvider);
-  if (s.consequenceMode == ConsequenceMode.sorbos && !s.adultConfirmed) {
+  if (s.consequenceMode == ConsequenceMode.tragos && !s.adultConfirmed) {
     return ConsequenceMode.puntos;
   }
   return s.consequenceMode;

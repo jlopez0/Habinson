@@ -8,11 +8,11 @@ Idea central: **Habinson es un recopilatorio de juegos de grupo con marcador de 
 > - Fase 0, configuración hecha: IDs `es.jlopez0.habinson` (antes `paddock`, ver D18), compileSdk/targetSdk 36, firma release con `key.properties`, `PrivacyInfo.xcprivacy`, `ITSAppUsesNonExemptEncryption=false`, solo iPhone, versión 1.0.0+1, `docs/` (privacidad, soporte, guía Android).
 > - Fase 0, hecha en código (20/11/2026): pantalla de Ajustes (sonido, vibración, privacidad, soporte, créditos, versión; el modo de consecuencias queda como hueco para la Fase 1), nombre en `kAppName`, SafeArea en las pantallas de lista y atrás predictivo activado, paquetes actualizados, AAB release compilado.
 > - Fase 0, geografía: confirmación al salir (atrás predictivo) en la partida, como Trivia, Rosco y Carrera (24/11/2026).
-> - Fase 0, pendiente a mano: probar en emulador Android 16; sustituir `CORREO_DE_CONTACTO` y activar GitHub Pages; generar la clave de subida; `codemagic.yaml` (cuando toque iOS).
+> - Fase 0, pendiente a mano: probar en emulador Android 16; sustituir `CORREO_DE_CONTACTO` (hecho: nombre y correo ya están en `privacidad.html` y `soporte.html`, 11/12/2026) y activar GitHub Pages; generar la clave de subida; `codemagic.yaml` (cuando toque iOS).
 
 Bloqueos detectados en el punto de partida (commit 644b0a1):
 - 186 de las 329 frases de "Yo nunca" son "hot" explícitas.
-- En la carrera se apuestan de 1 a 10 tragos, más el "hidalgo" (vaso entero): es el "competition/binge drinking" que prohíben las dos tiendas.
+- En la carrera se apuestan de 1 a 10 tragos, más el "hidalgo" (vaso entero): es el "competition/binge drinking" que prohíben las dos tiendas. *(Nota 11/12/2026: superado por D35. Hoy la Carrera se juega en Tragos (+18, un trago es un sorbo, "o agua" siempre al lado) o en Puntos; "el doble" sin tope es un riesgo asumido, ver `docs/COMPLIANCE.md` #6.)*
 - Apple 4.3(b) cita los "drinking games" como spam.
 
 ---
@@ -30,6 +30,8 @@ Modelo: **Sonnet 5.5 · esfuerzo medio**
 
 ## Fase 1 · Sistema de consecuencias (el "enmascarado" del alcohol)
 Modelo: **Opus 5.5 · esfuerzo medio**
+
+> **Nota 11/12/2026: superado por D35.** Esta fase describe el modelo anterior. Hoy no hay fichas ni Retos: hay **Tragos** (por defecto con el +18 confirmado) y **Puntos** (sin alcohol), con un solo diálogo +18 para Tragos y Atrevido. Ver `docs/decisions.md` (D35) y `docs/store/CHECKLIST_PUBLICACION.md`. Lo de abajo queda como histórico.
 
 Toda la app habla en **fichas**. Al empezar la sesión se elige cómo se "pagan":
 
@@ -78,7 +80,7 @@ Modelo: **Sonnet 5.5 · esfuerzo medio**
 ## Fase 6 · Ficha de tienda y capturas
 Modelo: **Sonnet 5.5 · esfuerzo bajo**
 
-- "Habinson: Juegos de fiesta" / "Carreras, trivia y retos en grupo".
+- "Habinson: Juegos de fiesta" / "Carreras, trivia y retos en grupo". *(Nota 11/12/2026: superado por D35; el subtítulo vigente, sin "retos", está en `docs/store/ficha_es_ios.md`.)*
 - Capturas automatizadas (Carrera → Copa → Infiltrado → Geografía → Trivia), sin "Atrevido" ni alcohol.
 - Notas para el revisor de Apple en inglés; cuestionarios: Apple 18+, PEGI 16–18.
 
@@ -94,7 +96,7 @@ Al terminar, marca la fase como hecha en el plan y apunta las decisiones tomadas
 
 ## Estado de las fases (24/11/2026)
 - ✅ Fase 0 (salvo tareas manuales de Javier: correo y Pages, clave de subida, pruebas en emulador).
-- ✅ Fase 1: fichas, modos Puntos/Retos/Sorbos (+18), `ConsequenceBanner`, bienvenida +18, Carrera con All-in (10 fichas), guardia anti-alcohol.
+- ✅ Fase 1: fichas, modos Puntos/Retos/Sorbos (+18), `ConsequenceBanner`, bienvenida +18, Carrera con All-in (10 fichas), guardia anti-alcohol. *(Nota 11/12/2026: superado por D35; hoy solo hay Tragos y Puntos, sin fichas ni Retos.)*
 - ✅ Fase 2: niveles Suave/Picante/Atrevido, contenido reescrito, test de lista negra, atribución de Open Trivia DB.
 - ✅ Fase 3: Copa Habinson, El Infiltrado, ¿Quién es más probable?, ¿Qué preferirías? (120). 3.11 (Trivia y Geografía → Copa) hecho el 25/11/2026: Pleno 3, Gran carrera 2, mitad de aciertos 1 ficha, solo suma (ver `docs/decisions.md`).
 - ✅ Fase 4: Abecedario (cuadrícula A–Z). No se hizo el temporizador por equipos (decisión de diseño pendiente).
@@ -134,3 +136,5 @@ Al terminar, marca la fase como hecha en el plan y apunta las decisiones tomadas
 - 2026-12-09 · Bloque A (juego de cifras, "A ojo" provisional) A1–A3.4 · juego-flutter · ✅ `lib/games/cifras/` con M1 A ojo, M2 Más o menos y M3 El farol; 30 cartas verificadas en `assets/content/es/cifras.json`; registrado en `registry.dart`, sin Copa; icono, ayuda provisional y tests (`cifras_*_test.dart`, `home_mode_selector_test`). Probado en emulador: home, preparación, viva voz, modo secreto, teclado con escalas, revelación, puntuación y salida. Texto del −1 aclarado ("con 3 o más"). `flutter analyze` limpio; **`flutter test` NO ejecutado** (bloqueado en este equipo). También probados en emulador: Retos, Sorbos ("1 sorbo · o agua o reto"), Más o menos, El farol con 3 jugadores, pantalla final, ayuda "?" y letra 2.0x (el teclado hace scroll). Sin fallos. Pendiente: nombre definitivo (A3.3), contenido a 120 (A4). Sin commit.
 - 2026-12-10 · D33 Cifras Locas: "Dato estable", sin año histórico y sin niveles · juego-flutter · ✅ campo opcional `estable` (8 cartas) que cambia "Dato de <fecha>" por "Dato estable" en un móvil y en Mesa; retiradas cf_0007, cf_0008, cf_0054, cf_0055, cf_0056 (quedan 55); eliminado `CifraNivel`/`nivel`. Tests primero. `flutter analyze` limpio y `flutter test` verde. Sin commit.
 - 2026-12-10 · D34 ¿De quién es? (`de-quien-es`) · juego-flutter · ✅ `lib/games/de_quien_es/` (motor puro en `domain/`, almacén, UI de 4 pantallas), registrado tras el Infiltrado con icono, ayuda y `scoresCup`; secretos solo en memoria, fichas secretas del autor y marcador al final; mazo `de_quien_es.json` (42 temas Suave). Motor y almacén con tests primero. `flutter analyze` limpio y `flutter test` verde. Sin Mesa. Sin commit en `main`: rama `worktree-de-quien-es`.
+
+- 2026-12-11 · D35 fase 3b icono de trago · juego-flutter · ✅ `DrinkToken` (chupito ámbar/agua, cifra opcional, etiqueta en `consequence_texts`) en `lib/core/ui/drink_token.dart`; sustituye a `SipToken` (borrado) en Carrera (selector, boletos, All-in) y añade el agua junto al trago en "Le toca"; Puntos sigue con `ChipToken`; créditos sin "fichas". Tests: `drink_token_test.dart`, `race_chips_test`; hoja regenerada, PNG de B y C borrados. Pendiente: fase 4 (Mesa `cs:2`) y 5 (tiendas, COMPLIANCE).

@@ -77,7 +77,7 @@ class PlayerRaceStats {
   );
 
   // Limitación asumida (docs/decisions.md D12): las estadísticas antiguas (unidades previas
-  // a las fichas, d/g) se leen ahora como fichas, y un All-in ganado cuenta 20 aunque se repartan menos.
+  // a los puntos, d/g) se leen ahora como puntos, y un All-in ganado cuenta 20 aunque se repartan menos.
   // Claves cortas ya guardadas en el dispositivo: no cambiar (d = perdidas, g = ganadas).
   Map<String, dynamic> toJson() => {
     'r': races,

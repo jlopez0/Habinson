@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/consequences/consequence_texts.dart';
+import '../core/consequences/consequences.dart';
 import '../core/consequences/sorbos_flag.dart';
+import '../core/settings/settings_controller.dart';
 import 'licenses_screen.dart';
 import 'theme.dart';
 
@@ -56,7 +59,11 @@ class CreditsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final sorbos = ref.watch(sorbosEnabledProvider);
+    // Moderación de Tragos solo con Tragos activo; si no, texto neutro (D35).
+    final sorbos =
+        ref.watch(sorbosEnabledProvider) &&
+        ref.watch(settingsProvider.select((s) => s.consequenceMode)) ==
+            ConsequenceMode.tragos;
     const muted = TextStyle(color: AppColors.textMuted, height: 1.5);
     return Scaffold(
       appBar: AppBar(title: const Text('Créditos')),
@@ -158,7 +165,7 @@ class CreditsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Sonidos de mesa (fichas, cartas y podio): Kenney (kenney.nl), '
+              'Sonidos de mesa (cartas, apuestas y podio): Kenney (kenney.nl), '
               'licencia CC0 1.0. Atribución voluntaria. Los sonidos de acierto y fallo '
               'son obra propia, generados por código.',
               style: muted,
@@ -184,7 +191,7 @@ class CreditsScreen extends ConsumerWidget {
               'Tipografías: Alfa Slab One (© 2016 The Alfa Slab One Project Authors) y '
               'Figtree (© 2022 The Figtree Project Authors), con licencia SIL Open Font License 1.1.\n'
               'Confeti: paquete confetti (MIT), de Felix Angelov.\n'
-              'Trofeo, mascota, fichas y medallas: dibujados para esta app.',
+              'Trofeo, mascota, marcadores y medallas: dibujados para esta app.',
               style: muted,
             ),
             Align(
@@ -209,10 +216,9 @@ class CreditsScreen extends ConsumerWidget {
             SizedBox(height: 8),
             Text(
               sorbos
-                  ? 'Solo para mayores de edad. Nadie está obligado a beber: '
-                        'cualquier trago se puede cambiar por un reto o un vaso de agua.'
+                  ? creditsModerationTragos
                   : 'Solo para mayores de edad. Nadie está obligado a nada: '
-                        'cualquier reto se puede cambiar o saltar.',
+                        'cualquier consecuencia se puede cambiar o saltar.',
               style: muted,
             ),
             const SizedBox(height: 24),

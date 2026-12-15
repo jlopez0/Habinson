@@ -43,7 +43,6 @@ void main() {
           for (final id in [...CategoryIcon.triviaIds, ...CategoryIcon.geoIds]) CategoryIcon(id),
           for (final i in AppIcon.values) i.widget(size: 32),
           for (final v in [1, 5, 25, 100, 1000, 12500]) ChipToken(v, size: 48),
-          for (final v in [1, 9, 10]) SipToken(v, size: 34),
           const SizedBox(
             width: 280,
             child: TicketCard(child: Text('Boleto de carrera número uno')),

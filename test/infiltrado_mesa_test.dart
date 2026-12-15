@@ -2,7 +2,7 @@
 // en memoria (cifrado real, sin sockets): ajustes de la sala, tarjeta privada de
 // cada asiento (el infiltrado no ve la palabra), debate, voto secreto con
 // desempate, última oportunidad (lo que teclea el infiltrado no sale en ningún
-// otro móvil), resultado en Fichas o Retos (nunca Sorbos), "Seguir sin X", salida con
+// otro móvil), resultado en Fichas (nunca Tragos, por ahora), "Seguir sin X", salida con
 // confirmación y letra 2.0 en 320x568. Importa Flutter: lo ejecuta el CI
 // (`flutter test`); el arnés de Dart puro lo salta.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -502,14 +502,9 @@ void main() {
       expect(find.text(infiltrado), findsWidgets);
       expect(find.textContaining(_intento), findsNothing);
       expect(find.text(InfiltradoMesaTexts.votos), findsOneWidget);
-      if (modo == ConsequenceMode.puntos) {
-        // Pillado: el infiltrado paga 2; si acierta, cada civil paga 1.
-        expect(find.text('−2 fichas'), gana ? findsNothing : findsOneWidget);
-        expect(find.text('−1 ficha'), gana ? findsNWidgets(3) : findsNothing);
-      } else {
-        expect(find.textContaining('ficha'), findsNothing);
-        expect(find.text(kUnReto), gana ? findsNWidgets(3) : findsOneWidget);
-      }
+      // Pillado: el infiltrado paga 2; si acierta, cada civil paga 1.
+      expect(find.text('−2 puntos'), gana ? findsNothing : findsOneWidget);
+      expect(find.text('−1 punto'), gana ? findsNWidgets(3) : findsNothing);
       await sinSorbos(tester);
     }
 
@@ -537,12 +532,6 @@ void main() {
     tester,
   ) async {
     await partidaCompleta(tester, _normal, intento: 'tortilla');
-  });
-
-  testWidgets('en Retos sale un reto y no hay fichas ni Sorbos', (
-    tester,
-  ) async {
-    await partidaCompleta(tester, _normal, modo: ConsequenceMode.retos);
   });
 
   // ---------------------------------------------------------------------------
@@ -649,8 +638,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(InfiltradoMesaTexts.seEscapa), findsOneWidget);
-      // Pagan los civiles que siguen en la mesa: 2 (no el ausente).
-      expect(find.text('−1 ficha'), findsNWidgets(2));
+      // Restan los civiles que siguen en la mesa: 2 (no el ausente).
+      expect(find.text('−1 punto'), findsNWidgets(2));
       await sinSorbos(tester);
     },
   );

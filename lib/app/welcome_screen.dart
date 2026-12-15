@@ -2,8 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/consequences/consequence_texts.dart';
+import '../core/consequences/consequences.dart';
 import '../core/consequences/sorbos_flag.dart';
 import '../core/settings/onboarding_controller.dart';
+import '../core/settings/settings_controller.dart';
 import 'app_info.dart';
 import 'mascot.dart';
 import 'theme.dart';
@@ -98,15 +101,31 @@ class WelcomeScreen extends ConsumerWidget {
                     style: text.headlineSmall,
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    ref.watch(sorbosEnabledProvider)
-                        ? 'Nadie está obligado a beber'
-                        : 'Nadie está obligado a nada',
-                    textAlign: TextAlign.center,
-                    style: text.titleMedium?.copyWith(
-                      color: AppColors.textMuted,
+                  // Sin +18 confirmado o en Puntos, texto neutro (D35): sin beber ni agua.
+                  if (ref.watch(sorbosEnabledProvider) &&
+                      ref.watch(
+                            settingsProvider.select((s) => s.consequenceMode),
+                          ) ==
+                          ConsequenceMode.tragos) ...[
+                    for (final line in const [
+                      moderationWelcomeLine1,
+                      moderationWelcomeLine2,
+                    ])
+                      Text(
+                        line,
+                        textAlign: TextAlign.center,
+                        style: text.titleMedium?.copyWith(
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                  ] else
+                    Text(
+                      moderationWelcomeNoAlcohol,
+                      textAlign: TextAlign.center,
+                      style: text.titleMedium?.copyWith(
+                        color: AppColors.textMuted,
+                      ),
                     ),
-                  ),
                   const SizedBox(height: 48),
                   TextButton(
                     key: const Key('welcome-privacy'),

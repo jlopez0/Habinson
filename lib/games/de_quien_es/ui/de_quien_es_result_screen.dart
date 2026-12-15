@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/mascot.dart';
 import '../../../app/theme.dart';
+import '../../../core/consequences/consequence_texts.dart';
 import '../../../core/consequences/consequences.dart';
 import '../../../core/consequences/cup_flag.dart';
 import '../../../core/players/player.dart';
@@ -18,17 +19,17 @@ import '../de_quien_es_texts.dart';
 import '../domain/de_quien_es_engine.dart';
 import 'de_quien_es_widgets.dart';
 
-/// Marcador de la partida: las fichas de cada uno, con los puntos secretos ya a la vista.
+/// Marcador de la partida: los puntos de cada uno, con los puntos secretos ya a la vista.
 /// Los secretos ya se han borrado de memoria al llegar aquí.
 class DeQuienEsResultScreen extends ConsumerWidget {
   const DeQuienEsResultScreen({super.key});
 
-  /// Texto del marcador de una persona: "+2", "−1" o "0" ("fichas" solo en modo Fichas).
+  /// Texto del marcador de una persona: "+2", "−1" o "0" ("puntos" solo en modo Puntos).
   static String scoreText(int score, ConsequenceMode mode) {
     final sign = score > 0 ? '+' : (score < 0 ? '−' : '');
     final n = '$sign${score.abs()}';
     if (mode != ConsequenceMode.puntos) return n;
-    return score.abs() == 1 ? '$n ficha' : '$n fichas';
+    return score.abs() == 1 ? '$n punto' : '$n puntos';
   }
 
   @override
@@ -43,7 +44,7 @@ class DeQuienEsResultScreen extends ConsumerWidget {
     Player playerOf(String id) => byId[id] ?? Player(id: id, name: '?', colorIndex: 0);
 
     final scores = game.finalScores;
-    // Orden estable: más fichas primero y, a igualdad, el de la partida.
+    // Orden estable: más puntos primero y, a igualdad, el de la partida.
     final ranked = [...game.players]
       ..sort((a, b) {
         final c = scores[b]!.compareTo(scores[a]!);

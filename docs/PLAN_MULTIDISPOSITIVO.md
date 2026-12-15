@@ -1,5 +1,7 @@
 # Plan: juego de cifras (A) y modo Mesa con varios móviles (B)
 
+> **Histórico (nota del 11/12/2026).** Este plan es anterior a D35: donde habla de Fichas, Retos o Sorbos, hoy los modos son **Tragos** (+18) y **Puntos**. La Mesa juega provisionalmente en Puntos hasta su fase 4 (`cs:2`, +18 en cada móvil). Estado vigente en `docs/decisions.md` (D35) y `docs/COMPLIANCE.md` #16.
+
 Estado (2026-12-09): **decidido.** D29 (Javier, multidispositivo solo entre los móviles de la mesa), D30 (juego de cifras) y D31 (Mesa) están en `docs/decisions.md`. Bloque A: A1–A3.4 hechos. Bloque B: fases B0–B10 en §5, sin empezar.
 
 Resumen:

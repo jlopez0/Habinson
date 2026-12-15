@@ -113,23 +113,16 @@ void main() {
   });
 
   group('stakeHeadline', () {
-    test('Fichas: no hay titular de apuesta', () {
+    test('Puntos: no hay titular de apuesta', () {
       for (final n in [1, 2, 3]) {
         expect(stakeHeadline(n, ConsequenceMode.puntos), isNull);
       }
     });
 
-    test('Retos: "¡Por un reto!" sea cual sea la intensidad', () {
-      for (final n in [1, 2, 3, 9]) {
-        expect(stakeHeadline(n, ConsequenceMode.retos), '¡Por un reto!');
-      }
-      expect(stakeHeadline(0, ConsequenceMode.retos), isNull);
-    });
-
-    test('Sorbos: sin exclamación y con agua o reto (las cartas siguen en 1 a 3)', () {
-      expect(stakeHeadline(1, ConsequenceMode.sorbos), 'Por 1 sorbo · o agua o reto');
-      expect(stakeHeadline(2, ConsequenceMode.sorbos), 'Por 2 sorbos · o agua o reto');
-      expect(stakeHeadline(9, ConsequenceMode.sorbos), 'Por 9 sorbos · o agua o reto');
+    test('Tragos: sin exclamación y con agua (las cartas siguen en 1 a 3)', () {
+      expect(stakeHeadline(1, ConsequenceMode.tragos), 'Por 1 trago o agua');
+      expect(stakeHeadline(2, ConsequenceMode.tragos), 'Por 2 tragos o agua');
+      expect(stakeHeadline(9, ConsequenceMode.tragos), 'Por 9 tragos o agua');
     });
   });
 }

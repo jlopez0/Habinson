@@ -6,14 +6,12 @@ import '../../../app/app_icons.dart' show TicketCard;
 import '../../../core/audio/app_sound.dart';
 import '../../../core/consequences/consequence_banner.dart';
 import '../../../core/consequences/consequences.dart';
-import '../../../core/consequences/retos_filter.dart';
 import '../../../core/players/player.dart';
 import '../../../core/players/players_controller.dart';
 import '../../../core/settings/app_feedback.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../infiltrado/ui/infiltrado_widgets.dart';
 import '../../prompt_deck/game_colors.dart';
-import '../../../core/content/prompts.dart';
 import '../de_quien_es_store.dart';
 import '../de_quien_es_texts.dart';
 import '../domain/de_quien_es_engine.dart';
@@ -213,7 +211,7 @@ class _Reading extends StatelessWidget {
   }
 }
 
-class _Verdict extends ConsumerWidget {
+class _Verdict extends StatelessWidget {
   const _Verdict({
     required this.game,
     required this.mode,
@@ -227,14 +225,9 @@ class _Verdict extends ConsumerWidget {
   final VoidCallback onNext;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final v = game.verdict;
     final last = game.readNumber == game.players.length;
-    final adult = ref.watch(settingsProvider.select((s) => s.adultConfirmed));
-    final retoPools = RetoPools.fromPrompts(
-      ref.watch(promptsProvider('assets/content/es/retos.json')).asData?.value,
-      adultConfirmed: adult,
-    );
 
     final String stamp;
     final String headline;
@@ -247,7 +240,6 @@ class _Verdict extends ConsumerWidget {
         consequence = ConsequenceBanner(
           losses: {author: DeQuienEsGame.hitPenalty},
           mode: mode,
-          retoPools: retoPools,
           inCup: false,
         );
       case DqeVerdictKind.miss:

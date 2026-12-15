@@ -9,7 +9,7 @@ Requisito (cuenta personal): al menos 12 testers con opt-in durante 14 días seg
 ## 1. Mensaje para reclutar testers (WhatsApp, Telegram o correo)
 
 ```
-¡Hola! Estoy a punto de sacar Habinson, una app de juegos para jugar en grupo con un solo móvil (trivia, El Infiltrado, carreras, retos…). Antes de publicarla, Google me pide que la prueben al menos 12 personas durante 14 días. ¿Me echas una mano?
+¡Hola! Estoy a punto de sacar Habinson, una app de juegos para jugar en grupo con un solo móvil (trivia, El Infiltrado, carreras de caballos, Yo nunca…). Antes de publicarla, Google me pide que la prueben al menos 12 personas durante 14 días. ¿Me echas una mano?
 
 Qué necesito:
 1. Tu correo de Gmail (el que usas en Google Play). Solo lo uso para darte acceso a la prueba.
@@ -72,7 +72,7 @@ A adultos (18+) que quedan en grupo y quieren jugar con un solo móvil, sin cuen
 
 **¿Qué valor aporta a los usuarios?**
 ```
-Reúne ocho juegos de grupo (trivia, geografía, El Infiltrado, carrera de caballos con fichas sin valor y tres juegos de cartas) con un marcador común para toda la noche. Funciona sin internet, no tiene anuncios ni compras y no recoge datos. El contenido tiene niveles y el modo para mayores de 18 está desactivado de serie.
+Reúne diez juegos de grupo (trivia, geografía, abecedario, El Infiltrado, ¿De quién es?, Cifras Locas, carrera de caballos y tres juegos de cartas). Se juega a Puntos, sin alcohol; quien confirma que tiene 18 años o más puede elegir Tragos, opcional, con agua siempre como alternativa. Los puntos no tienen valor ni se compran. Funciona sin internet, no tiene anuncios ni compras y no recoge datos. El contenido tiene niveles y el modo para mayores de 18 está desactivado de serie.
 ```
 
 **Instalaciones previstas el primer año**

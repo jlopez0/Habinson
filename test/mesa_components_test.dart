@@ -208,22 +208,10 @@ void main() {
       },
     );
 
-    testWidgets('la ayuda cambia con Retos, Fichas y votacion', (tester) async {
+    testWidgets('la ayuda cambia con Fichas y votacion', (tester) async {
       final uno = [_asiento('s1', 'Eva', MesaEstadoAsiento.sinConexion)];
       await _montar(tester, MesaSeatStatus(asientos: uno, onSeguirSin: (_) {}));
-      expect(
-        find.text(MesaTexts.seguirSinAyuda('Eva', retos: false)),
-        findsOneWidget,
-      );
-
-      await _montar(
-        tester,
-        MesaSeatStatus(asientos: uno, onSeguirSin: (_) {}, retos: true),
-      );
-      expect(
-        find.text(MesaTexts.seguirSinAyuda('Eva', retos: true)),
-        findsOneWidget,
-      );
+      expect(find.text(MesaTexts.seguirSinAyuda('Eva')), findsOneWidget);
 
       await _montar(
         tester,

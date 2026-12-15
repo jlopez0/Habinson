@@ -10,7 +10,7 @@
       "¿Aciertas con All-in? Repartes hasta 2 All-in, cada uno a una persona distinta.",
       "Al acabar la carrera, la pantalla de resultado dice quién acierta y a quién le toca, y cuánto. No se guarda marcador: cada carrera empieza de cero."
     ],
-    "consejo": "Activa «Acertar gana el doble» y acertar valdrá el doble de lo apostado."
+    "consejo": "Activa el doble en Reglas y acertar valdrá el doble de lo apostado."
   },
   {
     "id": "infiltrado",
@@ -46,7 +46,7 @@
       "Lee la pregunta en voz alta y debatid la respuesta.",
       "Toca una de las 4 opciones y pasa a la siguiente.",
       "Al final verás tus aciertos y la respuesta correcta de cada fallo.",
-      "Según los aciertos, el resultado se queda en Pleno, Gran carrera (80 % o más) o En el podio (la mitad). Aquí no se apuntan fichas."
+      "Según los aciertos, el resultado se queda en Pleno, Gran carrera (80 % o más) o En el podio (la mitad). Aquí no se apuntan puntos."
     ],
     "consejo": "Jugad por equipos y pasad el móvil en cada pregunta."
   },
@@ -58,7 +58,7 @@
       "Elige la dificultad: Fácil con 4 opciones, Mental para pensar y mirar o Difícil escribiendo.",
       "Filtra por continentes si quieres y decide cuántas preguntas: 10, 20 o todas.",
       "Al terminar verás tus fallos y si has batido tu récord.",
-      "Según los aciertos, el resultado se queda en Pleno, Gran carrera (80 % o más) o En el podio (la mitad). Aquí no se apuntan fichas."
+      "Según los aciertos, el resultado se queda en Pleno, Gran carrera (80 % o más) o En el podio (la mitad). Aquí no se apuntan puntos."
     ],
     "consejo": "En el modo Mental, decid la respuesta en voz alta antes de mirarla. Sin trampas."
   },
@@ -69,7 +69,7 @@
       "Hay una palabra por letra, de la A a la Z con la Ñ: 27 en total.",
       "Lee la definición en voz alta. La palabra empieza por esa letra o la contiene.",
       "Pensad mientras corre el tiempo. Cuando se acaba, se desvela la palabra.",
-      "Al desvelarla, toca Acierto o Fallo para anotarlo. No suma fichas: es solo para repasar.",
+      "Al desvelarla, toca Acierto o Fallo para anotarlo. No suma puntos: es solo para repasar.",
       "Elige si se pasa solo a la siguiente letra o con un botón.",
       "Al final verás los aciertos, los fallos y las palabras falladas con su respuesta."
     ],
@@ -82,13 +82,13 @@
       "Elige los niveles: Suave, Picante o Atrevido.",
       "Lee la carta en voz alta.",
       "A la de tres, todos señalan a quien ven más capaz.",
-      "Si juegas con consecuencias, la carta dice lo que se juega, por ejemplo «¡Por un reto!». Le toca al más señalado, y siempre vale agua o un reto. La app no apunta nada."
+      "Si juegas con consecuencias, la carta dice lo que se juega. Le toca al más señalado. La app no apunta nada."
     ],
     "pasosLite": [
       "Elige los niveles: Suave, Picante o Atrevido.",
       "Lee la carta en voz alta.",
       "A la de tres, todos señalan a quien ven más capaz.",
-      "Si juegas con consecuencias, la carta dice lo que se juega, por ejemplo «¡Por un reto!». Le toca al más señalado. La app no apunta nada."
+      "Si juegas con consecuencias, la carta dice lo que se juega. Le toca al más señalado. La app no apunta nada."
     ],
     "consejo": "Si alguien protesta, que se defienda en 10 segundos. Luego, a la siguiente."
   },
@@ -110,7 +110,7 @@
       "Elige los niveles: Suave, Picante o Atrevido.",
       "Lee la carta en voz alta, empezando por «Yo nunca…».",
       "Quien lo haya hecho, lo confiesa. La app no apunta a nadie.",
-      "Si juegas con consecuencias, la carta dice lo que le toca a quien lo haya hecho. Siempre vale agua o un reto."
+      "Si juegas con consecuencias, la carta dice lo que le toca a quien lo haya hecho."
     ],
     "pasosLite": [
       "Elige los niveles: Suave, Picante o Atrevido.",
@@ -124,8 +124,8 @@
     "id": "copa",
     "titulo": "¿Cómo funciona la Copa de la noche?",
     "pasos": [
-      "Solo cuentan la Carrera de caballos, El Infiltrado y ¿De quién es?: lo que se apuesta y lo que se vota. En modo Retos no hay Carrera.",
-      "La Copa cuenta en fichas, sea cual sea el modo: cada ronda suma o resta. Manda quien acaba con más.",
+      "Solo cuentan la Carrera de caballos, El Infiltrado y ¿De quién es?: lo que se apuesta y lo que se vota.",
+      "La Copa cuenta en puntos, sea cual sea el modo: cada ronda suma o resta. Manda quien acaba con más.",
       "Los demás juegos no se apuntan: se juegan por el gusto de jugar.",
       "Pasadas 12 horas, la Copa os ofrece empezar otra noche. También podéis tocar «Nueva noche» cuando queráis."
     ],

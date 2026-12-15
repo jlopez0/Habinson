@@ -1,24 +1,13 @@
 // Contenido nuevo de las Fases 1 y 3 (ver docs/FASES_1_3.md):
-// retos.json (1.5), quien_es_mas_probable.json (3.5) e infiltrado.json (3.9).
+// quien_es_mas_probable.json (3.5) e infiltrado.json (3.9).
 //
-// Reutiliza la lista negra de content_test.dart y añade una local para los
-// retos (riesgo físico). Lee el JSON en crudo, sin pasar por lib/.
+// Reutiliza la lista negra de content_test.dart. Lee el JSON en crudo, sin pasar por lib/.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'content_test.dart' as c;
 
-const retos = 'assets/content/es/retos.json';
 const qmp = 'assets/content/es/quien_es_mas_probable.json';
 const infiltrado = 'assets/content/es/infiltrado.json';
-
-/// Retos: nada con riesgo físico, comer o beber cosas, ni humillar.
-const retosProhibidas = {
-  'fuego', 'mechero', 'vela', 'cuchillo', 'tijeras', 'conduce', 'conducir', 'salta',
-  'saltar', 'trepa', 'trepar', 'lame', 'lamer', 'escupe', 'escupir', 'traga', 'tragar',
-  'come', 'comer', 'cómete', 'ingiere', 'respiración', 'equilibrio',
-  'humilla', 'humillar', 'desmaya', 'ahoga', 'ahogar', 'agua', 'vaso', 'vasos',
-};
-const retosRaices = ['tragu', 'cómet', 'desmay', 'humill', 'asfix'];
 
 /// Ids retirados por fichero (no se reutilizan nunca).
 const idsRetirados = <String>{};
@@ -89,23 +78,6 @@ void mazoDeTexto(String ruta, String prefijo, {required int minimo, int minimoSu
 }
 
 void main() {
-  test('la lista negra de retos detecta lo que debe', () {
-    expect(c.buscaProhibida('cómete una guindilla', retosProhibidas, retosRaices), isNotNull);
-    expect(c.buscaProhibida('salta desde el sofá', retosProhibidas, retosRaices), 'salta');
-    expect(c.buscaProhibida('canta el estribillo', retosProhibidas, retosRaices), isNull);
-  });
-
-  // 1.5: ~80 retos.
-  mazoDeTexto(retos, 'rt', minimo: 80, minimoSuave: 40);
-
-  test('$retos: sin riesgo físico ni humillación', () {
-    for (final p in c.items(retos)) {
-      final t = p['texto'] as String;
-      final mala = c.buscaProhibida(t, retosProhibidas, retosRaices);
-      expect(mala, isNull, reason: '${p['id']}: "$mala" en "$t"');
-    }
-  });
-
   // 3.5: ~120 cartas, 50 o más en Suave. El texto va sin el prefijo
   // "¿Quién es más probable que" y sin la "?".
   mazoDeTexto(qmp, 'qmp', minimo: 120, minimoSuave: 50);

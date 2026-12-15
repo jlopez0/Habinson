@@ -5,43 +5,19 @@ import '../../app/app_icons.dart';
 import '../../app/theme.dart';
 import '../../core/content/prompts.dart';
 import '../../core/settings/app_feedback.dart';
-import '../../core/settings/settings_controller.dart';
+import '../../core/consequences/adult_dialog.dart';
 import 'game_colors.dart';
 
-/// Pide confirmar +18 antes de activar [PromptLevel.atrevido] (una sola vez, queda en ajustes).
+/// Pide confirmar +18 antes de activar [PromptLevel.atrevido] con el diálogo único
+/// (D35). Confirmar activa también Tragos; "Seguir sin +18" deja Puntos y el nivel apagado.
 /// Devuelve `true` si el nivel se puede activar.
 Future<bool> ensureLevelAllowed(
   BuildContext context,
   WidgetRef ref,
   PromptLevel level,
 ) async {
-  if (level != PromptLevel.atrevido ||
-      ref.read(settingsProvider).adultConfirmed) {
-    return true;
-  }
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: const Text('Solo para mayores de 18'),
-      content: const Text(
-        'El nivel Atrevido incluye contenido para adultos. '
-        'Actívalo solo si todos los presentes son mayores de edad.',
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Cancelar'),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('Tengo 18 o más'),
-        ),
-      ],
-    ),
-  );
-  if (ok != true || !context.mounted) return false;
-  ref.read(settingsProvider.notifier).confirmAdult();
-  return true;
+  if (level != PromptLevel.atrevido) return true;
+  return ensureAdult(context, ref);
 }
 
 /// Icono dibujado del nivel + su nombre. Es la etiqueta de los chips de nivel y

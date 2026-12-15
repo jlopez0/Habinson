@@ -11,26 +11,19 @@ List<String> _all(ConsequenceMode m) => [
 ];
 
 void main() {
-  test('Fichas habla de fichas y nunca de sorbos ni retos', () {
+  test('Puntos habla de fichas y nunca de sorbos ni retos', () {
     final t = _all(ConsequenceMode.puntos).join(' ').toLowerCase();
-    expect(t, contains('ficha'));
-    expect(t, isNot(contains('sorbo')));
+    expect(t, contains('punto'));
+    expect(t, isNot(contains('trago')));
     // Por palabra: "secreto" contiene "reto" y no es un reto.
     expect(t, isNot(matches(RegExp(r'\bretos?\b'))));
   });
 
-  test('Retos habla de retos y nunca de fichas ni sorbos', () {
-    final t = _all(ConsequenceMode.retos).join(' ').toLowerCase();
-    expect(t, contains('reto'));
-    expect(t, isNot(contains('ficha')));
-    expect(t, isNot(contains('sorbo')));
-  });
-
-  test('Sorbos siempre ofrece agua o reto y nunca habla de fichas', () {
-    final t = _all(ConsequenceMode.sorbos).join(' ').toLowerCase();
-    expect(t, contains('sorbo'));
-    expect(t, contains('o agua o reto'));
-    expect(t, isNot(contains('ficha')));
+  test('Tragos siempre ofrece agua y nunca habla de fichas', () {
+    final t = _all(ConsequenceMode.tragos).join(' ').toLowerCase();
+    expect(t, contains('trago'));
+    expect(t, contains('o agua'));
+    expect(t, isNot(contains('punto')));
   });
 
   test('las reglas recogen la penalización por reírse y que se apunta cada uno', () {
@@ -50,9 +43,8 @@ void main() {
       expect(n, contains('incluido el autor'));
       expect(n.toLowerCase(), isNot(contains('nadie')));
     }
-    expect(DqeTexts.noMajorityNorm(ConsequenceMode.puntos), contains('paga 1 ficha'));
-    expect(DqeTexts.noMajorityNorm(ConsequenceMode.retos), contains('reto suave'));
-    expect(DqeTexts.noMajorityNorm(ConsequenceMode.sorbos), contains('1 sorbo · o agua o reto a todo el mundo'));
+    expect(DqeTexts.noMajorityNorm(ConsequenceMode.puntos), contains('resta 1 punto'));
+    expect(DqeTexts.noMajorityNorm(ConsequenceMode.tragos), contains('1 trago o agua a todo el mundo'));
   });
 
   test('las reglas explican "Sin mayoría" y que el autor igualmente suma', () {
@@ -64,13 +56,12 @@ void main() {
     }
   });
 
-  test('la leyenda del marcador solo existe en Retos y Sorbos y no habla de fichas', () {
+  test('la leyenda del marcador solo existe en Tragos y no habla de fichas', () {
     expect(DqeTexts.scoreLegend(ConsequenceMode.puntos), isNull);
-    for (final m in [ConsequenceMode.retos, ConsequenceMode.sorbos]) {
+    for (final m in [ConsequenceMode.tragos]) {
       final l = DqeTexts.scoreLegend(m)!;
       expect(l, contains('+2'));
       expect(l, contains('−1'));
-      expect(l.toLowerCase(), isNot(contains('ficha')));
       expect(l.toLowerCase(), isNot(contains('punto')));
     }
   });
@@ -80,7 +71,6 @@ void main() {
       for (final s in _all(m)) {
         expect(s.runes.every((r) => r < 0x2190 || r == 0x00B7), isTrue, reason: s);
         expect(s.toLowerCase(), isNot(contains('beb')));
-        expect(s.toLowerCase(), isNot(contains('trago')));
       }
     }
   });

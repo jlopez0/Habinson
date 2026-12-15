@@ -7,13 +7,13 @@ import 'dart:math';
 ///   escribe un secreto (de 1 a [DeQuienEsGame.maxSecretLength] caracteres) pasando el móvil.
 /// - Después se leen en orden aleatorio, sin repetir. Para cada secreto el grupo señala a
 ///   alguien (o "sin mayoría"). Todos los jugadores son candidatos, también el autor.
-/// - Acierto: se revela el autor y paga [DeQuienEsGame.hitPenalty] ficha.
-/// - Fallo o sin mayoría: el autor NO se revela y suma [DeQuienEsGame.missBonus] fichas en
+/// - Acierto: se revela el autor y paga [DeQuienEsGame.hitPenalty] punto.
+/// - Fallo o sin mayoría: el autor NO se revela y suma [DeQuienEsGame.missBonus] puntos en
 ///   secreto. Lo que pagan los que votaron al señalado va por honor: la app no lo sabe.
 /// - El marcador solo se puede leer al terminar, y al terminar se borran los secretos.
 ///
 /// El estado es inmutable: cada acción devuelve un estado nuevo. El autor del secreto en
-/// curso y las fichas acumuladas son privados: la única forma pública de conocer un autor es
+/// curso y los puntos acumulados son privados: la única forma pública de conocer un autor es
 /// [DqeVerdict.revealedAuthorId], que solo se rellena en un acierto.
 enum DqePhase {
   /// Cada jugador escribe su secreto por turnos.
@@ -78,10 +78,10 @@ class DeQuienEsGame {
   static const maxPlayers = 10;
   static const maxSecretLength = 140;
 
-  /// Fichas que paga el autor cuando lo pillan.
+  /// Puntos que paga el autor cuando lo pillan.
   static const hitPenalty = 1;
 
-  /// Fichas que suma en secreto el autor cuando no lo pillan.
+  /// Puntos que suma en secreto el autor cuando no lo pillan.
   static const missBonus = 2;
 
   /// Empieza una partida. [topic] es el tema sorteado; `null` o en blanco = tema libre.
@@ -164,7 +164,7 @@ class DeQuienEsGame {
     return v;
   }
 
-  /// Fichas de cada jugador. Solo se puede leer al terminar: antes revelaría quién suma
+  /// Puntos de cada jugador. Solo se puede leer al terminar: antes revelaría quién suma
   /// los puntos secretos.
   Map<String, int> get finalScores {
     if (phase != DqePhase.finished) {
@@ -258,7 +258,7 @@ class DeQuienEsGame {
     verdict: identical(verdict, _keep) ? _verdict : verdict as DqeVerdict?,
   );
 
-  /// Sin secretos, autores ni fichas: es lo único que se imprime en logs y errores.
+  /// Sin secretos, autores ni puntos: es lo único que se imprime en logs y errores.
   @override
   String toString() => 'DeQuienEsGame(${phase.name})';
 }

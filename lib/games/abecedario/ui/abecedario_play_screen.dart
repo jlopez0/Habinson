@@ -100,7 +100,7 @@ class _AbecedarioPlayScreenState extends ConsumerState<AbecedarioPlayScreen> {
     });
   }
 
-  /// Anota acierto o fallo de la letra actual (solo registro: sin fichas ni consecuencia).
+  /// Anota acierto o fallo de la letra actual (solo registro: sin puntos ni consecuencia).
   /// Pulsar la misma marca otra vez la quita.
   void _mark(AbecedarioMark mark) {
     final adding = _review.markOf(_index) != mark;
@@ -713,7 +713,7 @@ class _LetterChipPainter extends CustomPainter {
 }
 
 /// Fin de la vuelta: recuento de aciertos y fallos y resumen para aprender (las falladas
-/// con su respuesta y el resultado de cada letra). Solo es un registro: sin fichas.
+/// con su respuesta y el resultado de cada letra). Solo es un registro: sin puntos.
 class _Finished extends StatelessWidget {
   const _Finished({required this.review, required this.onAgain});
 
