@@ -43,7 +43,7 @@ const List<GameModule> gameModules = [
     id: 'que-preferirias',
     title: '¿Qué preferirías?',
     subtitle: 'Dos opciones, ninguna buena',
-    color: AppColors.gameAzul,
+    color: AppColors.gameGranate,
     contentAsset: 'assets/content/es/que_preferirias.json',
     style: PromptCardStyle.choice,
     rule: 'A la de tres, todos eligen. Defended vuestra elección',

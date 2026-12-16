@@ -47,15 +47,15 @@ Widget _duo(
 /// Juegos con icono propio. [id] coincide con `GameModule.id`.
 enum GameIconKind {
   carrera('carrera', AppColors.gameMostaza),
-  infiltrado('infiltrado', AppColors.gameMorado),
+  infiltrado('infiltrado', AppColors.gameMostaza),
   trivia('trivia', AppColors.gameMostaza),
-  geografia('geografia', AppColors.gameVerde),
-  abecedario('abecedario', AppColors.gameGranate),
+  geografia('geografia', AppColors.gameGranate),
+  abecedario('abecedario', AppColors.gameAzul),
   quienEsMasProbable('quien-es-mas-probable', AppColors.gameAzul),
-  quePreferirias('que-preferirias', AppColors.gameAzul),
+  quePreferirias('que-preferirias', AppColors.gameGranate),
   yoNunca('yo-nunca', AppColors.gameGranate),
-  cifras('cifras', AppColors.gameMorado),
-  deQuienEs('de-quien-es', AppColors.gameVerde),
+  cifras('cifras', AppColors.gameAzul),
+  deQuienEs('de-quien-es', AppColors.gameAzul),
   copa('copa', AppColors.brass);
 
   const GameIconKind(this.id, this.color);

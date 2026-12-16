@@ -166,7 +166,7 @@ void main() {
     }
   });
 
-  test('los juegos del menu usan los cinco colores y vecinos distintos', () {
+  test('los juegos del menu usan los tres colores del esquema C y vecinos distintos', () {
     final mods = gameModules;
     for (final m in mods) {
       expect(_gameColors, contains(m.color), reason: m.id);
