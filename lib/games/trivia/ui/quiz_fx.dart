@@ -16,10 +16,10 @@ import '../../../core/audio/app_sound.dart';
 /// Tinta de los boletos (texto sobre papel).
 const Color quizInk = AppColors.background;
 
-/// Texto con Alfa Slab One (cifras y títulos de ceremonia).
+/// Texto con Fredoka (cifras y títulos de ceremonia).
 TextStyle quizDisplay(double size, {Color color = quizInk}) => TextStyle(
   fontFamily: AppFonts.display,
-  fontWeight: FontWeight.w400,
+  fontWeight: FontWeight.w700,
   fontSize: size,
   height: 1.1,
   color: color,
@@ -83,7 +83,7 @@ class QuizSetupHeader extends StatelessWidget {
               textScaler: scaler,
               style: const TextStyle(
                 fontFamily: AppFonts.display,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w700,
                 fontSize: 26,
                 height: 1.2,
                 color: AppColors.text,
@@ -473,7 +473,7 @@ class QuizOptionTile extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 /// Boleto de resultado: medallón (trofeo, medalla o bandera de meta), escala
-/// de la casa, puntuación en Alfa Slab One y una matriz [stub] (récord, fallos).
+/// de la casa, puntuación en Fredoka y una matriz [stub] (récord, fallos).
 /// En un pleno, el Jockey celebra encima.
 class QuizResultCard extends StatelessWidget {
   const QuizResultCard({

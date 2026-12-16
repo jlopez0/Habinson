@@ -115,6 +115,7 @@ class _DrinkPainter extends CustomPainter {
           text: '$v',
           style: TextStyle(
             fontFamily: AppFonts.display,
+            fontWeight: FontWeight.w700,
             fontSize: fs,
             height: 1,
             color: AppColors.paper,

@@ -204,6 +204,7 @@ class CifraRecuadro extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppFonts.display,
+              fontWeight: FontWeight.w700,
               fontSize: 24,
               height: 1.2,
               color: destacado ? AppColors.gold : AppColors.text,

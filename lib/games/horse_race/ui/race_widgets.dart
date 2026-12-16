@@ -146,6 +146,7 @@ class RaceStamp extends StatelessWidget {
           ).clamp(maxScaleFactor: 1.3),
           style: TextStyle(
             fontFamily: AppFonts.display,
+            fontWeight: FontWeight.w700,
             fontSize: 16,
             height: 1.1,
             letterSpacing: 1.5,

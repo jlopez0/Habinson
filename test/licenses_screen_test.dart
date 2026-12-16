@@ -39,7 +39,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Licencias'), findsOneWidget);
     expect(find.textContaining('Phosphor'), findsWidgets);
-    expect(find.text('Alfa Slab One (fuente)'), findsOneWidget);
+    expect(find.text('Fredoka (fuente)'), findsOneWidget);
     expect(find.text('Figtree (fuente)'), findsOneWidget);
     expect(find.text('confetti'), findsOneWidget);
     expect(find.text('1 licencia'), findsWidgets);

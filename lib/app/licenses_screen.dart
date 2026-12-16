@@ -134,6 +134,7 @@ class _Header extends StatelessWidget {
               version.isEmpty ? 'Habinson' : 'Habinson $version',
               style: const TextStyle(
                 fontFamily: AppFonts.display,
+                fontWeight: FontWeight.w700,
                 fontSize: 22,
                 color: AppColors.gold,
               ),
@@ -247,6 +248,7 @@ class PackageLicenseScreen extends StatelessWidget {
             package.name,
             style: const TextStyle(
               fontFamily: AppFonts.display,
+              fontWeight: FontWeight.w700,
               fontSize: 22,
               color: AppColors.gold,
               height: 1.2,

@@ -29,11 +29,12 @@ void main() {
     }
   });
 
-  test('titulos de AppBar: Alfa Slab One >= 20 px, centrados', () {
+  test('titulos de AppBar: Fredoka 700, 22 px, centrados', () {
     final t = buildAppTheme().appBarTheme;
     expect(t.centerTitle, isTrue);
     expect(t.titleTextStyle!.fontFamily, AppFonts.display);
-    expect(t.titleTextStyle!.fontSize, greaterThanOrEqualTo(kDisplayMinSize));
+    expect(t.titleTextStyle!.fontSize, kAppBarTitleSize);
+    expect(t.titleTextStyle!.fontWeight, FontWeight.w700);
   });
 
   test('escala de titulos limitada a 1.3', () {
@@ -62,9 +63,9 @@ void main() {
     }
   });
 
-  test('texto sobre el panel burdeos de la Copa (gold, paper) >= 4.5:1', () {
+  test('texto sobre el panel granate de la Copa (medalGold, paper) >= 4.5:1', () {
     expect(
-      contrast(AppColors.gold, AppColors.burgundy),
+      contrast(AppColors.medalGold, AppColors.burgundy),
       greaterThanOrEqualTo(4.5),
     );
     expect(

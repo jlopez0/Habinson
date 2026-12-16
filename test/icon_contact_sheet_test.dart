@@ -16,7 +16,7 @@ void main() {
       'PhosphorDuotone': 'assets/fonts/Phosphor-Duotone.ttf',
       'PhosphorFill': 'assets/fonts/Phosphor-Fill.ttf',
       'Figtree': 'assets/fonts/Figtree[wght].ttf',
-      'AlfaSlabOne': 'assets/fonts/AlfaSlabOne-Regular.ttf',
+      'Fredoka': 'assets/fonts/Fredoka[wdth,wght].ttf',
     }.entries) {
       final loader = FontLoader(f.key)
         ..addFont(

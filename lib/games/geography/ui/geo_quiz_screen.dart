@@ -365,7 +365,7 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// Contador de racha: llama + cifra en Alfa Slab One. Late al sumar un acierto.
+/// Contador de racha: llama + cifra en Fredoka. Late al sumar un acierto.
 class _Streak extends StatelessWidget {
   const _Streak({required this.streak});
 

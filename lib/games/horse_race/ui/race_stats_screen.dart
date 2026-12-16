@@ -153,6 +153,7 @@ class RaceStatsScreen extends ConsumerWidget {
                                         textAlign: TextAlign.center,
                                         style: const TextStyle(
                                           fontFamily: AppFonts.display,
+                                          fontWeight: FontWeight.w700,
                                           fontSize: 18,
                                           color: AppColors.textMuted,
                                         ),

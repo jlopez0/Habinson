@@ -55,6 +55,7 @@ class HomeScreen extends ConsumerWidget {
                                 kAppName,
                                 style: TextStyle(
                                   fontFamily: AppFonts.display,
+                                  fontWeight: FontWeight.w700,
                                   fontSize: 34,
                                   height: 1.1,
                                   color: AppColors.gold,
@@ -305,6 +306,7 @@ class _MesaTile extends StatelessWidget {
                         MesaTexts.entradaTitulo,
                         style: TextStyle(
                           fontFamily: AppFonts.display,
+                          fontWeight: FontWeight.w700,
                           fontSize: 20,
                           height: 1.15,
                           color: AppColors.text,
@@ -379,6 +381,7 @@ class _GameTile extends StatelessWidget {
                       game.title,
                       style: const TextStyle(
                         fontFamily: AppFonts.display,
+                        fontWeight: FontWeight.w700,
                         fontSize: 20,
                         height: 1.15,
                         color: AppColors.text,
@@ -399,6 +402,7 @@ class _GameTile extends StatelessWidget {
                   textScaler: TextScaler.noScaling,
                   style: TextStyle(
                     fontFamily: AppFonts.display,
+                    fontWeight: FontWeight.w700,
                     fontSize: 24,
                     color: AppColors.brassText,
                   ),

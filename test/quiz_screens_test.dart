@@ -521,7 +521,7 @@ void main() {
       });
     }
 
-    testWidgets('la letra de la opción mide 20 px o más en Alfa Slab One', (
+    testWidgets('la letra de la opción mide 20 px o más en la fuente display', (
       tester,
     ) async {
       await pumpScreen(

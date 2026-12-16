@@ -357,7 +357,7 @@ class _SectionHeader extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppFonts.display,
               fontSize: 22,
-              fontWeight: FontWeight.w400,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),

@@ -71,6 +71,7 @@ class ConsequenceModeSelector extends ConsumerWidget {
             'Qué hay en juego',
             style: TextStyle(
               fontFamily: AppFonts.display,
+              fontWeight: FontWeight.w700,
               fontSize: 20,
               height: 1.2,
             ),

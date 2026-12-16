@@ -551,7 +551,7 @@ class _Abecedario extends StatelessWidget {
                           textScaler: TextScaler.noScaling,
                           style: TextStyle(
                             fontFamily: AppFonts.display,
-                            fontWeight: FontWeight.w400,
+                            fontWeight: FontWeight.w700,
                             fontSize: ring * 0.42,
                             color: AppColors.gold,
                             height: 1,
@@ -609,7 +609,7 @@ enum LetterChipState { pending, done, current }
 
 /// Ficha de letra dibujada con la paleta de la casa: pendiente (fieltro con aro
 /// apagado), hecha (burdeos con aro de papel) y actual (oro con brillo).
-/// La letra va en Alfa Slab One y no escala con el texto del sistema.
+/// La letra va en Fredoka y no escala con el texto del sistema.
 class LetterChip extends StatelessWidget {
   const LetterChip(
     this.letter, {
@@ -695,7 +695,7 @@ class _LetterChipPainter extends CustomPainter {
         text: letter,
         style: TextStyle(
           fontFamily: AppFonts.display,
-          fontWeight: FontWeight.w400,
+          fontWeight: FontWeight.w700,
           fontSize: r * 0.92,
           height: 1,
           color: ink,
@@ -760,7 +760,7 @@ class _Finished extends StatelessWidget {
                   ).clamp(maxScaleFactor: 1.5),
                   style: const TextStyle(
                     fontFamily: AppFonts.display,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w700,
                     fontSize: 28,
                     height: 1.2,
                   ),
@@ -867,6 +867,7 @@ class _SectionTitle extends StatelessWidget {
       text,
       style: const TextStyle(
         fontFamily: AppFonts.display,
+        fontWeight: FontWeight.w700,
         fontSize: 20,
         height: 1.2,
         color: AppColors.gold,
@@ -910,6 +911,7 @@ class _Stat extends StatelessWidget {
                 '$value',
                 style: TextStyle(
                   fontFamily: AppFonts.display,
+                  fontWeight: FontWeight.w700,
                   fontSize: 34,
                   height: 1.1,
                   color: color,

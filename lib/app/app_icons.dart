@@ -122,7 +122,7 @@ class GameIcon extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 /// Medalla de puesto (1 oro, 2 plata, 3 bronce; otros, bronce) con el número
-/// en Alfa Slab One. El número no escala con el texto del sistema: es parte
+/// en Fredoka. El número no escala con el texto del sistema: es parte
 /// del dibujo.
 class MedalIcon extends StatelessWidget {
   const MedalIcon(this.place, {super.key, this.size = 32});
@@ -155,6 +155,7 @@ class MedalIcon extends StatelessWidget {
                 textScaler: TextScaler.noScaling,
                 style: TextStyle(
                   fontFamily: AppFonts.display,
+                  fontWeight: FontWeight.w700,
                   fontSize: size * 0.32,
                   height: 1,
                   color: _kInk,
@@ -338,8 +339,8 @@ enum AppIcon {
 // Ficha de apuesta
 // ---------------------------------------------------------------------------
 
-/// Ficha de apuesta dibujada: disco, aro de latón punteado y valor en Alfa
-/// Slab One.
+/// Ficha de apuesta dibujada: disco, aro de latón punteado y valor en
+/// Fredoka.
 class ChipToken extends StatelessWidget {
   const ChipToken(this.value, {super.key, this.size = 40, this.color});
 
@@ -417,6 +418,7 @@ class _ChipPainter extends CustomPainter {
           text: '$value',
           style: TextStyle(
             fontFamily: AppFonts.display,
+            fontWeight: FontWeight.w700,
             fontSize: fs,
             height: 1,
             color: AppColors.paper,

@@ -55,7 +55,7 @@ class SetupHero extends StatelessWidget {
             textScaler: scaler,
             style: const TextStyle(
               fontFamily: AppFonts.display,
-              fontWeight: FontWeight.w400,
+              fontWeight: FontWeight.w700,
               fontSize: 26,
               height: 1.2,
               color: AppColors.text,
