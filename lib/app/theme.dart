@@ -38,6 +38,14 @@ abstract final class AppColors {
   static const gameVerde = Color(0xFF1F7A4F);
   static const gameMostaza = Color(0xFFD9A21B);
   static const gameMorado = Color(0xFF6A4C93);
+
+  // Versiones claras de los colores de juego para texto, iconos y bordes finos
+  // sobre las superficies oscuras (>= 4.5:1 sobre background, surface, surfaceHigh
+  // y outline). El mostaza ya cumple por si solo.
+  static const gameGranateClaro = Color(0xFFE4939F);
+  static const gameAzulClaro = Color(0xFF8FA9E7);
+  static const gameVerdeClaro = Color(0xFF31C17D);
+  static const gameMoradoClaro = Color(0xFFB5A2CF);
 }
 
 /// Color de texto o icono sobre un relleno de [AppColors] de juego: blanco,
@@ -45,18 +53,15 @@ abstract final class AppColors {
 Color onGameColor(Color game) =>
     game.computeLuminance() > 0.3 ? AppColors.onGold : const Color(0xFFFFFFFF);
 
-/// Version aclarada de un color de juego para TEXTO, iconos y bordes finos
-/// sobre las superficies oscuras (>= 4.5:1 sobre `surfaceHigh`). Los
-/// primarios oscuros como relleno no llegan a ese contraste.
+/// Version clara de un color de juego para TEXTO, iconos y bordes finos sobre
+/// las superficies oscuras (>= 4.5:1). Los primarios oscuros como relleno no
+/// llegan a ese contraste.
 Color gameAccent(Color game) {
-  final hsl = HSLColor.fromColor(game);
-  var l = hsl.lightness;
-  var c = game;
-  while (c.computeLuminance() < 0.19 && l < 0.95) {
-    l += 0.02;
-    c = hsl.withLightness(l).toColor();
-  }
-  return c;
+  if (game == AppColors.gameGranate) return AppColors.gameGranateClaro;
+  if (game == AppColors.gameAzul) return AppColors.gameAzulClaro;
+  if (game == AppColors.gameVerde) return AppColors.gameVerdeClaro;
+  if (game == AppColors.gameMorado) return AppColors.gameMoradoClaro;
+  return game;
 }
 
 /// Familias tipográficas empaquetadas en `assets/fonts/`.

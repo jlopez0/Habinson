@@ -12,7 +12,8 @@ import '../domain/geo_map.dart';
 import '../domain/quiz.dart';
 import '../geo_data.dart';
 
-const geoColor = Color(0xFF3CC9C0);
+const geoColor = AppColors.gameVerde;
+const geoAccent = AppColors.gameVerdeClaro;
 
 /// Bandera con su proporción real, centrada en un marco 4:3 para que el diseño no salte.
 class FlagView extends StatelessWidget {
@@ -34,6 +35,10 @@ class FlagView extends StatelessWidget {
         child: Container(
           width: flagWidth,
           height: flagWidth / ratio,
+          foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(color: AppColors.outline),
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(radius),
             boxShadow: const [
@@ -56,7 +61,7 @@ class FlagView extends StatelessWidget {
 
 /// Silueta de un país, centrada y escalada para caber en el espacio disponible.
 class SilhouetteView extends ConsumerWidget {
-  const SilhouetteView(this.iso, {super.key, this.color = geoColor});
+  const SilhouetteView(this.iso, {super.key, this.color = geoAccent});
 
   final String iso;
   final Color color;
@@ -105,7 +110,7 @@ class _SilhouettePainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [color, Color.lerp(color, const Color(0xFF0B1611), 0.35)!],
+          colors: [color, Color.lerp(color, AppColors.background, 0.35)!],
         ).createShader(box),
     );
     canvas.restore();
@@ -126,7 +131,7 @@ class RegionMapView extends StatelessWidget {
     super.key,
     required this.map,
     required this.highlightId,
-    this.color = geoColor,
+    this.color = geoAccent,
   });
 
   final GeoMap map;

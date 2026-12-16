@@ -96,11 +96,11 @@ class GeoResultScreen extends ConsumerWidget {
               child: FilledButton.icon(
                 style: FilledButton.styleFrom(
                   backgroundColor: geoColor,
-                  foregroundColor: const Color(0xFF042320),
+                  foregroundColor: onGameColor(geoColor),
                 ),
                 onPressed: () =>
                     context.pushReplacement('/game/geografia/play'),
-                icon: AppIcon.replay.widget(color: const Color(0xFF042320)),
+                icon: AppIcon.replay.widget(color: onGameColor(geoColor)),
                 label: const Text('Otra vuelta'),
               ),
             ),
@@ -166,7 +166,7 @@ class _MistakeTile extends StatelessWidget {
                       Text(
                         subtitle,
                         style: const TextStyle(
-                          color: geoColor,
+                          color: geoAccent,
                           fontWeight: FontWeight.w700,
                         ),
                       ),

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habinson/app/theme.dart';
 import 'package:habinson/games/infiltrado/ui/infiltrado_widgets.dart';
+import 'package:habinson/games/registry.dart';
 import 'package:habinson/games/prompt_deck/game_colors.dart';
 
 double _lum(Color c) {
@@ -101,16 +102,7 @@ void main() {
   });
 
   test('colores de juego con onPaper sobre papel >= 4.5:1', () {
-    for (final c in const [
-      Color(0xFF3FA796),
-      Color(0xFFB57BEE),
-      Color(0xFFE5575C),
-      Color(0xFFE8B84A),
-      Color(0xFF8E6BE0),
-      Color(0xFF4C8DFF),
-      Color(0xFF3CC9C0),
-      Color(0xFFF2994A),
-    ]) {
+    for (final c in _gameColors) {
       expect(
         contrast(GameColors.onPaper(c), AppColors.paper),
         greaterThanOrEqualTo(4.5),
@@ -118,4 +110,77 @@ void main() {
       );
     }
   });
+
+  test('tokens de texto y estado sobre las superficies >= 4.5:1', () {
+    for (final bg in [
+      AppColors.background,
+      AppColors.surface,
+      AppColors.surfaceHigh,
+    ]) {
+      for (final fg in [
+        AppColors.text,
+        AppColors.textMuted,
+        AppColors.gold,
+        AppColors.brassText,
+        AppColors.success,
+        AppColors.danger,
+      ]) {
+        expect(contrast(fg, bg), greaterThanOrEqualTo(4.5), reason: '$fg/$bg');
+      }
+    }
+  });
+
+  test('texto del boton relleno (onGold) sobre gold >= 4.5:1', () {
+    expect(
+      contrast(AppColors.onGold, AppColors.gold),
+      greaterThanOrEqualTo(4.5),
+    );
+  });
+
+  test('texto e icono sobre cada color de juego (onGameColor) >= 4.5:1', () {
+    for (final c in _gameColors) {
+      expect(
+        contrast(onGameColor(c), c),
+        greaterThanOrEqualTo(4.5),
+        reason: '$c',
+      );
+    }
+    expect(onGameColor(AppColors.gameMostaza), AppColors.onGold);
+    expect(onGameColor(AppColors.gameAzul), const Color(0xFFFFFFFF));
+  });
+
+  test('color de juego aclarado (gameAccent) legible sobre las superficies', () {
+    for (final c in _gameColors) {
+      for (final bg in [
+        AppColors.background,
+        AppColors.surface,
+        AppColors.surfaceHigh,
+        AppColors.outline,
+      ]) {
+        expect(
+          contrast(gameAccent(c), bg),
+          greaterThanOrEqualTo(4.5),
+          reason: '$c/$bg',
+        );
+      }
+    }
+  });
+
+  test('los juegos del menu usan los cinco colores y vecinos distintos', () {
+    final mods = gameModules;
+    for (final m in mods) {
+      expect(_gameColors, contains(m.color), reason: m.id);
+    }
+    for (var i = 1; i < mods.length; i++) {
+      expect(mods[i].color, isNot(mods[i - 1].color), reason: mods[i].id);
+    }
+  });
 }
+
+const _gameColors = [
+  AppColors.gameGranate,
+  AppColors.gameAzul,
+  AppColors.gameVerde,
+  AppColors.gameMostaza,
+  AppColors.gameMorado,
+];

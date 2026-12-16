@@ -11,6 +11,7 @@ import 'ui/infiltrado_result_screen.dart';
 import 'ui/infiltrado_reveal_screen.dart';
 import 'ui/infiltrado_setup_screen.dart';
 import 'ui/infiltrado_vote_screen.dart';
+import '../../app/theme.dart';
 
 /// El Infiltrado: todos conocen la palabra menos uno. Se juega pasando el móvil.
 class InfiltradoModule extends GameModule {
@@ -23,7 +24,7 @@ class InfiltradoModule extends GameModule {
   @override
   String get subtitle => 'Todos saben la palabra. Uno, no';
   @override
-  Color get color => const Color(0xFF8E6BE0);
+  Color get color => AppColors.gameMorado;
 
   @override
   bool get scoresCup => true;

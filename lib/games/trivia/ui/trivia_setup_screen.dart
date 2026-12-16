@@ -141,7 +141,7 @@ class TriviaSetupScreen extends ConsumerWidget {
                 FilledButton(
                   style: FilledButton.styleFrom(
                     backgroundColor: triviaColor,
-                    foregroundColor: Colors.black,
+                    foregroundColor: onGameColor(triviaColor),
                     minimumSize: const Size.fromHeight(56),
                   ),
                   onPressed: questions == 0

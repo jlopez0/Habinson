@@ -6,6 +6,7 @@ import 'ui/race_result_screen.dart';
 import 'ui/race_screen.dart';
 import 'ui/race_setup_screen.dart';
 import 'ui/race_stats_screen.dart';
+import '../../app/theme.dart';
 
 class HorseRaceModule extends GameModule {
   const HorseRaceModule();
@@ -17,7 +18,7 @@ class HorseRaceModule extends GameModule {
   @override
   String get subtitle => 'Elige palo, apuesta y que corra tu caballo';
   @override
-  Color get color => const Color(0xFFE8B84A);
+  Color get color => AppColors.gameMostaza;
 
   @override
   bool get scoresCup => true;

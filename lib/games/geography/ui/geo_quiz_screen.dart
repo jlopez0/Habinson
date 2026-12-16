@@ -283,7 +283,7 @@ class _GeoQuizScreenState extends ConsumerState<GeoQuizScreen> {
                         child: FilledButton(
                           style: FilledButton.styleFrom(
                             backgroundColor: geoColor,
-                            foregroundColor: const Color(0xFF042320),
+                            foregroundColor: onGameColor(geoColor),
                           ),
                           onPressed: _next,
                           child: Text(
@@ -538,7 +538,7 @@ class _RevealAnswer extends StatelessWidget {
         child: FilledButton.icon(
           style: FilledButton.styleFrom(
             backgroundColor: geoColor,
-            foregroundColor: const Color(0xFF042320),
+            foregroundColor: onGameColor(geoColor),
             textStyle: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
@@ -548,7 +548,7 @@ class _RevealAnswer extends StatelessWidget {
             ),
           ),
           onPressed: onReveal,
-          icon: AppIcon.visibility.widget(color: Colors.black),
+          icon: AppIcon.visibility.widget(color: onGameColor(geoColor)),
           label: const Text('Ver respuesta'),
         ),
       );
@@ -563,7 +563,7 @@ class _RevealAnswer extends StatelessWidget {
           decoration: BoxDecoration(
             color: geoColor.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: geoColor, width: 2),
+            border: Border.all(color: geoAccent, width: 2),
           ),
           child: FittedBox(
             fit: BoxFit.scaleDown,
@@ -705,7 +705,7 @@ class _TypedAnswer extends StatelessWidget {
             hintText: 'Escribe tu respuesta',
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: geoColor, width: 2),
+              borderSide: const BorderSide(color: geoAccent, width: 2),
             ),
           ),
         ),
@@ -724,7 +724,7 @@ class _TypedAnswer extends StatelessWidget {
               child: FilledButton(
                 style: FilledButton.styleFrom(
                   backgroundColor: geoColor,
-                  foregroundColor: const Color(0xFF042320),
+                  foregroundColor: onGameColor(geoColor),
                 ),
                 onPressed: onSubmit,
                 child: const Text('Comprobar'),

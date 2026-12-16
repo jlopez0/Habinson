@@ -168,11 +168,9 @@ class _Entrance extends StatelessWidget {
   }
 }
 
-/// Tarjeta de fieltro con filete de latón.
-ShapeBorder _brassShape([double radius = 20]) => RoundedRectangleBorder(
-  borderRadius: BorderRadius.circular(radius),
-  side: BorderSide(color: AppColors.brass.withValues(alpha: 0.75)),
-);
+/// Tarjeta de las pantallas de inicio: radio 22 y sin borde (D36).
+ShapeBorder _brassShape([double radius = 22]) =>
+    RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
 
 /// Aire entre el texto de la cuadra y sus avatares.
 const double _avatarGap = 8;
@@ -289,9 +287,6 @@ class _MesaTile extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColors.gold.withValues(alpha: 0.12),
-                    border: Border.all(
-                      color: AppColors.brass.withValues(alpha: 0.8),
-                    ),
                   ),
                   child: ExcludeSemantics(
                     child: AppIcon.deviceMobile.widget(size: 30),
@@ -331,8 +326,8 @@ class _MesaTile extends StatelessWidget {
   }
 }
 
-/// Cartel de un juego: fieltro, filete de latón, franja y medallón con el
-/// color del juego, y el número de carrera a la derecha.
+/// Cartel de un juego: tarjeta rellena con el color del juego, icono y texto
+/// en el color de contraste, y el número de carrera en una píldora oscura.
 class _GameTile extends StatelessWidget {
   const _GameTile(this.game, {required this.number});
 
@@ -341,9 +336,10 @@ class _GameTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fg = onGameColor(game.color);
     return Material(
-      color: AppColors.surface,
-      shape: _brassShape(22),
+      color: game.color,
+      shape: _brassShape(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
@@ -353,9 +349,6 @@ class _GameTile extends StatelessWidget {
         },
         child: Container(
           constraints: const BoxConstraints(minHeight: 88),
-          decoration: BoxDecoration(
-            border: Border(left: BorderSide(color: game.color, width: 6)),
-          ),
           padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
           child: Row(
             children: [
@@ -363,14 +356,13 @@ class _GameTile extends StatelessWidget {
                 width: 56,
                 height: 56,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  color: game.color.withValues(alpha: 0.16),
-                  border: Border.all(
-                    color: AppColors.brass.withValues(alpha: 0.8),
-                  ),
+                  color: Color(0x33000000),
                 ),
-                child: ExcludeSemantics(child: game.icon(34)),
+                child: ExcludeSemantics(
+                  child: GameIcon(game.id, size: 34, mono: fg),
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -379,32 +371,41 @@ class _GameTile extends StatelessWidget {
                   children: [
                     Text(
                       game.title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppFonts.display,
                         fontWeight: FontWeight.w700,
                         fontSize: 20,
                         height: 1.15,
-                        color: AppColors.text,
+                        color: fg,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      game.subtitle,
-                      style: const TextStyle(color: AppColors.textMuted),
-                    ),
+                    Text(game.subtitle, style: TextStyle(color: fg)),
                   ],
                 ),
               ),
               const SizedBox(width: 10),
               ExcludeSemantics(
-                child: Text(
-                  '$number',
-                  textScaler: TextScaler.noScaling,
-                  style: TextStyle(
-                    fontFamily: AppFonts.display,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 24,
-                    color: AppColors.brassText,
+                child: Container(
+                  constraints: const BoxConstraints(minWidth: 36),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  alignment: Alignment.center,
+                  decoration: const ShapeDecoration(
+                    shape: StadiumBorder(),
+                    color: Color(0x33000000),
+                  ),
+                  child: Text(
+                    '$number',
+                    textScaler: TextScaler.noScaling,
+                    style: TextStyle(
+                      fontFamily: AppFonts.display,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 22,
+                      color: fg,
+                    ),
                   ),
                 ),
               ),

@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 
 import '../core/consequences/consequences.dart';
 import 'cifras/cifras_module.dart';
@@ -10,6 +9,7 @@ import 'infiltrado/infiltrado_module.dart';
 import 'prompt_deck/prompt_deck_module.dart';
 import 'abecedario/abecedario_module.dart';
 import 'trivia/trivia_module.dart';
+import '../app/theme.dart';
 
 /// Juegos disponibles, en el orden en que aparecen en el menú: la Carrera siempre
 /// la primera, luego los de previa (sin preparación) y después los que piden más puesta en marcha.
@@ -19,7 +19,7 @@ const List<GameModule> gameModules = [
     id: 'quien-es-mas-probable',
     title: '¿Quién es más probable?',
     subtitle: 'Señalad sin piedad',
-    color: Color(0xFF3FA796),
+    color: AppColors.gameAzul,
     contentAsset: 'assets/content/es/quien_es_mas_probable.json',
     style: PromptCardStyle.question,
     rule: 'A la de tres, todos señalan. Al más señalado le toca lo que diga la carta',
@@ -29,7 +29,7 @@ const List<GameModule> gameModules = [
     id: 'yo-nunca',
     title: 'Yo nunca',
     subtitle: 'Aquí se confiesa todo',
-    color: Color(0xFFE5575C),
+    color: AppColors.gameGranate,
     contentAsset: 'assets/content/es/yo_nunca.json',
     style: PromptCardStyle.statement,
     prefix: 'Yo nunca',
@@ -43,7 +43,7 @@ const List<GameModule> gameModules = [
     id: 'que-preferirias',
     title: '¿Qué preferirías?',
     subtitle: 'Dos opciones, ninguna buena',
-    color: Color(0xFFB57BEE),
+    color: AppColors.gameAzul,
     contentAsset: 'assets/content/es/que_preferirias.json',
     style: PromptCardStyle.choice,
     rule: 'A la de tres, todos eligen. Defended vuestra elección',

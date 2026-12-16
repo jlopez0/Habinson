@@ -45,7 +45,7 @@ class GeoSetupScreen extends ConsumerWidget {
                 : Colors.transparent,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? geoColor : AppColors.text,
+            (s) => s.contains(WidgetState.selected) ? geoAccent : AppColors.text,
           ),
           side: const WidgetStatePropertyAll(
             BorderSide(color: AppColors.outline),
@@ -72,7 +72,7 @@ class GeoSetupScreen extends ConsumerWidget {
                 const QuizSetupHeader(
                   gameId: 'geografia',
                   title: 'Geografía',
-                  color: geoColor,
+                  color: geoAccent,
                   hook: 'Banderas, capitales y mapas. La casa no regala atlas.',
                 ),
                 QuizSection(
@@ -192,7 +192,7 @@ class GeoSetupScreen extends ConsumerWidget {
                 child: FilledButton(
                   style: FilledButton.styleFrom(
                     backgroundColor: geoColor,
-                    foregroundColor: const Color(0xFF042320),
+                    foregroundColor: onGameColor(geoColor),
                   ),
                   onPressed: questions == 0
                       ? null
@@ -263,7 +263,7 @@ class _Tile extends StatelessWidget {
                 : AppColors.background.withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: selected ? geoColor : AppColors.outline,
+              color: selected ? geoAccent : AppColors.outline,
               width: selected ? 2 : 1,
             ),
           ),
@@ -307,7 +307,7 @@ class _DifficultyPicker extends StatelessWidget {
           child: wide
               ? Row(
                   children: [
-                    m.$2.widget(color: geoColor),
+                    m.$2.widget(color: geoAccent),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -372,7 +372,7 @@ class _Difficulty extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        icon.widget(color: geoColor),
+        icon.widget(color: geoAccent),
         const SizedBox(height: 6),
         FittedBox(
           fit: BoxFit.scaleDown,

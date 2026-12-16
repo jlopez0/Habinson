@@ -245,7 +245,7 @@ class _DeQuienEsSetupScreenState extends ConsumerState<DeQuienEsSetupScreen> {
               const _SectionTitle('Nivel de los temas'),
               LevelChips(
                 levels: setup.levels,
-                color: deQuienEsColor,
+                color: deQuienEsAccent,
                 onToggle: (l) => _toggleLevel(l, topics),
               ),
             ],

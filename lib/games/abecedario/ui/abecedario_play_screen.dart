@@ -277,7 +277,7 @@ class _AbecedarioPlayScreenState extends ConsumerState<AbecedarioPlayScreen> {
                     child: Text(
                       _entry.clue.toUpperCase(),
                       style: const TextStyle(
-                        color: abecedarioColor,
+                        color: abecedarioAccent,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.4,
                         fontSize: 22,
@@ -352,7 +352,7 @@ class _AbecedarioPlayScreenState extends ConsumerState<AbecedarioPlayScreen> {
                   borderRadius: BorderRadius.circular(6),
                   child: LinearProgressIndicator(
                     value: 1 - progress,
-                    color: abecedarioColor,
+                    color: abecedarioAccent,
                     backgroundColor: AppColors.surfaceHigh,
                   ),
                 )
@@ -387,7 +387,7 @@ class _AbecedarioPlayScreenState extends ConsumerState<AbecedarioPlayScreen> {
                       child: FilledButton(
                         style: FilledButton.styleFrom(
                           backgroundColor: abecedarioColor,
-                          foregroundColor: Colors.black,
+                          foregroundColor: onGameColor(abecedarioColor),
                           minimumSize: const Size.fromHeight(56),
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                         ),
@@ -410,8 +410,8 @@ class _AbecedarioPlayScreenState extends ConsumerState<AbecedarioPlayScreen> {
                 )
               : OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: abecedarioColor,
-                    side: const BorderSide(color: abecedarioColor),
+                    foregroundColor: abecedarioAccent,
+                    side: const BorderSide(color: abecedarioAccent),
                   ),
                   onPressed: _reveal,
                   child: const Text(
@@ -462,7 +462,7 @@ class _MarkButton extends StatelessWidget {
           ),
           icon: icon.widget(
             size: 28,
-            color: selected ? const Color(0xFF0B1611) : color,
+            color: selected ? AppColors.background : color,
           ),
         ),
       ),
@@ -538,7 +538,7 @@ class _Abecedario extends StatelessWidget {
                         value: 1 - progress.clamp(0.0, 1.0),
                         strokeWidth: 8,
                         strokeCap: StrokeCap.round,
-                        color: danger ? AppColors.danger : abecedarioColor,
+                        color: danger ? AppColors.danger : abecedarioAccent,
                         backgroundColor: AppColors.surfaceHigh,
                       ),
                     ),
@@ -656,7 +656,7 @@ class _LetterChipPainter extends CustomPainter {
       LetterChipState.current => (
         AppColors.gold,
         AppColors.brass,
-        const Color(0xFF241A00),
+        AppColors.onGold,
       ),
     };
 
@@ -842,7 +842,7 @@ class _Finished extends StatelessWidget {
               child: FilledButton(
                 style: FilledButton.styleFrom(
                   backgroundColor: abecedarioColor,
-                  foregroundColor: Colors.black,
+                  foregroundColor: onGameColor(abecedarioColor),
                 ),
                 onPressed: onAgain,
                 child: const Text('Otra vuelta'),
@@ -968,7 +968,7 @@ class _MissedCard extends StatelessWidget {
                   Text(
                     entry.clue.toUpperCase(),
                     style: const TextStyle(
-                      color: abecedarioColor,
+                      color: abecedarioAccent,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 1,
                       fontSize: 12,

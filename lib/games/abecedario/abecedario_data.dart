@@ -5,8 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/storage.dart';
+import '../../app/theme.dart';
 
-const abecedarioColor = Color(0xFF4C8DFF);
+const abecedarioColor = AppColors.gameGranate;
+const abecedarioAccent = AppColors.gameGranateClaro;
 const abecedarioAsset = 'assets/content/es/abecedario.json';
 
 /// Las 27 letras del abecedario, en orden.

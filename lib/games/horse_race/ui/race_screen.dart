@@ -246,7 +246,7 @@ class _RaceScreenState extends ConsumerState<RaceScreen> {
             gradient: RadialGradient(
               center: Alignment(0, -0.6),
               radius: 1.4,
-              colors: [Color(0xFF1A3324), AppColors.background],
+              colors: [AppColors.surface, AppColors.background],
             ),
           ),
           child: SafeArea(

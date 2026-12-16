@@ -525,7 +525,7 @@ class _PromptCard extends StatelessWidget {
                         a: prompt['a'],
                         b: prompt['b'],
                         accent: accent,
-                        accentB: GameColors.onPaper(const Color(0xFF4FA3F7)),
+                        accentB: GameColors.onPaper(AppColors.gameAzul),
                       ),
                       PromptCardStyle.question => _Statement(
                         prefix: kQuestionPrefix,
