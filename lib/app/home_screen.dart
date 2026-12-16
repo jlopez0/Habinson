@@ -169,7 +169,7 @@ class _Entrance extends StatelessWidget {
 }
 
 /// Tarjeta de las pantallas de inicio: radio 22 y sin borde (D36).
-ShapeBorder _brassShape([double radius = 22]) =>
+ShapeBorder _cardShape([double radius = 22]) =>
     RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
 
 /// Aire entre el texto de la cuadra y sus avatares.
@@ -186,7 +186,7 @@ class _StableCard extends StatelessWidget {
     final empty = players.isEmpty;
     return Material(
       color: AppColors.surface,
-      shape: _brassShape(),
+      shape: _cardShape(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
@@ -266,7 +266,7 @@ class _MesaTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.surface,
-      shape: _brassShape(22),
+      shape: _cardShape(22),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
@@ -339,7 +339,7 @@ class _GameTile extends StatelessWidget {
     final fg = onGameColor(game.color);
     return Material(
       color: game.color,
-      shape: _brassShape(),
+      shape: _cardShape(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
