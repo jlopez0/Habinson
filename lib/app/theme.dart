@@ -175,9 +175,34 @@ ThemeData buildAppTheme() {
     ),
     chipTheme: base.chipTheme.copyWith(
       backgroundColor: AppColors.surface,
-      selectedColor: AppColors.gold.withValues(alpha: 0.22),
-      side: const BorderSide(color: AppColors.outline),
+      selectedColor: AppColors.surfaceHigh,
+      checkmarkColor: AppColors.gold,
+      side: WidgetStateBorderSide.resolveWith(
+        (states) => BorderSide(
+          color: states.contains(WidgetState.selected)
+              ? AppColors.gold
+              : AppColors.outline,
+          width: states.contains(WidgetState.selected) ? 1.5 : 1,
+        ),
+      ),
       shape: const StadiumBorder(),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.gold
+              : Colors.transparent,
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.onGold
+              : AppColors.text,
+        ),
+        side: const WidgetStatePropertyAll(
+          BorderSide(color: AppColors.outline),
+        ),
+      ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
