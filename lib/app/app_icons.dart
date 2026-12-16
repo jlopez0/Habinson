@@ -290,6 +290,7 @@ enum AppIcon {
   brain(_D.brain, _kOrange),
   globe(_D.globeHemisphereWest, _kTeal),
   medal(_D.medal, AppColors.gold),
+  users(_D.usersThree, AppColors.gold),
   smiley(_D.smiley, AppColors.success),
   pepper(_D.pepper, _kOrange),
   shareNetwork(_D.shareNetwork, AppColors.gold),
@@ -745,6 +746,10 @@ abstract final class _D {
   static const fastForward = _Duo(
     IconData(0xe6a7, fontFamily: 'PhosphorDuotone'),
     IconData(0xe6a6, fontFamily: 'PhosphorDuotone'),
+  );
+  static const usersThree = _Duo(
+    IconData(0xe68f, fontFamily: 'PhosphorDuotone'),
+    IconData(0xe68e, fontFamily: 'PhosphorDuotone'),
   );
   static const plus = _Duo(IconData(0xe3d5, fontFamily: 'PhosphorDuotone'));
   static const minus = _Duo(IconData(0xe32b, fontFamily: 'PhosphorDuotone'));

@@ -221,10 +221,9 @@ class _StableCard extends StatelessWidget {
                 }
                 return Row(
                   children: [
-                    if (empty)
-                      const Jockey(size: 40)
-                    else
-                      AppIcon.horse.widget(size: 30),
+                    // Un grupo de personas, no otro caballo: la cabecera ya
+                    // lleva el Jockey y dos tan juntos chocaban.
+                    AppIcon.users.widget(size: 30),
                     const SizedBox(width: 12),
                     Expanded(
                       child: empty

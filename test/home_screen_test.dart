@@ -8,7 +8,7 @@ import 'package:habinson/games/registry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('menú: lema, cuadra vacía con Jockey y un cartel por juego', (tester) async {
+  testWidgets('menú: lema, cuadra vacía y un cartel por juego', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
@@ -24,7 +24,7 @@ void main() {
 
     expect(find.text('Se abre la noche'), findsOneWidget);
     expect(find.text('Forma la cuadra'), findsOneWidget);
-    expect(find.byType(Jockey), findsNWidgets(2)); // cabecera + cuadra vacía
+    expect(find.byType(Jockey), findsOneWidget); // solo la cabecera, la cuadra no repite caballo
     for (final g in gameModules) {
       expect(find.text(g.title), findsOneWidget, reason: g.id);
     }

@@ -41,12 +41,14 @@ class TriviaSetupScreen extends ConsumerWidget {
         style: ButtonStyle(
           backgroundColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.selected)
-                ? triviaColor.withValues(alpha: 0.22)
+                ? triviaColor
                 : Colors.transparent,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
             (s) =>
-                s.contains(WidgetState.selected) ? triviaColor : AppColors.text,
+                s.contains(WidgetState.selected)
+                ? onGameColor(triviaColor)
+                : AppColors.text,
           ),
           side: const WidgetStatePropertyAll(
             BorderSide(color: AppColors.outline),

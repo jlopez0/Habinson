@@ -41,11 +41,13 @@ class GeoSetupScreen extends ConsumerWidget {
         style: ButtonStyle(
           backgroundColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.selected)
-                ? geoColor.withValues(alpha: 0.22)
+                ? geoColor
                 : Colors.transparent,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? geoAccent : AppColors.text,
+            (s) => s.contains(WidgetState.selected)
+                ? onGameColor(geoColor)
+                : AppColors.text,
           ),
           side: const WidgetStatePropertyAll(
             BorderSide(color: AppColors.outline),
