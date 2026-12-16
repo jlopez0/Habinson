@@ -22,7 +22,7 @@ class AbecedarioSetupScreen extends ConsumerWidget {
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected)
-              ? abecedarioColor
+              ? abecedarioAccent
               : AppColors.textMuted,
         ),
         trackColor: WidgetStateProperty.resolveWith(
@@ -45,7 +45,7 @@ class AbecedarioSetupScreen extends ConsumerWidget {
               const SetupHero(
                 gameId: 'abecedario',
                 title: 'Abecedario',
-                color: abecedarioColor,
+                color: abecedarioAccent,
                 hook: 'Veintisiete letras. Un reloj que no espera.',
                 detail:
                     'Una definición por letra. Si el reloj llega a cero, '
@@ -119,7 +119,7 @@ class AbecedarioSetupScreen extends ConsumerWidget {
               FilledButton(
                 style: FilledButton.styleFrom(
                   backgroundColor: abecedarioColor,
-                  foregroundColor: Colors.black,
+                  foregroundColor: onGameColor(abecedarioColor),
                   minimumSize: const Size.fromHeight(56),
                 ),
                 onPressed: () => context.push('/game/abecedario/play'),
@@ -169,7 +169,7 @@ class _Options<T> extends StatelessWidget {
               color: AppColors.text,
             ),
             side: BorderSide(
-              color: v == selected ? abecedarioColor : AppColors.textMuted,
+              color: v == selected ? abecedarioAccent : AppColors.textMuted,
               width: v == selected ? 2 : 1,
             ),
             onSelected: (_) {

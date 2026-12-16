@@ -48,7 +48,7 @@ Future<void> _save(
 void main() {
   final run = Platform.environment['GEN_ICON_SHEET'] == '1';
   testWidgets('hoja de contacto', skip: !run, (t) async {
-    final fb = File('assets/fonts/AlfaSlabOne-Regular.ttf').readAsBytesSync();
+    final fb = File('assets/fonts/Fredoka[wdth,wght].ttf').readAsBytesSync();
     final loader = FontLoader(AppFonts.display)
       ..addFont(Future.value(ByteData.sublistView(Uint8List.fromList(fb))));
     await loader.load();

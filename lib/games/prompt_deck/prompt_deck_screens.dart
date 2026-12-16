@@ -265,8 +265,8 @@ class _PromptDeckPlayScreenState extends ConsumerState<PromptDeckPlayScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontFamily: AppFonts.display,
-                            fontWeight: FontWeight.w400,
-                            fontSize: kDisplayMinSize,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 20,
                             color: AppColors.text,
                           ),
                           child: AppTitle(game.title),
@@ -525,7 +525,7 @@ class _PromptCard extends StatelessWidget {
                         a: prompt['a'],
                         b: prompt['b'],
                         accent: accent,
-                        accentB: GameColors.onPaper(const Color(0xFF4FA3F7)),
+                        accentB: GameColors.onPaper(AppColors.gameAzul),
                       ),
                       PromptCardStyle.question => _Statement(
                         prefix: kQuestionPrefix,
@@ -574,7 +574,7 @@ class _StakeHeadline extends StatelessWidget {
             ).clamp(maxScaleFactor: 1.5),
             style: TextStyle(
               fontFamily: AppFonts.display,
-              fontWeight: FontWeight.w400,
+              fontWeight: FontWeight.w700,
               fontSize: 24,
               height: 1.2,
               color: accent,
@@ -613,7 +613,7 @@ class _LevelPill extends StatelessWidget {
   }
 }
 
-/// Enunciado de la carta. Corto: Alfa Slab One (tipografía de cartelería, con la
+/// Enunciado de la carta. Corto: Fredoka (tipografía de cartelería, con la
 /// escala del sistema limitada para que no rompa palabras). Largo: Figtree 700,
 /// que se lee mejor en varias líneas.
 class _Statement extends StatelessWidget {
@@ -642,7 +642,7 @@ class _Statement extends StatelessWidget {
     final style = short
         ? const TextStyle(
             fontFamily: AppFonts.display,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w700,
             fontSize: 26,
             height: 1.25,
             color: GameColors.ink,
@@ -724,7 +724,7 @@ class _Choice extends StatelessWidget {
           ).clamp(maxScaleFactor: 1.5),
           style: TextStyle(
             fontFamily: AppFonts.display,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w700,
             color: accent,
             fontSize: 22,
           ),
@@ -797,7 +797,7 @@ class _EndCardState extends State<_EndCard> {
                   ).clamp(maxScaleFactor: 1.5),
                   style: const TextStyle(
                     fontFamily: AppFonts.display,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w700,
                     fontSize: 26,
                     height: 1.2,
                   ),

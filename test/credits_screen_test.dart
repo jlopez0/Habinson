@@ -52,7 +52,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.textContaining('Alfa Slab One', findRichText: true),
+        find.textContaining('Fredoka', findRichText: true),
         findsOneWidget,
       );
       expect(

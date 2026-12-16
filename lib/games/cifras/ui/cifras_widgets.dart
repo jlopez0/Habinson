@@ -14,7 +14,8 @@ import '../cifras_store.dart';
 import '../cifras_texts.dart';
 
 /// Color del juego (provisional hasta A3.4).
-const cifrasColor = Color(0xFFD98BC4);
+const cifrasColor = AppColors.gameMorado;
+const cifrasAccent = AppColors.gameMoradoClaro;
 
 /// Pregunta antes de abandonar una partida en curso. Devuelve `true` si se sale.
 Future<bool> confirmLeaveCifras(BuildContext context) async {
@@ -204,6 +205,7 @@ class CifraRecuadro extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppFonts.display,
+              fontWeight: FontWeight.w700,
               fontSize: 24,
               height: 1.2,
               color: destacado ? AppColors.gold : AppColors.text,

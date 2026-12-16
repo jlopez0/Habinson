@@ -6,10 +6,10 @@ import '../../../core/ui/drink_token.dart';
 import '../domain/bets.dart';
 
 /// Tinta oscura para texto sobre boleto (papel claro).
-const Color raceInk = Color(0xFF241A00);
+const Color raceInk = AppColors.onGold;
 
 /// Verde de los puntos normales; el All-in es burdeos con halo dorado.
-const Color raceChipGreen = Color(0xFF2F6B4A);
+const Color raceChipGreen = AppColors.gameVerde;
 
 const Color _stampGreen = Color(0xFF1F6B3C);
 
@@ -146,6 +146,7 @@ class RaceStamp extends StatelessWidget {
           ).clamp(maxScaleFactor: 1.3),
           style: TextStyle(
             fontFamily: AppFonts.display,
+            fontWeight: FontWeight.w700,
             fontSize: 16,
             height: 1.1,
             letterSpacing: 1.5,

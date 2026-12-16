@@ -113,6 +113,7 @@ class _MesaJoinScreenState extends ConsumerState<MesaJoinScreen> {
               onTapOutside: (_) => FocusScope.of(context).unfocus(),
               style: const TextStyle(
                 fontFamily: AppFonts.display,
+                fontWeight: FontWeight.w700,
                 fontSize: 28,
                 letterSpacing: 3,
               ),

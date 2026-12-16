@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 /// Licencias de fuentes y paquetes de diseño que Flutter no recoge solo.
 const _extraLicenses = <(List<String>, String)>[
-  (['Alfa Slab One (fuente)'], 'assets/licenses/AlfaSlabOne-OFL.txt'),
+  (['Fredoka (fuente)'], 'assets/licenses/Fredoka-OFL.txt'),
   (['Figtree (fuente)'], 'assets/licenses/Figtree-OFL.txt'),
   (['Phosphor Icons (fuentes de iconos)'], 'assets/licenses/Phosphor-MIT.txt'),
   (['confetti'], 'assets/licenses/confetti-MIT.txt'),

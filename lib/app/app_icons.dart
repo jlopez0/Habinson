@@ -10,9 +10,12 @@ import 'theme.dart';
 /// defecto: duotono, capa principal en oro y capa secundaria en el color del
 /// juego o de la categoría.
 
-const Color _kInk = Color(0xFF241A00);
-const Color _kOrange = Color(0xFFF2994A);
-const Color _kTeal = Color(0xFF3CC9C0);
+const Color _kInk = AppColors.onGold;
+const Color _kOrange = AppColors.gameMostaza;
+
+/// Verde claro de las categorias de Geografia: el verde del juego, aclarado
+/// para que se vea sobre las superficies oscuras.
+const Color _kTeal = Color(0xFF3FB27F);
 
 Widget _duo(
   _Duo icon,
@@ -43,16 +46,16 @@ Widget _duo(
 
 /// Juegos con icono propio. [id] coincide con `GameModule.id`.
 enum GameIconKind {
-  carrera('carrera', Color(0xFFE8B84A)),
-  infiltrado('infiltrado', Color(0xFF8E6BE0)),
-  trivia('trivia', _kOrange),
-  geografia('geografia', _kTeal),
-  abecedario('abecedario', Color(0xFF4C8DFF)),
-  quienEsMasProbable('quien-es-mas-probable', Color(0xFF3FA796)),
-  quePreferirias('que-preferirias', Color(0xFFB57BEE)),
-  yoNunca('yo-nunca', Color(0xFFE5575C)),
-  cifras('cifras', Color(0xFFD98BC4)),
-  deQuienEs('de-quien-es', Color(0xFF5BB5D9)),
+  carrera('carrera', AppColors.gameMostaza),
+  infiltrado('infiltrado', AppColors.gameMorado),
+  trivia('trivia', AppColors.gameMostaza),
+  geografia('geografia', AppColors.gameVerde),
+  abecedario('abecedario', AppColors.gameGranate),
+  quienEsMasProbable('quien-es-mas-probable', AppColors.gameAzul),
+  quePreferirias('que-preferirias', AppColors.gameAzul),
+  yoNunca('yo-nunca', AppColors.gameGranate),
+  cifras('cifras', AppColors.gameMorado),
+  deQuienEs('de-quien-es', AppColors.gameVerde),
   copa('copa', AppColors.brass);
 
   const GameIconKind(this.id, this.color);
@@ -83,21 +86,29 @@ enum GameIconKind {
 }
 
 /// Icono de un juego: oro + color del juego. Un id desconocido pinta un
-/// icono genérico (nunca lanza).
+/// icono genérico (nunca lanza). Con [mono] se pinta de un solo color (para
+/// ir sobre el relleno del color del juego).
 class GameIcon extends StatelessWidget {
-  GameIcon(String id, {super.key, this.size = 44, this.semanticLabel})
-    : kind = GameIconKind.fromId(id);
+  GameIcon(
+    String id, {
+    super.key,
+    this.size = 44,
+    this.semanticLabel,
+    this.mono,
+  }) : kind = GameIconKind.fromId(id);
 
   const GameIcon.kind(
     GameIconKind this.kind, {
     super.key,
     this.size = 44,
     this.semanticLabel,
+    this.mono,
   });
 
   final GameIconKind? kind;
   final double size;
   final String? semanticLabel;
+  final Color? mono;
 
   /// Ids de juego con icono propio.
   static List<String> get ids => [for (final k in GameIconKind.values) k.id];
@@ -110,8 +121,8 @@ class GameIcon extends StatelessWidget {
     return _duo(
       k?._data ?? _D.puzzlePiece,
       size,
-      AppColors.gold,
-      k?.color ?? AppColors.textMuted,
+      mono ?? AppColors.gold,
+      mono ?? (k == null ? AppColors.textMuted : gameAccent(k.color)),
       semanticLabel: semanticLabel,
     );
   }
@@ -122,7 +133,7 @@ class GameIcon extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 /// Medalla de puesto (1 oro, 2 plata, 3 bronce; otros, bronce) con el número
-/// en Alfa Slab One. El número no escala con el texto del sistema: es parte
+/// en Fredoka. El número no escala con el texto del sistema: es parte
 /// del dibujo.
 class MedalIcon extends StatelessWidget {
   const MedalIcon(this.place, {super.key, this.size = 32});
@@ -155,6 +166,7 @@ class MedalIcon extends StatelessWidget {
                 textScaler: TextScaler.noScaling,
                 style: TextStyle(
                   fontFamily: AppFonts.display,
+                  fontWeight: FontWeight.w700,
                   fontSize: size * 0.32,
                   height: 1,
                   color: _kInk,
@@ -338,8 +350,8 @@ enum AppIcon {
 // Ficha de apuesta
 // ---------------------------------------------------------------------------
 
-/// Ficha de apuesta dibujada: disco, aro de latón punteado y valor en Alfa
-/// Slab One.
+/// Ficha de apuesta dibujada: disco, aro de latón punteado y valor en
+/// Fredoka.
 class ChipToken extends StatelessWidget {
   const ChipToken(this.value, {super.key, this.size = 40, this.color});
 
@@ -417,6 +429,7 @@ class _ChipPainter extends CustomPainter {
           text: '$value',
           style: TextStyle(
             fontFamily: AppFonts.display,
+            fontWeight: FontWeight.w700,
             fontSize: fs,
             height: 1,
             color: AppColors.paper,

@@ -277,7 +277,7 @@ class _AbecedarioPlayScreenState extends ConsumerState<AbecedarioPlayScreen> {
                     child: Text(
                       _entry.clue.toUpperCase(),
                       style: const TextStyle(
-                        color: abecedarioColor,
+                        color: abecedarioAccent,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.4,
                         fontSize: 22,
@@ -352,7 +352,7 @@ class _AbecedarioPlayScreenState extends ConsumerState<AbecedarioPlayScreen> {
                   borderRadius: BorderRadius.circular(6),
                   child: LinearProgressIndicator(
                     value: 1 - progress,
-                    color: abecedarioColor,
+                    color: abecedarioAccent,
                     backgroundColor: AppColors.surfaceHigh,
                   ),
                 )
@@ -387,7 +387,7 @@ class _AbecedarioPlayScreenState extends ConsumerState<AbecedarioPlayScreen> {
                       child: FilledButton(
                         style: FilledButton.styleFrom(
                           backgroundColor: abecedarioColor,
-                          foregroundColor: Colors.black,
+                          foregroundColor: onGameColor(abecedarioColor),
                           minimumSize: const Size.fromHeight(56),
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                         ),
@@ -410,8 +410,8 @@ class _AbecedarioPlayScreenState extends ConsumerState<AbecedarioPlayScreen> {
                 )
               : OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: abecedarioColor,
-                    side: const BorderSide(color: abecedarioColor),
+                    foregroundColor: abecedarioAccent,
+                    side: const BorderSide(color: abecedarioAccent),
                   ),
                   onPressed: _reveal,
                   child: const Text(
@@ -462,7 +462,7 @@ class _MarkButton extends StatelessWidget {
           ),
           icon: icon.widget(
             size: 28,
-            color: selected ? const Color(0xFF0B1611) : color,
+            color: selected ? AppColors.background : color,
           ),
         ),
       ),
@@ -538,7 +538,7 @@ class _Abecedario extends StatelessWidget {
                         value: 1 - progress.clamp(0.0, 1.0),
                         strokeWidth: 8,
                         strokeCap: StrokeCap.round,
-                        color: danger ? AppColors.danger : abecedarioColor,
+                        color: danger ? AppColors.danger : abecedarioAccent,
                         backgroundColor: AppColors.surfaceHigh,
                       ),
                     ),
@@ -551,7 +551,7 @@ class _Abecedario extends StatelessWidget {
                           textScaler: TextScaler.noScaling,
                           style: TextStyle(
                             fontFamily: AppFonts.display,
-                            fontWeight: FontWeight.w400,
+                            fontWeight: FontWeight.w700,
                             fontSize: ring * 0.42,
                             color: AppColors.gold,
                             height: 1,
@@ -609,7 +609,7 @@ enum LetterChipState { pending, done, current }
 
 /// Ficha de letra dibujada con la paleta de la casa: pendiente (fieltro con aro
 /// apagado), hecha (burdeos con aro de papel) y actual (oro con brillo).
-/// La letra va en Alfa Slab One y no escala con el texto del sistema.
+/// La letra va en Fredoka y no escala con el texto del sistema.
 class LetterChip extends StatelessWidget {
   const LetterChip(
     this.letter, {
@@ -656,7 +656,7 @@ class _LetterChipPainter extends CustomPainter {
       LetterChipState.current => (
         AppColors.gold,
         AppColors.brass,
-        const Color(0xFF241A00),
+        AppColors.onGold,
       ),
     };
 
@@ -695,7 +695,7 @@ class _LetterChipPainter extends CustomPainter {
         text: letter,
         style: TextStyle(
           fontFamily: AppFonts.display,
-          fontWeight: FontWeight.w400,
+          fontWeight: FontWeight.w700,
           fontSize: r * 0.92,
           height: 1,
           color: ink,
@@ -760,7 +760,7 @@ class _Finished extends StatelessWidget {
                   ).clamp(maxScaleFactor: 1.5),
                   style: const TextStyle(
                     fontFamily: AppFonts.display,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w700,
                     fontSize: 28,
                     height: 1.2,
                   ),
@@ -842,7 +842,7 @@ class _Finished extends StatelessWidget {
               child: FilledButton(
                 style: FilledButton.styleFrom(
                   backgroundColor: abecedarioColor,
-                  foregroundColor: Colors.black,
+                  foregroundColor: onGameColor(abecedarioColor),
                 ),
                 onPressed: onAgain,
                 child: const Text('Otra vuelta'),
@@ -867,6 +867,7 @@ class _SectionTitle extends StatelessWidget {
       text,
       style: const TextStyle(
         fontFamily: AppFonts.display,
+        fontWeight: FontWeight.w700,
         fontSize: 20,
         height: 1.2,
         color: AppColors.gold,
@@ -910,6 +911,7 @@ class _Stat extends StatelessWidget {
                 '$value',
                 style: TextStyle(
                   fontFamily: AppFonts.display,
+                  fontWeight: FontWeight.w700,
                   fontSize: 34,
                   height: 1.1,
                   color: color,
@@ -966,7 +968,7 @@ class _MissedCard extends StatelessWidget {
                   Text(
                     entry.clue.toUpperCase(),
                     style: const TextStyle(
-                      color: abecedarioColor,
+                      color: abecedarioAccent,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 1,
                       fontSize: 12,

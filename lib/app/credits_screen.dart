@@ -188,7 +188,7 @@ class CreditsScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               'Iconos: Phosphor Icons (MIT), © 2020-2021 Phosphor Icons, phosphoricons.com.\n'
-              'Tipografías: Alfa Slab One (© 2016 The Alfa Slab One Project Authors) y '
+              'Tipografías: Fredoka (© 2016 The Fredoka Project Authors) y '
               'Figtree (© 2022 The Figtree Project Authors), con licencia SIL Open Font License 1.1.\n'
               'Confeti: paquete confetti (MIT), de Felix Angelov.\n'
               'Trofeo, mascota, marcadores y medallas: dibujados para esta app.',

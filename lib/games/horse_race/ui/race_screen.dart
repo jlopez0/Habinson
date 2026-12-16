@@ -246,7 +246,7 @@ class _RaceScreenState extends ConsumerState<RaceScreen> {
             gradient: RadialGradient(
               center: Alignment(0, -0.6),
               radius: 1.4,
-              colors: [Color(0xFF1A3324), AppColors.background],
+              colors: [AppColors.surface, AppColors.background],
             ),
           ),
           child: SafeArea(
@@ -874,6 +874,7 @@ class _WinnerOverlay extends ConsumerWidget {
                             '¡GANA!',
                             style: TextStyle(
                               fontFamily: AppFonts.display,
+                              fontWeight: FontWeight.w700,
                               fontSize: 22,
                               letterSpacing: 1.5,
                               color: AppColors.gold,
@@ -886,7 +887,7 @@ class _WinnerOverlay extends ConsumerWidget {
                         style: TextStyle(
                           fontFamily: AppFonts.display,
                           fontSize: 48,
-                          fontWeight: FontWeight.w400,
+                          fontWeight: FontWeight.w700,
                           color: winner.color,
                         ),
                       ),

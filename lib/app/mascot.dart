@@ -5,11 +5,11 @@ import 'package:flutter/widgets.dart';
 /// Piezas de identidad dibujadas por código (sin assets ni recursos de
 /// terceros): la mascota "el Jockey" y el trofeo de la Copa.
 
-const Color _gold = Color(0xFFE8B84A);
-const Color _brass = Color(0xFFB8862B);
+const Color _gold = Color(0xFFD9A21B);
+const Color _brass = Color(0xFFA87A12);
 const Color _paper = Color(0xFFF3EFE0);
-const Color _burgundy = Color(0xFF7A2430);
-const Color _ink = Color(0xFF0B1611);
+const Color _burgundy = Color(0xFF8E2434);
+const Color _ink = Color(0xFF17171A);
 
 enum JockeyPose { neutral, celebra }
 

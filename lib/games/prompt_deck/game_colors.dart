@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// y `outline` (chip seleccionado): todos >= 4,5:1.
 abstract final class GameColors {
   /// Texto secundario: etiquetas, ayudas y contadores (>= 5,8:1 en cualquier superficie).
-  static const mutedText = Color(0xFFB4C8BB);
+  static const mutedText = Color(0xFFC4C0B3);
 
   /// Violeta claro para texto del Infiltrado (p. ej. "La palabra"): >= 5,2:1.
   /// El violeta de marca (`0xFF8E6BE0`) queda para bordes y rellenos.

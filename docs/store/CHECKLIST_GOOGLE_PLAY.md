@@ -57,7 +57,7 @@ Orden: la v1 en producción primero (D31). Antes de subir el AAB con `--dart-def
 
 ## 4. Ficha de tienda (Presencia en Play Store > Ficha principal)
 - [ ] Descripción corta (<=80 car.) y larga (<=4000) en español (usar agente `redactor-es`). Sin menciones a otras marcas, sin "mejor/nº1", sin promesas de ganar dinero, sin referencias a apuestas reales.
-- [x] Icono 512x512: `docs/store/graficos/icono_512.png`. Gráfico de funciones 1024x500: `docs/store/graficos/grafico_funciones_1024x500.png` (generados con la P dorada y Alfa Slab One; revisar a ojo).
+- [x] Icono 512x512: `docs/store/graficos/icono_512.png`. Gráfico de funciones 1024x500: `docs/store/graficos/grafico_funciones_1024x500.png` (generados con la P dorada y Alfa Slab One: quedan con la identidad vieja tras D36; decidir si se regeneran con la paleta nueva antes de publicar).
 - [ ] >=2 capturas de móvil (idealmente 4-8).
 - [ ] Categoría, correo de contacto público (el de soporte), web (GitHub Pages).
 - [ ] Si se pide: capturas de tablet 7"/10" (opcional salvo para ciertas funciones).

@@ -179,6 +179,7 @@ class MesaCodigoGrande extends StatelessWidget {
                   softWrap: false,
                   style: const TextStyle(
                     fontFamily: AppFonts.display,
+                    fontWeight: FontWeight.w700,
                     fontSize: 56,
                     letterSpacing: 4,
                     color: AppColors.background,

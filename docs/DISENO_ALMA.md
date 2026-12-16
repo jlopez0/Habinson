@@ -1,5 +1,7 @@
 # Habinson: diseño con alma
 
+> Nota (2026-12-16): paleta y tipografía superadas por D36 (Tablero de color y Fredoka); ver `docs/decisions.md`.
+
 Fecha: 2026-11-24. Solo investigación; no se ha tocado código ni assets.
 Las licencias marcadas "verificada" se leyeron en la página oficial del recurso durante esta investigación. Lo que no se pudo verificar se dice expresamente.
 

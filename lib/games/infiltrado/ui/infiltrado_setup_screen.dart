@@ -226,7 +226,7 @@ class _InfiltradoSetupScreenState extends ConsumerState<InfiltradoSetupScreen> {
             const _SectionTitle('Nivel de las palabras'),
             LevelChips(
               levels: setup.levels,
-              color: infiltradoColor,
+              color: infiltradoAccent,
               onToggle: _toggleLevel,
             ),
             // Nunca se muestra cuántas palabras quedan: solo el aviso de que se agotaron.

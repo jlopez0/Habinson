@@ -80,6 +80,7 @@ class WelcomeScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: AppFonts.display,
+                        fontWeight: FontWeight.w700,
                         fontSize: 64,
                         height: 1.1,
                         color: AppColors.gold,

@@ -43,9 +43,13 @@ flutter:
     - assets/licenses/
     - assets/illustrations/
   fonts:
-    - family: AlfaSlabOne
+    - family: Fredoka
       fonts:
-        - asset: assets/fonts/AlfaSlabOne-Regular.ttf
+        - asset: "assets/fonts/Fredoka[wdth,wght].ttf"
+        - asset: "assets/fonts/Fredoka[wdth,wght].ttf"
+          weight: 600
+        - asset: "assets/fonts/Fredoka[wdth,wght].ttf"
+          weight: 700
     # Glifos Phosphor (MIT), ver lib/app/app_icons.dart.
     - family: PhosphorDuotone
       fonts:

@@ -64,7 +64,7 @@ class TriviaResultScreen extends ConsumerWidget {
                   child: FilledButton(
                     style: FilledButton.styleFrom(
                       backgroundColor: triviaColor,
-                      foregroundColor: Colors.black,
+                      foregroundColor: onGameColor(triviaColor),
                     ),
                     onPressed: () =>
                         context.pushReplacement('/game/trivia/play'),

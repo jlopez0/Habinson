@@ -74,7 +74,7 @@ class LevelChips extends StatelessWidget {
                 checkmarkColor: AppColors.text,
                 selectedColor: color.withValues(alpha: 0.3),
                 side: BorderSide(
-                  color: levels.contains(level) ? color : AppColors.outline,
+                  color: levels.contains(level) ? gameAccent(color) : AppColors.outline,
                 ),
                 onSelected: (_) {
                   AppFeedback.selection();

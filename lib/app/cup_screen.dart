@@ -229,6 +229,7 @@ class _EmptyCup extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppFonts.display,
+              fontWeight: FontWeight.w700,
               fontSize: 20,
               color: AppColors.gold,
             ),
@@ -578,8 +579,9 @@ class _LeaderBanner extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 fontFamily: AppFonts.display,
+                fontWeight: FontWeight.w700,
                 fontSize: 20,
-                color: AppColors.gold,
+                color: AppColors.medalGold,
                 height: 1.2,
               ),
             ),
@@ -819,6 +821,7 @@ class _PodiumColumn extends StatelessWidget {
                             ordinal(standing.rank),
                             style: TextStyle(
                               fontFamily: AppFonts.display,
+                              fontWeight: FontWeight.w700,
                               fontSize: 22,
                               color: color,
                             ),

@@ -5,7 +5,7 @@ Los textos completos de las licencias MIT y OFL van en `assets/licenses/` y se m
 
 ## Tipografías (SIL OFL 1.1)
 Origen declarado: repositorio google/fonts (https://github.com/google/fonts). Licencias en `assets/licenses/`.
-- Alfa Slab One, `ofl/alfaslabone` -> `assets/fonts/AlfaSlabOne-Regular.ttf`. Copyright de los autores del proyecto Alfa Slab One. Nombre reservado "Alfa Slab" (solo afecta a versiones modificadas; el TTF es el original).
+- Fredoka (variable, ejes wdth y wght), `ofl/fredoka` -> `assets/fonts/Fredoka[wdth,wght].ttf`. Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One). SIL OFL 1.1 (`assets/licenses/Fredoka-OFL.txt`). Incorporada el 2026-12-16 (D36) y sustituye a Alfa Slab One, ya retirada.
 - Figtree (variable), `ofl/figtree` -> `assets/fonts/Figtree[wght].ttf`. Copyright de los autores del proyecto Figtree.
 - Fecha de incorporación: 2026-11-24 (commit 972fd04).
 - **NO VERIFICADO:** la versión exacta y el commit de google/fonts de los que se copiaron los TTF no constan en el repositorio. Si hace falta, compararlos con la versión actual de google/fonts por hash.

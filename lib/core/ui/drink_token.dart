@@ -10,8 +10,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/theme.dart';
 import '../consequences/consequence_texts.dart';
 
-const Color _kAmber = Color(0xFFE8A33A);
-const Color _kWater = Color(0xFF6EC3E6);
+const Color _kAmber = AppColors.gold;
+const Color _kWater = AppColors.gameAzulClaro;
 
 /// Icono de trago con cifra opcional y variante agua.
 class DrinkToken extends StatelessWidget {
@@ -115,6 +115,7 @@ class _DrinkPainter extends CustomPainter {
           text: '$v',
           style: TextStyle(
             fontFamily: AppFonts.display,
+            fontWeight: FontWeight.w700,
             fontSize: fs,
             height: 1,
             color: AppColors.paper,

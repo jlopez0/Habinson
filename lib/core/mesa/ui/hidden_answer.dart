@@ -165,6 +165,7 @@ class _Fila extends StatelessWidget {
                           valorVisible,
                           style: const TextStyle(
                             fontFamily: AppFonts.display,
+                            fontWeight: FontWeight.w700,
                             fontSize: 22,
                             color: AppColors.gold,
                           ),

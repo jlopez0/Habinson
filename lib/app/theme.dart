@@ -1,41 +1,70 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Paleta "hipódromo nocturno": verdes muy oscuros con acentos dorados.
+/// Paleta "Tablero de color" (D36): fondo neutro oscuro con primarios oscuros
+/// (granate, azul, verde, mostaza y morado) como color de cada juego.
 abstract final class AppColors {
-  static const background = Color(0xFF0B1611);
-  static const surface = Color(0xFF13241B);
-  static const surfaceHigh = Color(0xFF1C3326);
-  static const outline = Color(0xFF2B4636);
-  static const gold = Color(0xFFE8B84A);
-  static const text = Color(0xFFF3EFE0);
-  static const textMuted = Color(0xFF9BB2A4);
-  static const danger = Color(0xFFE5575C);
-  static const success = Color(0xFF5BC27A);
+  static const background = Color(0xFF17171A);
+  static const surface = Color(0xFF222226);
+  static const surfaceHigh = Color(0xFF2C2C32);
+  static const outline = Color(0xFF3A3A42);
 
-  // Tokens "casa de apuestas de hipódromo" (docs/DISENO_ALMA.md).
-  static const brass = Color(0xFFB8862B);
+  /// Acento principal: mostaza.
+  static const gold = Color(0xFFD9A21B);
 
-  /// Latón claro para TEXTO sobre fondos verdes oscuros (>= 4.5:1 sobre
+  /// Texto sobre relleno `gold` (boton relleno).
+  static const onGold = Color(0xFF231800);
+  static const text = Color(0xFFF6F1E3);
+  static const textMuted = Color(0xFFB8B4A6);
+  static const danger = Color(0xFFE76D7A);
+  static const success = Color(0xFF31A670);
+
+  static const brass = Color(0xFFA87A12);
+
+  /// Mostaza claro para TEXTO sobre fondos oscuros (>= 4.5:1 sobre
   /// background, surface y surfaceHigh). `brass` queda para bordes y
-  /// rellenos: como texto no llega al contraste. Mismo tono, mas luminoso.
-  static const brassText = Color(0xFFD9A441);
+  /// rellenos: como texto no llega al contraste.
+  static const brassText = Color(0xFFE3B23C);
 
   static const paper = Color(0xFFF3EFE0);
-  static const burgundy = Color(0xFF7A2430);
+  static const burgundy = Color(0xFF8E2434);
   static const medalGold = Color(0xFFE8B84A);
   static const medalSilver = Color(0xFFC9D1CC);
   static const medalBronze = Color(0xFFC98B5A);
+
+  // Colores por juego: cinco primarios oscuros. Texto e icono sobre ellos con
+  // [onGameColor] (blanco, salvo sobre mostaza).
+  static const gameGranate = Color(0xFF8E2434);
+  static const gameAzul = Color(0xFF2349A6);
+  static const gameVerde = Color(0xFF1F7A4F);
+  static const gameMostaza = Color(0xFFD9A21B);
+  static const gameMorado = Color(0xFF6A4C93);
+
+  // Versiones claras de los colores de juego para texto, iconos y bordes finos
+  // sobre las superficies oscuras (>= 4.5:1 sobre background, surface, surfaceHigh
+  // y outline). El mostaza ya cumple por si solo.
+  static const gameGranateClaro = Color(0xFFE4939F);
+  static const gameAzulClaro = Color(0xFF8FA9E7);
+  static const gameVerdeClaro = Color(0xFF31C17D);
+  static const gameMoradoClaro = Color(0xFFB5A2CF);
+}
+
+/// Color de texto o icono sobre un relleno de [AppColors] de juego: blanco,
+/// salvo sobre mostaza (tinta oscura). Todos >= 4.5:1.
+Color onGameColor(Color game) =>
+    game.computeLuminance() > 0.3 ? AppColors.onGold : const Color(0xFFFFFFFF);
+
+/// Version clara de un color de juego para TEXTO, iconos y bordes finos sobre
+/// las superficies oscuras (>= 4.5:1). Los primarios oscuros como relleno no
+/// llegan a ese contraste.
+Color gameAccent(Color game) {
+  if (game == AppColors.gameGranate) return AppColors.gameGranateClaro;
+  if (game == AppColors.gameAzul) return AppColors.gameAzulClaro;
+  if (game == AppColors.gameVerde) return AppColors.gameVerdeClaro;
+  if (game == AppColors.gameMorado) return AppColors.gameMoradoClaro;
+  return game;
 }
 
 /// Familias tipográficas empaquetadas en `assets/fonts/`.
-/// Tamano minimo recomendado de Alfa Slab One. Por debajo de ~20 px se
-/// empasta y pierde legibilidad: las letras A-D de las opciones de Trivia y
-/// Geografia (~16 px) NO deben usarla; van en Figtree w800 (las ajusta otro
-/// agente en esas pantallas).
-const double kDisplayMinSize = 20;
-
-/// Titulos de AppBar: Alfa Slab One 22 px. El factor de escala del texto del
-/// sistema se limita a [kTitleMaxScale] con [clampedTitleScaler].
 const double kAppBarTitleSize = 22;
 const double kTitleMaxScale = 1.3;
 
@@ -65,9 +94,8 @@ class AppTitle extends StatelessWidget {
 }
 
 abstract final class AppFonts {
-  /// Slab pesada de cartelería; peso único. Solo para títulos y cifras de
-  /// ceremonia a partir de ~20 px.
-  static const display = 'AlfaSlabOne';
+  /// Redondeada y gruesa (Fredoka, variable). Títulos y cifras, peso 700.
+  static const display = 'Fredoka';
 
   /// Texto e interfaz (variable 300-900).
   static const body = 'Figtree';
@@ -80,7 +108,7 @@ ThemeData buildAppTheme() {
         brightness: Brightness.dark,
       ).copyWith(
         primary: AppColors.gold,
-        onPrimary: const Color(0xFF241A00),
+        onPrimary: AppColors.onGold,
         secondary: AppColors.success,
         surface: AppColors.surface,
         onSurface: AppColors.text,
@@ -100,7 +128,7 @@ ThemeData buildAppTheme() {
     displayColor: AppColors.text,
   );
   TextStyle? slab(TextStyle? s) =>
-      s?.copyWith(fontFamily: AppFonts.display, fontWeight: FontWeight.w400);
+      s?.copyWith(fontFamily: AppFonts.display, fontWeight: FontWeight.w700);
   return base.copyWith(
     scaffoldBackgroundColor: AppColors.background,
     appBarTheme: const AppBarTheme(
@@ -111,7 +139,7 @@ ThemeData buildAppTheme() {
       centerTitle: true,
       titleTextStyle: TextStyle(
         fontFamily: AppFonts.display,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w700,
         fontSize: kAppBarTitleSize,
         color: AppColors.text,
       ),
@@ -127,15 +155,14 @@ ThemeData buildAppTheme() {
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: AppColors.outline),
+        borderRadius: BorderRadius.circular(22),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 56),
         textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: const StadiumBorder(),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -143,24 +170,24 @@ ThemeData buildAppTheme() {
         minimumSize: const Size(64, 52),
         foregroundColor: AppColors.text,
         side: const BorderSide(color: AppColors.outline),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: const StadiumBorder(),
       ),
     ),
     chipTheme: base.chipTheme.copyWith(
       backgroundColor: AppColors.surface,
       selectedColor: AppColors.gold.withValues(alpha: 0.22),
       side: const BorderSide(color: AppColors.outline),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: const StadiumBorder(),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.surface,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.outline),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.outline),
       ),
     ),
