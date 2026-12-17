@@ -24,7 +24,7 @@ class InfiltradoModule extends GameModule {
   @override
   String get subtitle => 'Todos saben la palabra. Uno, no';
   @override
-  Color get color => AppColors.gameMorado;
+  Color get color => AppColors.gameMostaza;
 
   @override
   bool get scoresCup => true;

@@ -9,8 +9,8 @@ import '../../../core/players/player_widgets.dart';
 import '../../infiltrado/ui/infiltrado_widgets.dart';
 import '../de_quien_es_store.dart';
 
-const deQuienEsColor = AppColors.gameVerde;
-const deQuienEsAccent = AppColors.gameVerdeClaro;
+const deQuienEsColor = AppColors.gameGranate;
+const deQuienEsAccent = AppColors.gameGranateClaro;
 
 /// Ruta de entrada del juego.
 const kDeQuienEsPath = '/game/$kDeQuienEsId';

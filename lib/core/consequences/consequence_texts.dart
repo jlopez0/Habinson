@@ -49,6 +49,9 @@ const String moderationWelcomeLine1 = 'Nadie está obligado a beber. Siempre val
 const String moderationWelcomeLine2 = 'Si bebes, no conduzcas.';
 const String moderationWelcomeNoAlcohol = 'Nadie está obligado a nada.';
 
+/// Primera pantalla (D38): confirma la edad y, de paso, deja Tragos activo.
+const String welcomeAdultLine = 'Esta app es solo para mayores de 18.';
+
 /// Aviso breve al activar Tragos.
 const String moderationOnActivate =
     'Un trago es un sorbo y siempre vale agua. Si bebes, no conduzcas.';

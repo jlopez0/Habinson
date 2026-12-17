@@ -115,20 +115,18 @@ class HomeScreen extends ConsumerWidget {
               sliver: SliverToBoxAdapter(
                 child: Column(
                   children: [
-                    for (var i = 0; i < games.length; i++) ...[
-                      if (i > 0) const SizedBox(height: 14),
-                      _Entrance(
-                        index: i + 1,
-                        child: _GameTile(games[i], number: i + 1),
-                      ),
+                    for (final fam in _familias) ...[
+                      if (games.any((g) => fam.ids.contains(g.id))) ...[
+                        _FamilyHeader(fam),
+                        for (final g in games.where(
+                          (g) => fam.ids.contains(g.id),
+                        )) ...[const SizedBox(height: 12), _GameTile(g)],
+                        const SizedBox(height: 20),
+                      ],
                     ],
                     // Una sola entrada a la Mesa, tras los juegos; solo con `MESA=true`.
                     if (mesaEnabled) ...[
-                      if (games.isNotEmpty) const SizedBox(height: 14),
-                      _Entrance(
-                        index: games.length + 1,
-                        child: const _MesaTile(),
-                      ),
+                      _Entrance(index: 1, child: const _MesaTile()),
                     ],
                   ],
                 ),
@@ -214,7 +212,8 @@ class _StableCard extends StatelessWidget {
                     textDirection: TextDirection.ltr,
                     textScaler: MediaQuery.textScalerOf(context),
                   )..layout();
-                  const fixed = 30 + 12 + 24 + _avatarGap; // icono, aire, flecha y aire
+                  const fixed =
+                      30 + 12 + 24 + _avatarGap; // icono, aire, flecha y aire
                   final free = constraints.maxWidth - fixed - label.width;
                   avatars = (free / (28 + 4)).floor().clamp(0, 5);
                   label.dispose();
@@ -325,19 +324,86 @@ class _MesaTile extends StatelessWidget {
   }
 }
 
-/// Cartel de un juego: tarjeta rellena con el color del juego, icono y texto
-/// en el color de contraste, y el número de carrera en una píldora oscura.
-class _GameTile extends StatelessWidget {
-  const _GameTile(this.game, {required this.number});
+/// Familias del menú: juegos parecidos juntos, con el color de su familia (D37).
+class _Familia {
+  const _Familia(this.nombre, this.color, this.ids);
+  final String nombre;
+  final Color color;
+  final List<String> ids;
+}
 
-  final GameModule game;
-  final int number;
+const _familias = [
+  _Familia('Mesa de juego', AppColors.gameMostaza, ['carrera', 'infiltrado']),
+  _Familia('Charla y confesiones', AppColors.gameGranate, [
+    'quien-es-mas-probable',
+    'yo-nunca',
+    'de-quien-es',
+    'que-preferirias',
+  ]),
+  _Familia('Cabeza y palabras', AppColors.gameAzul, [
+    'abecedario',
+    'trivia',
+    'geografia',
+    'cifras',
+  ]),
+];
+
+class _FamilyHeader extends StatelessWidget {
+  const _FamilyHeader(this.fam);
+
+  final _Familia fam;
 
   @override
   Widget build(BuildContext context) {
-    final fg = onGameColor(game.color);
+    return Semantics(
+      header: true,
+      child: LayoutBuilder(
+        builder: (context, c) => Row(
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: c.maxWidth - 36),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
+                ),
+                decoration: ShapeDecoration(
+                  shape: const StadiumBorder(),
+                  color: fam.color,
+                ),
+                child: Text(
+                  fam.nombre.toUpperCase(),
+                  style: TextStyle(
+                    fontFamily: AppFonts.display,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    letterSpacing: 0.5,
+                    color: onGameColor(fam.color),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Expanded(child: Divider(height: 1, color: AppColors.outline)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Cartel de un juego: tarjeta neutra con el icono en el color de su familia y
+/// una flecha del mismo color.
+class _GameTile extends StatelessWidget {
+  const _GameTile(this.game);
+
+  final GameModule game;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = gameAccent(game.color);
     return Material(
-      color: game.color,
+      color: AppColors.surface,
       shape: _cardShape(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -347,20 +413,24 @@ class _GameTile extends StatelessWidget {
           context.push(game.path);
         },
         child: Container(
-          constraints: const BoxConstraints(minHeight: 88),
-          padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+          constraints: const BoxConstraints(minHeight: 80),
+          padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
           child: Row(
             children: [
               Container(
-                width: 56,
-                height: 56,
+                width: 52,
+                height: 52,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Color(0x33000000),
+                  color: game.color,
                 ),
                 child: ExcludeSemantics(
-                  child: GameIcon(game.id, size: 34, mono: fg),
+                  child: GameIcon(
+                    game.id,
+                    size: 32,
+                    mono: onGameColor(game.color),
+                  ),
                 ),
               ),
               const SizedBox(width: 14),
@@ -370,43 +440,25 @@ class _GameTile extends StatelessWidget {
                   children: [
                     Text(
                       game.title,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: AppFonts.display,
                         fontWeight: FontWeight.w700,
-                        fontSize: 20,
+                        fontSize: 19,
                         height: 1.15,
-                        color: fg,
+                        color: AppColors.text,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(game.subtitle, style: TextStyle(color: fg)),
+                    const SizedBox(height: 2),
+                    Text(
+                      game.subtitle,
+                      style: const TextStyle(color: AppColors.textMuted),
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               ExcludeSemantics(
-                child: Container(
-                  constraints: const BoxConstraints(minWidth: 36),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  alignment: Alignment.center,
-                  decoration: const ShapeDecoration(
-                    shape: StadiumBorder(),
-                    color: Color(0x33000000),
-                  ),
-                  child: Text(
-                    '$number',
-                    textScaler: TextScaler.noScaling,
-                    style: TextStyle(
-                      fontFamily: AppFonts.display,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 22,
-                      color: fg,
-                    ),
-                  ),
-                ),
+                child: AppIcon.chevronRight.widget(size: 22, color: accent),
               ),
             ],
           ),

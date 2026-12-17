@@ -9,8 +9,8 @@ import '../../prompt_deck/game_colors.dart';
 import '../../../core/players/player.dart';
 import '../../../core/players/player_widgets.dart';
 
-const infiltradoColor = AppColors.gameMorado;
-const infiltradoAccent = AppColors.gameMoradoClaro;
+const infiltradoColor = AppColors.gameMostaza;
+const infiltradoAccent = AppColors.gameMostaza;
 
 /// Tinta sobre papel (boletos, papeletas): contraste >= 6:1 sobre `AppColors.paper`.
 const infiltradoInk = Color(0xFF1B2A21);

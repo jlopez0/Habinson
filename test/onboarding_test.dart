@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:habinson/app/router.dart';
+import 'package:habinson/core/consequences/consequences.dart';
 import 'package:habinson/core/settings/onboarding_controller.dart';
+import 'package:habinson/core/settings/settings_controller.dart';
 import 'package:habinson/core/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -51,6 +53,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('+18'), findsNothing);
     expect(c.read(onboardingProvider), isTrue);
+    // "Tengo 18 o más" confirma la edad y deja Tragos activo (D38).
+    expect(c.read(settingsProvider).adultConfirmed, isTrue);
+    expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.tragos);
+  });
+
+  testWidgets('"Seguir sin +18" en la bienvenida deja Puntos sin confirmar la edad', (
+    tester,
+  ) async {
+    final c = await _container({});
+    addTearDown(c.dispose);
+    await tester.pumpWidget(_app(c));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('welcome-decline')));
+    await tester.pumpAndSettle();
+    expect(c.read(onboardingProvider), isTrue);
+    expect(c.read(settingsProvider).adultConfirmed, isFalse);
+    expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.puntos);
   });
 
   testWidgets('la bienvenida con Tragos activo lleva la moderación de Tragos', (tester) async {
