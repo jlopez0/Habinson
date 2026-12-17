@@ -357,30 +357,36 @@ class _FamilyHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       header: true,
-      child: Row(
-        children: [
-          Flexible(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              decoration: ShapeDecoration(
-                shape: const StadiumBorder(),
-                color: fam.color,
-              ),
-              child: Text(
-                fam.nombre.toUpperCase(),
-                style: TextStyle(
-                  fontFamily: AppFonts.display,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14,
-                  letterSpacing: 0.5,
-                  color: onGameColor(fam.color),
+      child: LayoutBuilder(
+        builder: (context, c) => Row(
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: c.maxWidth - 36),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
+                ),
+                decoration: ShapeDecoration(
+                  shape: const StadiumBorder(),
+                  color: fam.color,
+                ),
+                child: Text(
+                  fam.nombre.toUpperCase(),
+                  style: TextStyle(
+                    fontFamily: AppFonts.display,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    letterSpacing: 0.5,
+                    color: onGameColor(fam.color),
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          const Expanded(child: Divider(height: 1, color: AppColors.outline)),
-        ],
+            const SizedBox(width: 10),
+            const Expanded(child: Divider(height: 1, color: AppColors.outline)),
+          ],
+        ),
       ),
     );
   }
