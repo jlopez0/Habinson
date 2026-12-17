@@ -166,14 +166,23 @@ void main() {
     }
   });
 
-  test('los juegos del menu usan los tres colores del esquema C y vecinos distintos', () {
-    final mods = gameModules;
-    for (final m in mods) {
-      expect(_gameColors, contains(m.color), reason: m.id);
+  test('cada juego lleva el color de su familia del menu (D37)', () {
+    const esperado = {
+      'carrera': AppColors.gameMostaza,
+      'infiltrado': AppColors.gameMostaza,
+      'quien-es-mas-probable': AppColors.gameGranate,
+      'yo-nunca': AppColors.gameGranate,
+      'de-quien-es': AppColors.gameGranate,
+      'que-preferirias': AppColors.gameGranate,
+      'abecedario': AppColors.gameAzul,
+      'trivia': AppColors.gameAzul,
+      'geografia': AppColors.gameAzul,
+      'cifras': AppColors.gameAzul,
+    };
+    for (final m in gameModules) {
+      expect(m.color, esperado[m.id], reason: m.id);
     }
-    for (var i = 1; i < mods.length; i++) {
-      expect(mods[i].color, isNot(mods[i - 1].color), reason: mods[i].id);
-    }
+    expect(gameModules.map((m) => m.id).toSet(), esperado.keys.toSet());
   });
 }
 

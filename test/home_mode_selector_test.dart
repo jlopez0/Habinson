@@ -56,41 +56,45 @@ void main() {
     // Nada de beber en la primera pantalla.
     expect(find.textContaining('sorbo'), findsNothing);
     expect(find.textContaining('agua'), findsNothing);
-    expect(find.text('Sin alcohol. Se suma y se resta por honor.'),
-        findsOneWidget);
+    expect(
+      find.text('Sin alcohol. Se suma y se resta por honor.'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('home: con adultConfirmed Tragos es el modo por defecto y no pide el +18', (
-    tester,
-  ) async {
-    final c = await _pump(
-      tester,
-      prefsValues: {'settings.adultConfirmed.v1': true},
-    );
-    expect(find.text('Tragos'), findsOneWidget);
-    expect(find.text('Puntos'), findsOneWidget);
-    expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.tragos);
-    expect(find.text('Solo +18. Un trago es un sorbo y siempre vale agua.'),
-        findsOneWidget);
-    await tester.tap(find.text('Puntos'));
-    await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsNothing);
-    expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.puntos);
-    expect(find.text('Sin alcohol. Se suma y se resta por honor.'),
-        findsOneWidget);
-    await tester.tap(find.text('Tragos'));
-    await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsNothing);
-    expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.tragos);
-  });
+  testWidgets(
+    'home: con adultConfirmed Tragos es el modo por defecto y no pide el +18',
+    (tester) async {
+      final c = await _pump(
+        tester,
+        prefsValues: {'settings.adultConfirmed.v1': true},
+      );
+      expect(find.text('Tragos'), findsOneWidget);
+      expect(find.text('Puntos'), findsOneWidget);
+      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.tragos);
+      expect(
+        find.text('Solo +18. Un trago es un sorbo y siempre vale agua.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Puntos'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.puntos);
+      expect(
+        find.text('Sin alcohol. Se suma y se resta por honor.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Tragos'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.tragos);
+    },
+  );
 
   testWidgets('home: Tragos guardado sin adultConfirmed se queda en Puntos', (
     tester,
   ) async {
-    await _pump(
-      tester,
-      prefsValues: {'settings.consequenceMode.v1': 'tragos'},
-    );
+    await _pump(tester, prefsValues: {'settings.consequenceMode.v1': 'tragos'});
     expect(find.text('Tragos'), findsNothing);
     expect(find.textContaining('agua'), findsNothing);
   });
@@ -106,12 +110,17 @@ void main() {
           'settings.consequenceMode.v1': viejo,
         },
       );
-      expect(c.read(settingsProvider).consequenceMode, ConsequenceMode.tragos,
-          reason: viejo);
+      expect(
+        c.read(settingsProvider).consequenceMode,
+        ConsequenceMode.tragos,
+        reason: viejo,
+      );
     }
   });
 
-  testWidgets('home: orden de los carteles y sin Copa ni insignias', (tester) async {
+  testWidgets('home: orden de los carteles y sin Copa ni insignias', (
+    tester,
+  ) async {
     await _pump(tester);
     final titles = [
       'Carrera de caballos',
@@ -126,7 +135,20 @@ void main() {
       'Cifras Locas',
     ];
     expect([for (final g in gameModules) g.title], titles);
-    final ys = [for (final t in titles) tester.getTopLeft(find.text(t)).dy];
+    // En pantalla van agrupados por familias (D37).
+    final enPantalla = [
+      'Carrera de caballos',
+      'El Infiltrado',
+      '¿Quién es más probable?',
+      'Yo nunca',
+      '¿De quién es?',
+      '¿Qué preferirías?',
+      'Abecedario',
+      'Trivia',
+      'Geografía',
+      'Cifras Locas',
+    ];
+    final ys = [for (final t in enPantalla) tester.getTopLeft(find.text(t)).dy];
     expect(ys, [...ys]..sort());
     expect(find.text('Copa de la noche'), findsNothing);
     expect(find.text('Ver Copa'), findsNothing);
@@ -135,7 +157,9 @@ void main() {
     expect(find.byTooltip('Copa de la noche'), findsNothing);
   });
 
-  testWidgets('home: con la Copa activada (flag) vuelve el icono de la Copa', (tester) async {
+  testWidgets('home: con la Copa activada (flag) vuelve el icono de la Copa', (
+    tester,
+  ) async {
     await _pump(tester, cup: true);
     expect(find.byTooltip('Copa de la noche'), findsOneWidget);
   });
@@ -159,14 +183,13 @@ void main() {
 }
 
 void carreraEnTodosLosModosTests() {
-  testWidgets('home: la Carrera es la primera en Puntos y en Tragos', (tester) async {
+  testWidgets('home: la Carrera es la primera en Puntos y en Tragos', (
+    tester,
+  ) async {
     await _pump(tester);
     expect(gamesFor(ConsequenceMode.puntos).first.id, 'carrera');
     expect(find.text('Carrera de caballos'), findsOneWidget);
-    await _pump(
-      tester,
-      prefsValues: {'settings.adultConfirmed.v1': true},
-    );
+    await _pump(tester, prefsValues: {'settings.adultConfirmed.v1': true});
     expect(gamesFor(ConsequenceMode.tragos).first.id, 'carrera');
     expect(find.text('Carrera de caballos'), findsOneWidget);
   });

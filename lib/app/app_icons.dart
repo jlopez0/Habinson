@@ -48,14 +48,14 @@ Widget _duo(
 enum GameIconKind {
   carrera('carrera', AppColors.gameMostaza),
   infiltrado('infiltrado', AppColors.gameMostaza),
-  trivia('trivia', AppColors.gameMostaza),
-  geografia('geografia', AppColors.gameGranate),
+  trivia('trivia', AppColors.gameAzul),
+  geografia('geografia', AppColors.gameAzul),
   abecedario('abecedario', AppColors.gameAzul),
-  quienEsMasProbable('quien-es-mas-probable', AppColors.gameAzul),
+  quienEsMasProbable('quien-es-mas-probable', AppColors.gameGranate),
   quePreferirias('que-preferirias', AppColors.gameGranate),
   yoNunca('yo-nunca', AppColors.gameGranate),
   cifras('cifras', AppColors.gameAzul),
-  deQuienEs('de-quien-es', AppColors.gameAzul),
+  deQuienEs('de-quien-es', AppColors.gameGranate),
   copa('copa', AppColors.brass);
 
   const GameIconKind(this.id, this.color);

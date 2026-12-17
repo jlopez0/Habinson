@@ -12,8 +12,8 @@ import '../domain/geo_map.dart';
 import '../domain/quiz.dart';
 import '../geo_data.dart';
 
-const geoColor = AppColors.gameGranate;
-const geoAccent = AppColors.gameGranateClaro;
+const geoColor = AppColors.gameAzul;
+const geoAccent = AppColors.gameAzulClaro;
 
 /// Bandera con su proporción real, centrada en un marco 4:3 para que el diseño no salte.
 class FlagView extends StatelessWidget {

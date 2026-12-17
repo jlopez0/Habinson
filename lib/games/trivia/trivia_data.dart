@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/storage.dart';
 import '../../app/theme.dart';
 
-const triviaColor = AppColors.gameMostaza;
+const triviaColor = AppColors.gameAzul;
 const triviaAsset = 'assets/content/es/trivia.json';
 
 /// El `name` de cada categoría es también el id de su `CategoryIcon`.

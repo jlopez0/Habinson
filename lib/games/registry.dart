@@ -19,7 +19,7 @@ const List<GameModule> gameModules = [
     id: 'quien-es-mas-probable',
     title: '¿Quién es más probable?',
     subtitle: 'Señalad sin piedad',
-    color: AppColors.gameAzul,
+    color: AppColors.gameGranate,
     contentAsset: 'assets/content/es/quien_es_mas_probable.json',
     style: PromptCardStyle.question,
     rule: 'A la de tres, todos señalan. Al más señalado le toca lo que diga la carta',
