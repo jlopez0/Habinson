@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/consequences/adult_dialog.dart';
 import '../core/consequences/consequence_texts.dart';
 import '../core/consequences/consequences.dart';
 import '../core/consequences/sorbos_flag.dart';
@@ -54,6 +55,25 @@ class WelcomeScreen extends ConsumerWidget {
     }
   }
 
+  /// "Tengo 18 o más": confirma la edad y deja Tragos activo (D38).
+  void _confirm(BuildContext context, WidgetRef ref) {
+    final settings = ref.read(settingsProvider.notifier);
+    settings.confirmAdult();
+    if (ref.read(sorbosEnabledProvider)) {
+      settings.setConsequenceMode(ConsequenceMode.tragos);
+      showTragosModerationNotice(context);
+    }
+    ref.read(onboardingProvider.notifier).markWelcomeSeen();
+  }
+
+  /// "Seguir sin +18": Puntos y sin Atrevido.
+  void _decline(WidgetRef ref) {
+    ref
+        .read(settingsProvider.notifier)
+        .setConsequenceMode(ConsequenceMode.puntos);
+    ref.read(onboardingProvider.notifier).markWelcomeSeen();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
@@ -102,6 +122,12 @@ class WelcomeScreen extends ConsumerWidget {
                     style: text.headlineSmall,
                   ),
                   const SizedBox(height: 8),
+                  Text(
+                    welcomeAdultLine,
+                    textAlign: TextAlign.center,
+                    style: text.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
                   // Sin +18 confirmado o en Puntos, texto neutro (D35): sin beber ni agua.
                   if (ref.watch(sorbosEnabledProvider) &&
                       ref.watch(
@@ -127,7 +153,7 @@ class WelcomeScreen extends ConsumerWidget {
                         color: AppColors.textMuted,
                       ),
                     ),
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 32),
                   TextButton(
                     key: const Key('welcome-privacy'),
                     onPressed: () => _openPrivacy(context),
@@ -136,9 +162,14 @@ class WelcomeScreen extends ConsumerWidget {
                   const SizedBox(height: 8),
                   FilledButton(
                     key: const Key('welcome-continue'),
-                    onPressed: () =>
-                        ref.read(onboardingProvider.notifier).markWelcomeSeen(),
-                    child: const Text('Entendido'),
+                    onPressed: () => _confirm(context, ref),
+                    child: const Text(adultDialogConfirm),
+                  ),
+                  const SizedBox(height: 4),
+                  TextButton(
+                    key: const Key('welcome-decline'),
+                    onPressed: () => _decline(ref),
+                    child: const Text(adultDialogDecline),
                   ),
                 ],
               ),

@@ -325,3 +325,8 @@ Pendiente de que lo valide Javier: el valor de 10 fichas.
 - **Motivo**: el esquema C (tres colores rotando) no convencía. Javier eligió la variante E de seis bocetos. El color pasa a significar familia, no posición.
 - **Reglas**: cada juego usa el color de su familia (`test/theme_contrast_test.dart` lo vigila). Sustituye la regla de "vecinos distintos" de D36. Verde y morado quedan en la paleta sin uso en el menú.
 - **Pendiente**: icono de lanzador y capturas de tienda con este aspecto.
+
+## D38 · El +18 se confirma en la bienvenida (2026-12-17)
+- **Decisión**: la primera pantalla pasa de "Entendido" a "Tengo 18 o más" (confirma la edad y deja Tragos activo) y "Seguir sin +18" (Puntos, sin Atrevido). El selector de modo de la home y de Ajustes y el diálogo +18 de `ensureAdult` se mantienen. Texto de la pantalla: "Esta app es solo para mayores de 18." más la línea neutra de siempre (sin alcohol antes de confirmar).
+- **Motivo**: la app ya es 18+ en las tiendas y la gente no entra en Ajustes; así Tragos es de verdad el modo por defecto sin quitar la barrera de edad (argumento de cumplimiento #3/#6). Puntos se queda: respaldo si Apple rechaza por 4.3(b), modo de la Mesa y de las capturas.
+- **Cambia respecto a D35**: antes el +18 se pedía al tocar Tragos; ahora se pide una vez al abrir. Las instalaciones existentes no vuelven a ver la bienvenida: conservan su modo.
