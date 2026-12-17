@@ -2311,6 +2311,2963 @@
     "Kitt Khan",
     "Adel Khan"
    ]
+  },
+  {
+   "id": "p2-his01",
+   "cat": "historia",
+   "q": "¿Qué imperio construyó el Coliseo de Roma?",
+   "a": "Romano",
+   "w": [
+    "Otomano",
+    "Persa",
+    "Bizantino"
+   ]
+  },
+  {
+   "id": "p2-his03",
+   "cat": "historia",
+   "q": "¿Quién fue el primer emperador de Roma?",
+   "a": "Augusto",
+   "w": [
+    "Julio César",
+    "Nerón",
+    "Trajano"
+   ]
+  },
+  {
+   "id": "p2-his04",
+   "cat": "historia",
+   "q": "¿Qué país lanzó la bomba atómica sobre Hiroshima?",
+   "a": "Estados Unidos",
+   "w": [
+    "Alemania",
+    "Unión Soviética",
+    "Reino Unido"
+   ]
+  },
+  {
+   "id": "p2-his05",
+   "cat": "historia",
+   "q": "¿En qué año terminó la Segunda Guerra Mundial?",
+   "a": "1945",
+   "w": [
+    "1943",
+    "1947",
+    "1939"
+   ]
+  },
+  {
+   "id": "p2-his07",
+   "cat": "historia",
+   "q": "¿Qué navegante completó la primera vuelta al mundo tras la muerte de Magallanes?",
+   "a": "Juan Sebastián Elcano",
+   "w": [
+    "Hernán Cortés",
+    "Vasco da Gama",
+    "Francisco Pizarro"
+   ]
+  },
+  {
+   "id": "p2-his09",
+   "cat": "historia",
+   "q": "¿Cómo se llamaba la capital del Imperio azteca?",
+   "a": "Tenochtitlan",
+   "w": [
+    "Cuzco",
+    "Teotihuacan",
+    "Chichén Itzá"
+   ]
+  },
+  {
+   "id": "p2-his11",
+   "cat": "historia",
+   "q": "¿Qué dinastía reinaba en Francia en tiempos de Luis XIV, el Rey Sol?",
+   "a": "Borbón",
+   "w": [
+    "Tudor",
+    "Habsburgo",
+    "Estuardo"
+   ]
+  },
+  {
+   "id": "p2-his12",
+   "cat": "historia",
+   "q": "¿Qué gran guerra comenzó en 1914?",
+   "a": "Primera Guerra Mundial",
+   "w": [
+    "Guerra de los Cien Años",
+    "Revolución rusa",
+    "Guerra Fría"
+   ]
+  },
+  {
+   "id": "p2-his13",
+   "cat": "historia",
+   "q": "¿Qué rey español era conocido como \"el Prudente\"?",
+   "a": "Felipe II",
+   "w": [
+    "Carlos I",
+    "Felipe IV",
+    "Alfonso X"
+   ]
+  },
+  {
+   "id": "p2-his14",
+   "cat": "historia",
+   "q": "¿Cómo se llamaba la última reina del Egipto de los faraones?",
+   "a": "Cleopatra VII",
+   "w": [
+    "Nefertiti",
+    "Hatshepsut",
+    "Isis"
+   ]
+  },
+  {
+   "id": "p2-his15",
+   "cat": "historia",
+   "q": "¿Qué civilización construyó las pirámides de Guiza?",
+   "a": "Egipcia",
+   "w": [
+    "Maya",
+    "Sumeria",
+    "Romana"
+   ]
+  },
+  {
+   "id": "p2-his16",
+   "cat": "historia",
+   "q": "¿Quién fue el líder de la Alemania nazi?",
+   "a": "Adolf Hitler",
+   "w": [
+    "Otto von Bismarck",
+    "Guillermo II",
+    "Erich Honecker"
+   ]
+  },
+  {
+   "id": "p2-his17",
+   "cat": "historia",
+   "q": "¿Qué rey de Aragón conquistó Mallorca y Valencia?",
+   "a": "Jaime I",
+   "w": [
+    "Fernando II",
+    "Alfonso V",
+    "Pedro IV"
+   ]
+  },
+  {
+   "id": "p2-his18",
+   "cat": "historia",
+   "q": "¿En qué batalla fue derrotado Napoleón definitivamente en 1815?",
+   "a": "Waterloo",
+   "w": [
+    "Trafalgar",
+    "Austerlitz",
+    "Leipzig"
+   ]
+  },
+  {
+   "id": "p2-his19",
+   "cat": "historia",
+   "q": "¿Qué rey francés fue guillotinado en 1793?",
+   "a": "Luis XVI",
+   "w": [
+    "Luis XIV",
+    "Carlos X",
+    "Luis XVIII"
+   ]
+  },
+  {
+   "id": "p2-his20",
+   "cat": "historia",
+   "q": "¿Quién gobernó España como dictador entre 1939 y 1975?",
+   "a": "Francisco Franco",
+   "w": [
+    "Miguel Primo de Rivera",
+    "Manuel Azaña",
+    "Alfonso XIII"
+   ]
+  },
+  {
+   "id": "p2-his21",
+   "cat": "historia",
+   "q": "¿En qué continente nació la civilización sumeria?",
+   "a": "Asia",
+   "w": [
+    "África",
+    "Europa",
+    "América"
+   ]
+  },
+  {
+   "id": "p2-his22",
+   "cat": "historia",
+   "q": "¿Qué tratado de 1494 repartió el Nuevo Mundo entre España y Portugal?",
+   "a": "Tordesillas",
+   "w": [
+    "Utrecht",
+    "Versalles",
+    "Westfalia"
+   ]
+  },
+  {
+   "id": "p2-his23",
+   "cat": "historia",
+   "q": "¿Qué primera ministra británica era conocida como la Dama de Hierro?",
+   "a": "Margaret Thatcher",
+   "w": [
+    "Theresa May",
+    "Indira Gandhi",
+    "Golda Meir"
+   ]
+  },
+  {
+   "id": "p2-hish01",
+   "cat": "historia",
+   "q": "¿En qué año se firmó la Carta Magna en Inglaterra?",
+   "a": "1215",
+   "w": [
+    "1066",
+    "1315",
+    "1415"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-hish02",
+   "cat": "historia",
+   "q": "¿Qué emperador romano dividió el Imperio entre sus hijos al morir en el año 395?",
+   "a": "Teodosio I",
+   "w": [
+    "Constantino",
+    "Diocleciano",
+    "Justiniano"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-hish03",
+   "cat": "historia",
+   "q": "¿Qué sultán otomano conquistó Constantinopla?",
+   "a": "Mehmed II",
+   "w": [
+    "Solimán el Magnífico",
+    "Selim I",
+    "Bayaceto I"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-hish04",
+   "cat": "historia",
+   "q": "¿En qué año se libró la batalla de las Navas de Tolosa?",
+   "a": "1212",
+   "w": [
+    "1085",
+    "1236",
+    "1492"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-hish05",
+   "cat": "historia",
+   "q": "¿Qué tratado puso fin a la Guerra de los Treinta Años en 1648?",
+   "a": "Paz de Westfalia",
+   "w": [
+    "Paz de Utrecht",
+    "Tratado de Versalles",
+    "Congreso de Viena"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-hish06",
+   "cat": "historia",
+   "q": "¿Qué país fue el primero en conceder el voto a las mujeres a nivel nacional, en 1893?",
+   "a": "Nueva Zelanda",
+   "w": [
+    "Reino Unido",
+    "Estados Unidos",
+    "Finlandia"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-hish07",
+   "cat": "historia",
+   "q": "¿Cómo se llamó la guerra civil inglesa entre las casas de Lancaster y York?",
+   "a": "Guerra de las Dos Rosas",
+   "w": [
+    "Guerra de los Cien Años",
+    "Guerra de los Treinta Años",
+    "Guerra de Sucesión"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-cie02",
+   "cat": "ciencia",
+   "q": "¿Qué gas necesitan las personas para respirar?",
+   "a": "Oxígeno",
+   "w": [
+    "Helio",
+    "Hidrógeno",
+    "Metano"
+   ]
+  },
+  {
+   "id": "p2-cie03",
+   "cat": "ciencia",
+   "q": "¿Qué órgano bombea la sangre por el cuerpo?",
+   "a": "Corazón",
+   "w": [
+    "Hígado",
+    "Pulmón",
+    "Riñón"
+   ]
+  },
+  {
+   "id": "p2-cie04",
+   "cat": "ciencia",
+   "q": "¿A cuántos grados centígrados hierve el agua al nivel del mar?",
+   "a": "100",
+   "w": [
+    "90",
+    "120",
+    "80"
+   ]
+  },
+  {
+   "id": "p2-cie06",
+   "cat": "ciencia",
+   "q": "¿Qué es la Vía Láctea?",
+   "a": "Una galaxia",
+   "w": [
+    "Una estrella",
+    "Un planeta",
+    "Un cometa"
+   ]
+  },
+  {
+   "id": "p2-cie07",
+   "cat": "ciencia",
+   "q": "¿En qué parte de la célula está el ADN?",
+   "a": "Núcleo",
+   "w": [
+    "Citoplasma",
+    "Ribosoma",
+    "Vacuola"
+   ]
+  },
+  {
+   "id": "p2-cie08",
+   "cat": "ciencia",
+   "q": "¿En qué unidad se mide la fuerza?",
+   "a": "Newton",
+   "w": [
+    "Julio",
+    "Vatio",
+    "Pascal"
+   ]
+  },
+  {
+   "id": "p2-cie13",
+   "cat": "ciencia",
+   "q": "¿Qué fuerza nos mantiene pegados al suelo?",
+   "a": "Gravedad",
+   "w": [
+    "Magnetismo",
+    "Fricción",
+    "Inercia"
+   ]
+  },
+  {
+   "id": "p2-cie14",
+   "cat": "ciencia",
+   "q": "¿Qué elemento químico tiene el símbolo H?",
+   "a": "Hidrógeno",
+   "w": [
+    "Helio",
+    "Hierro",
+    "Mercurio"
+   ]
+  },
+  {
+   "id": "p2-cieh01",
+   "cat": "ciencia",
+   "q": "¿Cuál es el número atómico del carbono?",
+   "a": "6",
+   "w": [
+    "8",
+    "12",
+    "14"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-cieh02",
+   "cat": "ciencia",
+   "q": "¿Qué partícula del átomo tiene carga negativa?",
+   "a": "Electrón",
+   "w": [
+    "Protón",
+    "Neutrón",
+    "Fotón"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-cieh04",
+   "cat": "ciencia",
+   "q": "¿Cuál es la velocidad aproximada de la luz en el vacío?",
+   "a": "300.000 km/s",
+   "w": [
+    "150.000 km/s",
+    "30.000 km/s",
+    "3.000.000 km/s"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-cieh05",
+   "cat": "ciencia",
+   "q": "¿Qué elemento químico tiene el símbolo Fe?",
+   "a": "Hierro",
+   "w": [
+    "Flúor",
+    "Fósforo",
+    "Francio"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-cieh06",
+   "cat": "ciencia",
+   "q": "¿En qué capa de la atmósfera se encuentra la capa de ozono?",
+   "a": "Estratosfera",
+   "w": [
+    "Troposfera",
+    "Mesosfera",
+    "Termosfera"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-cieh08",
+   "cat": "ciencia",
+   "q": "¿Qué pH tiene el agua pura?",
+   "a": "7",
+   "w": [
+    "0",
+    "5",
+    "14"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-nat04",
+   "cat": "naturaleza",
+   "q": "¿Qué animal produce la seda?",
+   "a": "Gusano de seda",
+   "w": [
+    "Abeja",
+    "Hormiga",
+    "Escarabajo"
+   ]
+  },
+  {
+   "id": "p2-nat07",
+   "cat": "naturaleza",
+   "q": "¿Qué árbol da bellotas?",
+   "a": "Encina",
+   "w": [
+    "Pino",
+    "Olivo",
+    "Abeto"
+   ]
+  },
+  {
+   "id": "p2-nat08",
+   "cat": "naturaleza",
+   "q": "¿Qué tipo de animal es la ballena?",
+   "a": "Mamífero",
+   "w": [
+    "Pez",
+    "Reptil",
+    "Anfibio"
+   ]
+  },
+  {
+   "id": "p2-nat09",
+   "cat": "naturaleza",
+   "q": "¿En qué continente está el río Amazonas?",
+   "a": "América del Sur",
+   "w": [
+    "África",
+    "Asia",
+    "América del Norte"
+   ]
+  },
+  {
+   "id": "p2-nat10",
+   "cat": "naturaleza",
+   "q": "¿Cómo se llama la cría de la rana?",
+   "a": "Renacuajo",
+   "w": [
+    "Alevín",
+    "Gazapo",
+    "Polluelo"
+   ]
+  },
+  {
+   "id": "p2-nat11",
+   "cat": "naturaleza",
+   "q": "¿Qué animal es el que tiene rayas blancas y negras?",
+   "a": "Cebra",
+   "w": [
+    "Leopardo",
+    "Jirafa",
+    "Antílope"
+   ]
+  },
+  {
+   "id": "p2-nat12",
+   "cat": "naturaleza",
+   "q": "¿Qué parte de la planta absorbe el agua del suelo?",
+   "a": "Raíz",
+   "w": [
+    "Hoja",
+    "Flor",
+    "Tallo"
+   ]
+  },
+  {
+   "id": "p2-nat13",
+   "cat": "naturaleza",
+   "q": "¿Qué estación del año viene después del invierno?",
+   "a": "Primavera",
+   "w": [
+    "Verano",
+    "Otoño",
+    "Invierno"
+   ]
+  },
+  {
+   "id": "p2-nat14",
+   "cat": "naturaleza",
+   "q": "¿Qué ave es símbolo de la paz?",
+   "a": "Paloma",
+   "w": [
+    "Águila",
+    "Cisne",
+    "Golondrina"
+   ]
+  },
+  {
+   "id": "p2-nat15",
+   "cat": "naturaleza",
+   "q": "¿Qué animal tiene trompa?",
+   "a": "Elefante",
+   "w": [
+    "Jirafa",
+    "Hipopótamo",
+    "Rinoceronte"
+   ]
+  },
+  {
+   "id": "p2-nat16",
+   "cat": "naturaleza",
+   "q": "¿Cómo se llama el proceso con el que las plantas fabrican su alimento con la luz?",
+   "a": "Fotosíntesis",
+   "w": [
+    "Respiración",
+    "Digestión",
+    "Germinación"
+   ]
+  },
+  {
+   "id": "p2-nat17",
+   "cat": "naturaleza",
+   "q": "¿Cuántas patas tiene un insecto?",
+   "a": "6",
+   "w": [
+    "4",
+    "8",
+    "10"
+   ]
+  },
+  {
+   "id": "p2-nath01",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el ave más grande del mundo?",
+   "a": "Avestruz",
+   "w": [
+    "Emú",
+    "Cóndor",
+    "Albatros"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-nath02",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el lago más profundo del mundo?",
+   "a": "Baikal",
+   "w": [
+    "Victoria",
+    "Titicaca",
+    "Superior"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-nath03",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el mayor arrecife de coral del mundo?",
+   "a": "Gran Barrera de Coral",
+   "w": [
+    "Arrecife Mesoamericano",
+    "Mar Rojo",
+    "Atolón de Aldabra"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-nath04",
+   "cat": "naturaleza",
+   "q": "¿Qué mamífero marino tiene un colmillo en espiral que parece un cuerno?",
+   "a": "Narval",
+   "w": [
+    "Beluga",
+    "Morsa",
+    "Orca"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-nath05",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el mayor felino del mundo?",
+   "a": "Tigre",
+   "w": [
+    "León",
+    "Jaguar",
+    "Puma"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-nath06",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el río con más caudal del mundo?",
+   "a": "Amazonas",
+   "w": [
+    "Nilo",
+    "Misisipi",
+    "Yangtsé"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-nath07",
+   "cat": "naturaleza",
+   "q": "¿Qué ave puede volar hacia atrás?",
+   "a": "Colibrí",
+   "w": [
+    "Golondrina",
+    "Vencejo",
+    "Gaviota"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-art02",
+   "cat": "arte",
+   "q": "¿Quién compuso la Novena Sinfonía?",
+   "a": "Beethoven",
+   "w": [
+    "Mozart",
+    "Bach",
+    "Chopin"
+   ]
+  },
+  {
+   "id": "p2-art03",
+   "cat": "arte",
+   "q": "¿En qué museo se expone Las Meninas?",
+   "a": "Museo del Prado",
+   "w": [
+    "Museo Reina Sofía",
+    "Museo del Louvre",
+    "Museo Thyssen"
+   ]
+  },
+  {
+   "id": "p2-art04",
+   "cat": "arte",
+   "q": "¿Quién escribió La casa de Bernarda Alba?",
+   "a": "Federico García Lorca",
+   "w": [
+    "Antonio Machado",
+    "Miguel Hernández",
+    "Rafael Alberti"
+   ]
+  },
+  {
+   "id": "p2-art05",
+   "cat": "arte",
+   "q": "¿Qué instrumento tiene teclas blancas y negras?",
+   "a": "Piano",
+   "w": [
+    "Violín",
+    "Flauta",
+    "Batería"
+   ]
+  },
+  {
+   "id": "p2-art06",
+   "cat": "arte",
+   "q": "¿Quién compuso Las cuatro estaciones?",
+   "a": "Vivaldi",
+   "w": [
+    "Bach",
+    "Haydn",
+    "Verdi"
+   ]
+  },
+  {
+   "id": "p2-art07",
+   "cat": "arte",
+   "q": "¿De qué región de España es originario el flamenco?",
+   "a": "Andalucía",
+   "w": [
+    "Galicia",
+    "Cataluña",
+    "Aragón"
+   ]
+  },
+  {
+   "id": "p2-art09",
+   "cat": "arte",
+   "q": "¿Qué pintor es famoso por sus relojes blandos?",
+   "a": "Salvador Dalí",
+   "w": [
+    "Joan Miró",
+    "René Magritte",
+    "Pablo Picasso"
+   ]
+  },
+  {
+   "id": "p2-art10",
+   "cat": "arte",
+   "q": "¿Cuántas notas musicales hay en la escala básica?",
+   "a": "7",
+   "w": [
+    "5",
+    "8",
+    "12"
+   ]
+  },
+  {
+   "id": "p2-art11",
+   "cat": "arte",
+   "q": "¿Qué escritor creó a Sherlock Holmes?",
+   "a": "Arthur Conan Doyle",
+   "w": [
+    "Agatha Christie",
+    "Edgar Allan Poe",
+    "Charles Dickens"
+   ]
+  },
+  {
+   "id": "p2-art12",
+   "cat": "arte",
+   "q": "¿En qué ciudad está la Sagrada Familia?",
+   "a": "Barcelona",
+   "w": [
+    "Madrid",
+    "Valencia",
+    "Sevilla"
+   ]
+  },
+  {
+   "id": "p2-art13",
+   "cat": "arte",
+   "q": "¿Quién compuso la ópera La flauta mágica?",
+   "a": "Mozart",
+   "w": [
+    "Verdi",
+    "Wagner",
+    "Puccini"
+   ]
+  },
+  {
+   "id": "p2-arth01",
+   "cat": "arte",
+   "q": "¿Quién pintó El jardín de las delicias?",
+   "a": "El Bosco",
+   "w": [
+    "Brueghel",
+    "Durero",
+    "Van Eyck"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-arth02",
+   "cat": "arte",
+   "q": "¿Qué arquitecto diseñó el Museo Guggenheim de Bilbao?",
+   "a": "Frank Gehry",
+   "w": [
+    "Santiago Calatrava",
+    "Norman Foster",
+    "Rafael Moneo"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-arth03",
+   "cat": "arte",
+   "q": "¿Quién escribió La Regenta?",
+   "a": "Leopoldo Alas \"Clarín\"",
+   "w": [
+    "Benito Pérez Galdós",
+    "Emilia Pardo Bazán",
+    "Juan Valera"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-arth04",
+   "cat": "arte",
+   "q": "¿Qué movimiento artístico nació con el cuadro \"Impresión, sol naciente\" de Monet?",
+   "a": "Impresionismo",
+   "w": [
+    "Cubismo",
+    "Fauvismo",
+    "Surrealismo"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-arth05",
+   "cat": "arte",
+   "q": "¿Quién compuso el ballet El lago de los cisnes?",
+   "a": "Chaikovski",
+   "w": [
+    "Stravinski",
+    "Prokófiev",
+    "Rajmáninov"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-arth06",
+   "cat": "arte",
+   "q": "¿Quién escribió la Odisea?",
+   "a": "Homero",
+   "w": [
+    "Virgilio",
+    "Sófocles",
+    "Hesíodo"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-arth07",
+   "cat": "arte",
+   "q": "¿Qué pintor creó el cubismo junto con Picasso?",
+   "a": "Georges Braque",
+   "w": [
+    "Henri Matisse",
+    "Paul Cézanne",
+    "Marc Chagall"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-arth08",
+   "cat": "arte",
+   "q": "¿Quién escribió Pedro Páramo?",
+   "a": "Juan Rulfo",
+   "w": [
+    "Carlos Fuentes",
+    "Octavio Paz",
+    "Mario Benedetti"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-dep02",
+   "cat": "deporte",
+   "q": "¿Qué torneo de tenis se juega sobre hierba en Londres?",
+   "a": "Wimbledon",
+   "w": [
+    "Roland Garros",
+    "US Open",
+    "Open de Australia"
+   ]
+  },
+  {
+   "id": "p2-dep04",
+   "cat": "deporte",
+   "q": "¿De qué país es el sumo?",
+   "a": "Japón",
+   "w": [
+    "China",
+    "Corea del Sur",
+    "Tailandia"
+   ]
+  },
+  {
+   "id": "p2-dep05",
+   "cat": "deporte",
+   "q": "¿Cuántos puntos vale un triple en baloncesto?",
+   "a": "3",
+   "w": [
+    "2",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "id": "p2-dep07",
+   "cat": "deporte",
+   "q": "¿Cuántos kilómetros mide una maratón?",
+   "a": "42,195",
+   "w": [
+    "40",
+    "21,097",
+    "50"
+   ]
+  },
+  {
+   "id": "p2-dep08",
+   "cat": "deporte",
+   "q": "¿Qué tenista español ganó 22 torneos de Grand Slam?",
+   "a": "Rafa Nadal",
+   "w": [
+    "Carlos Alcaraz",
+    "David Ferrer",
+    "Juan Carlos Ferrero"
+   ]
+  },
+  {
+   "id": "p2-dep09",
+   "cat": "deporte",
+   "q": "¿Qué equipo de fútbol es conocido como \"los blancos\"?",
+   "a": "Real Madrid",
+   "w": [
+    "Atlético de Madrid",
+    "FC Barcelona",
+    "Valencia"
+   ]
+  },
+  {
+   "id": "p2-dep10",
+   "cat": "deporte",
+   "q": "¿En qué deporte hay \"strikes\" y \"home runs\"?",
+   "a": "Béisbol",
+   "w": [
+    "Críquet",
+    "Hockey",
+    "Rugby"
+   ]
+  },
+  {
+   "id": "p2-dep11",
+   "cat": "deporte",
+   "q": "¿Cuántos minutos dura un partido de fútbol sin prórroga?",
+   "a": "90",
+   "w": [
+    "80",
+    "100",
+    "120"
+   ]
+  },
+  {
+   "id": "p2-dep12",
+   "cat": "deporte",
+   "q": "¿Qué nadador estadounidense es el mayor ganador de medallas de oro olímpicas?",
+   "a": "Michael Phelps",
+   "w": [
+    "Mark Spitz",
+    "Ian Thorpe",
+    "Ryan Lochte"
+   ]
+  },
+  {
+   "id": "p2-dep13",
+   "cat": "deporte",
+   "q": "¿En qué país nació el fútbol moderno?",
+   "a": "Inglaterra",
+   "w": [
+    "Brasil",
+    "Italia",
+    "España"
+   ]
+  },
+  {
+   "id": "p2-dep14",
+   "cat": "deporte",
+   "q": "¿En qué deporte se disputa el Tour de Francia?",
+   "a": "Ciclismo",
+   "w": [
+    "Atletismo",
+    "Automovilismo",
+    "Natación"
+   ]
+  },
+  {
+   "id": "p2-dep15",
+   "cat": "deporte",
+   "q": "¿Cómo se llama el estadio del FC Barcelona?",
+   "a": "Camp Nou",
+   "w": [
+    "Mestalla",
+    "San Mamés",
+    "Metropolitano"
+   ]
+  },
+  {
+   "id": "p2-dep16",
+   "cat": "deporte",
+   "q": "¿En qué deporte se usa un disco llamado \"puck\"?",
+   "a": "Hockey sobre hielo",
+   "w": [
+    "Béisbol",
+    "Golf",
+    "Waterpolo"
+   ]
+  },
+  {
+   "id": "p2-dep19",
+   "cat": "deporte",
+   "q": "¿A qué altura está el aro de una canasta de baloncesto?",
+   "a": "3,05 m",
+   "w": [
+    "2,75 m",
+    "3,50 m",
+    "2,50 m"
+   ]
+  },
+  {
+   "id": "p2-dep20",
+   "cat": "deporte",
+   "q": "¿Qué deporte practica Pau Gasol?",
+   "a": "Baloncesto",
+   "w": [
+    "Balonmano",
+    "Voleibol",
+    "Fútbol"
+   ]
+  },
+  {
+   "id": "p2-deph01",
+   "cat": "deporte",
+   "q": "¿Qué país organizó el primer Mundial de fútbol, en 1930?",
+   "a": "Uruguay",
+   "w": [
+    "Brasil",
+    "Italia",
+    "Argentina"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-deph02",
+   "cat": "deporte",
+   "q": "¿Cuántos jugadores de un equipo de rugby a 15 están en el campo?",
+   "a": "15",
+   "w": [
+    "11",
+    "13",
+    "18"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-deph03",
+   "cat": "deporte",
+   "q": "¿Cuántos metros mide una vuelta a una pista de atletismo olímpica?",
+   "a": "400",
+   "w": [
+    "200",
+    "500",
+    "1.000"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-deph04",
+   "cat": "deporte",
+   "q": "¿En qué ciudad se celebraron los Juegos Olímpicos de 2016?",
+   "a": "Río de Janeiro",
+   "w": [
+    "Londres",
+    "Tokio",
+    "Pekín"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-deph05",
+   "cat": "deporte",
+   "q": "¿Qué ciclista ganó cinco Tours de Francia seguidos de 1991 a 1995?",
+   "a": "Miguel Indurain",
+   "w": [
+    "Pedro Delgado",
+    "Eddy Merckx",
+    "Bernard Hinault"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-deph06",
+   "cat": "deporte",
+   "q": "¿Cuántos puntos vale un ensayo en el rugby a 15?",
+   "a": "5",
+   "w": [
+    "3",
+    "7",
+    "2"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-deph07",
+   "cat": "deporte",
+   "q": "¿Qué torneo de golf entrega la chaqueta verde?",
+   "a": "Masters de Augusta",
+   "w": [
+    "Open Británico",
+    "US Open",
+    "Ryder Cup"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-oci01",
+   "cat": "ocio",
+   "q": "¿Cómo se llama el fontanero más famoso de Nintendo?",
+   "a": "Mario",
+   "w": [
+    "Luigi",
+    "Wario",
+    "Sonic"
+   ]
+  },
+  {
+   "id": "p2-oci02",
+   "cat": "ocio",
+   "q": "¿Qué cantante es conocida como la Reina del Pop?",
+   "a": "Madonna",
+   "w": [
+    "Beyoncé",
+    "Whitney Houston",
+    "Rihanna"
+   ]
+  },
+  {
+   "id": "p2-oci03",
+   "cat": "ocio",
+   "q": "¿De qué color es Pikachu?",
+   "a": "Amarillo",
+   "w": [
+    "Rojo",
+    "Azul",
+    "Naranja"
+   ]
+  },
+  {
+   "id": "p2-oci06",
+   "cat": "ocio",
+   "q": "¿Cómo se llama el mago de gafas redondas de Hogwarts?",
+   "a": "Harry Potter",
+   "w": [
+    "Hermione Granger",
+    "Draco Malfoy",
+    "Neville Longbottom"
+   ]
+  },
+  {
+   "id": "p2-oci07",
+   "cat": "ocio",
+   "q": "¿Qué serie tiene dragones y el Trono de Hierro?",
+   "a": "Juego de tronos",
+   "w": [
+    "The Witcher",
+    "Vikingos",
+    "Narcos"
+   ]
+  },
+  {
+   "id": "p2-oci08",
+   "cat": "ocio",
+   "q": "¿Qué videojuego permite construir con bloques cualquier cosa?",
+   "a": "Minecraft",
+   "w": [
+    "Fortnite",
+    "Roblox",
+    "Tetris"
+   ]
+  },
+  {
+   "id": "p2-oci09",
+   "cat": "ocio",
+   "q": "¿Cuántas casillas tiene un tablero de ajedrez?",
+   "a": "64",
+   "w": [
+    "81",
+    "100",
+    "49"
+   ]
+  },
+  {
+   "id": "p2-oci10",
+   "cat": "ocio",
+   "q": "¿Qué dibujo animado vive en una piña debajo del mar?",
+   "a": "Bob Esponja",
+   "w": [
+    "Patricio Estrella",
+    "Calamardo",
+    "Don Cangrejo"
+   ]
+  },
+  {
+   "id": "p2-oci11",
+   "cat": "ocio",
+   "q": "¿Quién canta \"Despacito\"?",
+   "a": "Luis Fonsi",
+   "w": [
+    "Maluma",
+    "J Balvin",
+    "Enrique Iglesias"
+   ]
+  },
+  {
+   "id": "p2-oci12",
+   "cat": "ocio",
+   "q": "¿De qué país es el grupo ABBA?",
+   "a": "Suecia",
+   "w": [
+    "Noruega",
+    "Dinamarca",
+    "Finlandia"
+   ]
+  },
+  {
+   "id": "p2-oci13",
+   "cat": "ocio",
+   "q": "¿Cómo se llama el ogro verde de las películas de DreamWorks?",
+   "a": "Shrek",
+   "w": [
+    "Grinch",
+    "Gru",
+    "Hulk"
+   ]
+  },
+  {
+   "id": "p2-oci15",
+   "cat": "ocio",
+   "q": "¿Qué actor interpretó a Jack en Titanic?",
+   "a": "Leonardo DiCaprio",
+   "w": [
+    "Brad Pitt",
+    "Johnny Depp",
+    "Matt Damon"
+   ]
+  },
+  {
+   "id": "p2-oci16",
+   "cat": "ocio",
+   "q": "¿Qué cantante es conocida por la canción \"Shake It Off\"?",
+   "a": "Taylor Swift",
+   "w": [
+    "Katy Perry",
+    "Adele",
+    "Lady Gaga"
+   ]
+  },
+  {
+   "id": "p2-oci17",
+   "cat": "ocio",
+   "q": "¿Qué princesa de Disney pierde una zapatilla de cristal?",
+   "a": "Cenicienta",
+   "w": [
+    "Blancanieves",
+    "Bella",
+    "Aurora"
+   ]
+  },
+  {
+   "id": "p2-oci18",
+   "cat": "ocio",
+   "q": "¿Cómo se llama el protagonista de la saga The Legend of Zelda?",
+   "a": "Link",
+   "w": [
+    "Zelda",
+    "Ganon",
+    "Mario"
+   ]
+  },
+  {
+   "id": "p2-oci20",
+   "cat": "ocio",
+   "q": "¿Qué tipo de pez es Nemo?",
+   "a": "Pez payaso",
+   "w": [
+    "Pez globo",
+    "Pez ángel",
+    "Pez espada"
+   ]
+  },
+  {
+   "id": "p2-oci21",
+   "cat": "ocio",
+   "q": "¿Qué saga de películas tiene \"la Fuerza\" y sables láser?",
+   "a": "Star Wars",
+   "w": [
+    "Star Trek",
+    "Matrix",
+    "Dune"
+   ]
+  },
+  {
+   "id": "p2-oci23",
+   "cat": "ocio",
+   "q": "¿Qué plataforma de vídeo tiene un logotipo rojo con un botón de play?",
+   "a": "YouTube",
+   "w": [
+    "Twitch",
+    "Vimeo",
+    "TikTok"
+   ]
+  },
+  {
+   "id": "p2-ocih01",
+   "cat": "ocio",
+   "q": "¿En qué año se estrenó la primera película de Star Wars?",
+   "a": "1977",
+   "w": [
+    "1980",
+    "1983",
+    "1975"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-ocih02",
+   "cat": "ocio",
+   "q": "¿Qué película de Alejandro Amenábar ganó el Óscar a la mejor película de habla no inglesa?",
+   "a": "Mar adentro",
+   "w": [
+    "Los otros",
+    "Tesis",
+    "Abre los ojos"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-ocih03",
+   "cat": "ocio",
+   "q": "¿Quién dirigió El Padrino?",
+   "a": "Francis Ford Coppola",
+   "w": [
+    "Martin Scorsese",
+    "Brian De Palma",
+    "Sidney Lumet"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-ocih04",
+   "cat": "ocio",
+   "q": "¿Qué videojuego de Nintendo lanzó a Mario en 1985 en su versión más famosa de plataformas?",
+   "a": "Super Mario Bros.",
+   "w": [
+    "Donkey Kong",
+    "The Legend of Zelda",
+    "Metroid"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-ocih05",
+   "cat": "ocio",
+   "q": "¿Qué cantante publicó el álbum Thriller en 1982?",
+   "a": "Michael Jackson",
+   "w": [
+    "Prince",
+    "Madonna",
+    "Stevie Wonder"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-ocih07",
+   "cat": "ocio",
+   "q": "¿Quién creó la serie Breaking Bad?",
+   "a": "Vince Gilligan",
+   "w": [
+    "David Chase",
+    "Matthew Weiner",
+    "Dan Harmon"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-cur01",
+   "cat": "curiosidades",
+   "q": "¿Qué color sale al mezclar azul y amarillo?",
+   "a": "Verde",
+   "w": [
+    "Naranja",
+    "Morado",
+    "Marrón"
+   ]
+  },
+  {
+   "id": "p2-cur02",
+   "cat": "curiosidades",
+   "q": "¿Cuántos minutos hay en hora y media?",
+   "a": "90",
+   "w": [
+    "80",
+    "100",
+    "120"
+   ]
+  },
+  {
+   "id": "p2-cur03",
+   "cat": "curiosidades",
+   "q": "¿Cuántos meses del año tienen 31 días?",
+   "a": "7",
+   "w": [
+    "6",
+    "8",
+    "5"
+   ]
+  },
+  {
+   "id": "p2-cur04",
+   "cat": "curiosidades",
+   "q": "¿Cuántos grados suman los ángulos de un triángulo?",
+   "a": "180",
+   "w": [
+    "90",
+    "360",
+    "270"
+   ]
+  },
+  {
+   "id": "p2-cur05",
+   "cat": "curiosidades",
+   "q": "¿Qué animal aparece en el logotipo de Lacoste?",
+   "a": "Cocodrilo",
+   "w": [
+    "Caballo",
+    "Tigre",
+    "Águila"
+   ]
+  },
+  {
+   "id": "p2-cur07",
+   "cat": "curiosidades",
+   "q": "¿Cómo se llama el sistema de lectura y escritura para personas ciegas?",
+   "a": "Braille",
+   "w": [
+    "Morse",
+    "Cuneiforme",
+    "Jeroglífico"
+   ]
+  },
+  {
+   "id": "p2-cur08",
+   "cat": "curiosidades",
+   "q": "¿Qué se celebra el 14 de febrero?",
+   "a": "San Valentín",
+   "w": [
+    "Halloween",
+    "Día de la Madre",
+    "Año Nuevo"
+   ]
+  },
+  {
+   "id": "p2-cur09",
+   "cat": "curiosidades",
+   "q": "¿Cómo se llama el miedo a las alturas?",
+   "a": "Acrofobia",
+   "w": [
+    "Claustrofobia",
+    "Aracnofobia",
+    "Agorafobia"
+   ]
+  },
+  {
+   "id": "p2-cur10",
+   "cat": "curiosidades",
+   "q": "¿Qué medalla se da al segundo puesto?",
+   "a": "Plata",
+   "w": [
+    "Oro",
+    "Bronce",
+    "Cobre"
+   ]
+  },
+  {
+   "id": "p2-cur11",
+   "cat": "curiosidades",
+   "q": "¿Cuántas cartas tiene una baraja española?",
+   "a": "40",
+   "w": [
+    "48",
+    "52",
+    "50"
+   ]
+  },
+  {
+   "id": "p2-cur12",
+   "cat": "curiosidades",
+   "q": "¿Cuántas cartas tiene una baraja francesa sin comodines?",
+   "a": "52",
+   "w": [
+    "48",
+    "54",
+    "40"
+   ]
+  },
+  {
+   "id": "p2-cur13",
+   "cat": "curiosidades",
+   "q": "¿Cuántos lados tiene una señal de stop?",
+   "a": "8",
+   "w": [
+    "6",
+    "4",
+    "10"
+   ]
+  },
+  {
+   "id": "p2-cur14",
+   "cat": "curiosidades",
+   "q": "¿Cuál es el cuadrado de 12?",
+   "a": "144",
+   "w": [
+    "124",
+    "164",
+    "132"
+   ]
+  },
+  {
+   "id": "p2-cur15",
+   "cat": "curiosidades",
+   "q": "¿Cuál de estas palabras es un palíndromo?",
+   "a": "Oso",
+   "w": [
+    "Casa",
+    "Perro",
+    "Mesa"
+   ]
+  },
+  {
+   "id": "p2-cur16",
+   "cat": "curiosidades",
+   "q": "¿Qué mide un termómetro?",
+   "a": "Temperatura",
+   "w": [
+    "Presión",
+    "Humedad",
+    "Velocidad"
+   ]
+  },
+  {
+   "id": "p2-cur17",
+   "cat": "curiosidades",
+   "q": "¿Cuál es la moneda del Reino Unido?",
+   "a": "Libra esterlina",
+   "w": [
+    "Euro",
+    "Dólar",
+    "Franco"
+   ]
+  },
+  {
+   "id": "p2-cur18",
+   "cat": "curiosidades",
+   "q": "¿Qué instrumento mide los terremotos?",
+   "a": "Sismógrafo",
+   "w": [
+    "Barómetro",
+    "Anemómetro",
+    "Higrómetro"
+   ]
+  },
+  {
+   "id": "p2-cur19",
+   "cat": "curiosidades",
+   "q": "¿Qué es un día bisiesto?",
+   "a": "El 29 de febrero",
+   "w": [
+    "El 1 de enero",
+    "El 31 de diciembre",
+    "El 1 de marzo"
+   ]
+  },
+  {
+   "id": "p2-curh01",
+   "cat": "curiosidades",
+   "q": "¿Qué número es MCMXC en números romanos?",
+   "a": "1990",
+   "w": [
+    "1980",
+    "1890",
+    "2090"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-curh02",
+   "cat": "curiosidades",
+   "q": "¿Cuántas letras tiene el abecedario español?",
+   "a": "27",
+   "w": [
+    "26",
+    "28",
+    "29"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-curh03",
+   "cat": "curiosidades",
+   "q": "¿Qué es un \"googol\"?",
+   "a": "Un 1 seguido de 100 ceros",
+   "w": [
+    "Un 1 seguido de 10 ceros",
+    "Un 1 seguido de 1.000 ceros",
+    "Un 1 seguido de 50 ceros"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-curh04",
+   "cat": "curiosidades",
+   "q": "¿Qué letra se representa con tres puntos en código Morse?",
+   "a": "S",
+   "w": [
+    "O",
+    "E",
+    "H"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-curh05",
+   "cat": "curiosidades",
+   "q": "¿Cuál es el elemento más abundante del universo?",
+   "a": "Hidrógeno",
+   "w": [
+    "Helio",
+    "Oxígeno",
+    "Carbono"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p2-curh06",
+   "cat": "curiosidades",
+   "q": "¿Qué idioma ocupa el segundo puesto en hablantes nativos del mundo?",
+   "a": "Español",
+   "w": [
+    "Inglés",
+    "Hindi",
+    "Árabe"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-his01",
+   "cat": "historia",
+   "q": "¿Qué país tenía al emperador Hirohito durante la Segunda Guerra Mundial?",
+   "a": "Japón",
+   "w": [
+    "China",
+    "Corea",
+    "Tailandia"
+   ]
+  },
+  {
+   "id": "p3-his02",
+   "cat": "historia",
+   "q": "¿Quién fue el primer ser humano en viajar al espacio?",
+   "a": "Yuri Gagarin",
+   "w": [
+    "Neil Armstrong",
+    "Alan Shepard",
+    "Buzz Aldrin"
+   ]
+  },
+  {
+   "id": "p3-his03",
+   "cat": "historia",
+   "q": "¿Quién fue el último zar de Rusia?",
+   "a": "Nicolás II",
+   "w": [
+    "Pedro el Grande",
+    "Iván el Terrible",
+    "Alejandro III"
+   ]
+  },
+  {
+   "id": "p3-his04",
+   "cat": "historia",
+   "q": "¿A qué isla fue desterrado Napoleón hasta su muerte?",
+   "a": "Santa Elena",
+   "w": [
+    "Elba",
+    "Córcega",
+    "Malta"
+   ]
+  },
+  {
+   "id": "p3-his05",
+   "cat": "historia",
+   "q": "¿Cómo se conoce a Isabel de Castilla y Fernando de Aragón?",
+   "a": "Reyes Católicos",
+   "w": [
+    "Reyes Magos",
+    "Casa de Austria",
+    "Casa de Borbón"
+   ]
+  },
+  {
+   "id": "p3-his06",
+   "cat": "historia",
+   "q": "¿Qué civilización inventó el alfabeto en el que se basa el nuestro?",
+   "a": "Fenicia",
+   "w": [
+    "Egipcia",
+    "China",
+    "Maya"
+   ]
+  },
+  {
+   "id": "p3-his07",
+   "cat": "historia",
+   "q": "¿Cuál fue la capital del Imperio bizantino?",
+   "a": "Constantinopla",
+   "w": [
+    "Atenas",
+    "Alejandría",
+    "Antioquía"
+   ]
+  },
+  {
+   "id": "p3-his08",
+   "cat": "historia",
+   "q": "¿Qué rey de España abdicó en 2014?",
+   "a": "Juan Carlos I",
+   "w": [
+    "Alfonso XIII",
+    "Carlos IV",
+    "Felipe VI"
+   ]
+  },
+  {
+   "id": "p3-his09",
+   "cat": "historia",
+   "q": "¿Cómo se llamaba el barco que llevó a los Padres Peregrinos a América en 1620?",
+   "a": "Mayflower",
+   "w": [
+    "Santa María",
+    "Beagle",
+    "Victory"
+   ]
+  },
+  {
+   "id": "p3-his10",
+   "cat": "historia",
+   "q": "¿Quién lideró la independencia de la India con la no violencia?",
+   "a": "Mahatma Gandhi",
+   "w": [
+    "Jawaharlal Nehru",
+    "Muhammad Ali Jinnah",
+    "Subhas Chandra Bose"
+   ]
+  },
+  {
+   "id": "p3-his11",
+   "cat": "historia",
+   "q": "¿Qué faraón mandó construir la Gran Pirámide de Guiza?",
+   "a": "Keops",
+   "w": [
+    "Tutankamón",
+    "Ramsés II",
+    "Akenatón"
+   ]
+  },
+  {
+   "id": "p3-his12",
+   "cat": "historia",
+   "q": "¿Qué país gobernó Fidel Castro durante décadas?",
+   "a": "Cuba",
+   "w": [
+    "Venezuela",
+    "Nicaragua",
+    "Panamá"
+   ]
+  },
+  {
+   "id": "p3-his13",
+   "cat": "historia",
+   "q": "¿Quién fue el primer presidente del Gobierno elegido en democracia en España tras la dictadura?",
+   "a": "Adolfo Suárez",
+   "w": [
+    "Felipe González",
+    "Leopoldo Calvo-Sotelo",
+    "José María Aznar"
+   ]
+  },
+  {
+   "id": "p3-his14",
+   "cat": "historia",
+   "q": "¿En qué ciudad fue asesinado John F. Kennedy?",
+   "a": "Dallas",
+   "w": [
+    "Washington",
+    "Nueva York",
+    "Chicago"
+   ]
+  },
+  {
+   "id": "p3-hish01",
+   "cat": "historia",
+   "q": "¿Qué batalla naval de 1805 enfrentó a Gran Bretaña con la flota franco-española?",
+   "a": "Trafalgar",
+   "w": [
+    "Lepanto",
+    "Actium",
+    "Jutlandia"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-hish02",
+   "cat": "historia",
+   "q": "¿Qué pueblo construyó los moáis de la isla de Pascua?",
+   "a": "Rapanui",
+   "w": [
+    "Maorí",
+    "Inca",
+    "Tahitiano"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-hish03",
+   "cat": "historia",
+   "q": "¿Qué rey visigodo se convirtió al catolicismo en el año 589?",
+   "a": "Recaredo",
+   "w": [
+    "Leovigildo",
+    "Rodrigo",
+    "Pelayo"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-hish04",
+   "cat": "historia",
+   "q": "¿Qué líder mongol fundó la dinastía Yuan en China?",
+   "a": "Kublai Kan",
+   "w": [
+    "Gengis Kan",
+    "Tamerlán",
+    "Atila"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-cie01",
+   "cat": "ciencia",
+   "q": "¿Qué planeta es famoso por sus anillos?",
+   "a": "Saturno",
+   "w": [
+    "Júpiter",
+    "Marte",
+    "Venus"
+   ]
+  },
+  {
+   "id": "p3-cie02",
+   "cat": "ciencia",
+   "q": "¿Qué gas expulsan las plantas durante la fotosíntesis?",
+   "a": "Oxígeno",
+   "w": [
+    "Dióxido de carbono",
+    "Nitrógeno",
+    "Metano"
+   ]
+  },
+  {
+   "id": "p3-cie03",
+   "cat": "ciencia",
+   "q": "¿Cuántos dientes tiene un adulto con todas sus piezas?",
+   "a": "32",
+   "w": [
+    "28",
+    "30",
+    "36"
+   ]
+  },
+  {
+   "id": "p3-cie04",
+   "cat": "ciencia",
+   "q": "¿Qué órgano filtra la sangre y produce la orina?",
+   "a": "Riñón",
+   "w": [
+    "Hígado",
+    "Bazo",
+    "Pulmón"
+   ]
+  },
+  {
+   "id": "p3-cie05",
+   "cat": "ciencia",
+   "q": "¿Qué tipo de energía se obtiene del viento?",
+   "a": "Eólica",
+   "w": [
+    "Solar",
+    "Geotérmica",
+    "Mareomotriz"
+   ]
+  },
+  {
+   "id": "p3-cie06",
+   "cat": "ciencia",
+   "q": "¿Qué instrumento sirve para ver células y cosas diminutas?",
+   "a": "Microscopio",
+   "w": [
+    "Telescopio",
+    "Periscopio",
+    "Estetoscopio"
+   ]
+  },
+  {
+   "id": "p3-cie07",
+   "cat": "ciencia",
+   "q": "¿Cómo se llama el paso del agua de líquido a gas?",
+   "a": "Evaporación",
+   "w": [
+    "Condensación",
+    "Congelación",
+    "Fusión"
+   ]
+  },
+  {
+   "id": "p3-cie08",
+   "cat": "ciencia",
+   "q": "¿Qué metal se usa más en los cables eléctricos?",
+   "a": "Cobre",
+   "w": [
+    "Oro",
+    "Hierro",
+    "Plomo"
+   ]
+  },
+  {
+   "id": "p3-cie09",
+   "cat": "ciencia",
+   "q": "¿Qué tipo de sangre se considera donante universal?",
+   "a": "0 negativo",
+   "w": [
+    "AB positivo",
+    "A positivo",
+    "B negativo"
+   ]
+  },
+  {
+   "id": "p3-cie10",
+   "cat": "ciencia",
+   "q": "¿En qué estado de la materia está el hielo?",
+   "a": "Sólido",
+   "w": [
+    "Líquido",
+    "Gaseoso",
+    "Plasma"
+   ]
+  },
+  {
+   "id": "p3-cie11",
+   "cat": "ciencia",
+   "q": "¿Qué planeta es famoso por su Gran Mancha Roja?",
+   "a": "Júpiter",
+   "w": [
+    "Marte",
+    "Saturno",
+    "Neptuno"
+   ]
+  },
+  {
+   "id": "p3-cie12",
+   "cat": "ciencia",
+   "q": "¿Cómo se llama la ciencia que estudia a los seres vivos?",
+   "a": "Biología",
+   "w": [
+    "Geología",
+    "Química",
+    "Física"
+   ]
+  },
+  {
+   "id": "p3-cie13",
+   "cat": "ciencia",
+   "q": "¿Cuántas patas tiene un cangrejo?",
+   "a": "10",
+   "w": [
+    "8",
+    "6",
+    "12"
+   ]
+  },
+  {
+   "id": "p3-cieh01",
+   "cat": "ciencia",
+   "q": "¿Quién propuso la teoría de la evolución por selección natural?",
+   "a": "Charles Darwin",
+   "w": [
+    "Gregor Mendel",
+    "Louis Pasteur",
+    "Alexander Fleming"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-cieh02",
+   "cat": "ciencia",
+   "q": "¿Qué científico es considerado el padre de la genética por sus experimentos con guisantes?",
+   "a": "Gregor Mendel",
+   "w": [
+    "Charles Darwin",
+    "James Watson",
+    "Thomas Hunt Morgan"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-cieh03",
+   "cat": "ciencia",
+   "q": "¿Qué partícula se conoce popularmente como \"la partícula de Dios\"?",
+   "a": "Bosón de Higgs",
+   "w": [
+    "Quark",
+    "Neutrino",
+    "Muon"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-cieh04",
+   "cat": "ciencia",
+   "q": "¿Qué elemento tiene el número atómico 1?",
+   "a": "Hidrógeno",
+   "w": [
+    "Helio",
+    "Litio",
+    "Carbono"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-nat01",
+   "cat": "naturaleza",
+   "q": "¿Qué animal es conocido como el rey de la selva?",
+   "a": "León",
+   "w": [
+    "Tigre",
+    "Elefante",
+    "Gorila"
+   ]
+  },
+  {
+   "id": "p3-nat02",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el animal más lento de los mamíferos?",
+   "a": "Perezoso",
+   "w": [
+    "Tortuga",
+    "Caracol",
+    "Koala"
+   ]
+  },
+  {
+   "id": "p3-nat03",
+   "cat": "naturaleza",
+   "q": "¿Qué animal cambia de color para camuflarse?",
+   "a": "Camaleón",
+   "w": [
+    "Iguana",
+    "Lagarto",
+    "Salamandra"
+   ]
+  },
+  {
+   "id": "p3-nat04",
+   "cat": "naturaleza",
+   "q": "¿Qué ave abre una cola en forma de abanico con colores llamativos?",
+   "a": "Pavo real",
+   "w": [
+    "Flamenco",
+    "Loro",
+    "Gallo"
+   ]
+  },
+  {
+   "id": "p3-nat05",
+   "cat": "naturaleza",
+   "q": "¿En qué mar se encuentra la isla de Mallorca?",
+   "a": "Mediterráneo",
+   "w": [
+    "Cantábrico",
+    "Atlántico",
+    "Caribe"
+   ]
+  },
+  {
+   "id": "p3-nat06",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el fruto del olivo?",
+   "a": "Aceituna",
+   "w": [
+    "Almendra",
+    "Nuez",
+    "Bellota"
+   ]
+  },
+  {
+   "id": "p3-nat07",
+   "cat": "naturaleza",
+   "q": "¿De qué se alimenta casi exclusivamente el koala?",
+   "a": "Eucalipto",
+   "w": [
+    "Bambú",
+    "Hierba",
+    "Frutas"
+   ]
+  },
+  {
+   "id": "p3-nat08",
+   "cat": "naturaleza",
+   "q": "¿Qué río atraviesa París?",
+   "a": "Sena",
+   "w": [
+    "Támesis",
+    "Rin",
+    "Danubio"
+   ]
+  },
+  {
+   "id": "p3-nat09",
+   "cat": "naturaleza",
+   "q": "¿Cómo se llama el hogar de las abejas?",
+   "a": "Colmena",
+   "w": [
+    "Madriguera",
+    "Hormiguero",
+    "Nido"
+   ]
+  },
+  {
+   "id": "p3-nat10",
+   "cat": "naturaleza",
+   "q": "¿Qué mamífero marino es famoso por su inteligencia y sus saltos?",
+   "a": "Delfín",
+   "w": [
+    "Foca",
+    "Manatí",
+    "Morsa"
+   ]
+  },
+  {
+   "id": "p3-nat11",
+   "cat": "naturaleza",
+   "q": "¿Cómo se llama la capa más externa de la Tierra?",
+   "a": "Corteza",
+   "w": [
+    "Manto",
+    "Núcleo",
+    "Atmósfera"
+   ]
+  },
+  {
+   "id": "p3-nat12",
+   "cat": "naturaleza",
+   "q": "¿Cómo se llama el movimiento brusco del suelo causado por la corteza terrestre?",
+   "a": "Terremoto",
+   "w": [
+    "Tsunami",
+    "Huracán",
+    "Erupción"
+   ]
+  },
+  {
+   "id": "p3-nath01",
+   "cat": "naturaleza",
+   "q": "¿Qué ave es la más rápida del mundo en picado?",
+   "a": "Halcón peregrino",
+   "w": [
+    "Águila real",
+    "Colibrí",
+    "Cóndor"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-nath02",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el árbol más alto del mundo?",
+   "a": "Secuoya",
+   "w": [
+    "Baobab",
+    "Eucalipto",
+    "Pino"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-nath03",
+   "cat": "naturaleza",
+   "q": "¿Cuál es la isla más grande del mar Mediterráneo?",
+   "a": "Sicilia",
+   "w": [
+    "Cerdeña",
+    "Mallorca",
+    "Chipre"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-nath04",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el pez más grande del mundo?",
+   "a": "Tiburón ballena",
+   "w": [
+    "Tiburón blanco",
+    "Pez luna",
+    "Pez espada"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-art01",
+   "cat": "arte",
+   "q": "¿Quién escribió La Celestina?",
+   "a": "Fernando de Rojas",
+   "w": [
+    "Lope de Vega",
+    "Miguel de Cervantes",
+    "Gonzalo de Berceo"
+   ]
+  },
+  {
+   "id": "p3-art02",
+   "cat": "arte",
+   "q": "¿Qué pintor español retrató Los fusilamientos del 3 de mayo?",
+   "a": "Francisco de Goya",
+   "w": [
+    "Diego Velázquez",
+    "Murillo",
+    "Zurbarán"
+   ]
+  },
+  {
+   "id": "p3-art03",
+   "cat": "arte",
+   "q": "¿Quién compuso la ópera El barbero de Sevilla?",
+   "a": "Rossini",
+   "w": [
+    "Mozart",
+    "Verdi",
+    "Donizetti"
+   ]
+  },
+  {
+   "id": "p3-art04",
+   "cat": "arte",
+   "q": "¿Qué escultor creó El pensador?",
+   "a": "Auguste Rodin",
+   "w": [
+    "Miguel Ángel",
+    "Donatello",
+    "Bernini"
+   ]
+  },
+  {
+   "id": "p3-art05",
+   "cat": "arte",
+   "q": "¿Quién escribió El nombre de la rosa?",
+   "a": "Umberto Eco",
+   "w": [
+    "Italo Calvino",
+    "Dante Alighieri",
+    "Alessandro Baricco"
+   ]
+  },
+  {
+   "id": "p3-art06",
+   "cat": "arte",
+   "q": "¿Quién pintó el cuadro dorado de El beso?",
+   "a": "Gustav Klimt",
+   "w": [
+    "Edvard Munch",
+    "Egon Schiele",
+    "Paul Gauguin"
+   ]
+  },
+  {
+   "id": "p3-art07",
+   "cat": "arte",
+   "q": "¿Quién escribió Platero y yo?",
+   "a": "Juan Ramón Jiménez",
+   "w": [
+    "Antonio Machado",
+    "Gustavo Adolfo Bécquer",
+    "Federico García Lorca"
+   ]
+  },
+  {
+   "id": "p3-art08",
+   "cat": "arte",
+   "q": "¿Quién escribió las Rimas y leyendas?",
+   "a": "Gustavo Adolfo Bécquer",
+   "w": [
+    "Rosalía de Castro",
+    "José de Espronceda",
+    "Mariano José de Larra"
+   ]
+  },
+  {
+   "id": "p3-art09",
+   "cat": "arte",
+   "q": "¿Qué grupo británico formaron John, Paul, George y Ringo?",
+   "a": "The Beatles",
+   "w": [
+    "The Rolling Stones",
+    "Queen",
+    "The Who"
+   ]
+  },
+  {
+   "id": "p3-art10",
+   "cat": "arte",
+   "q": "¿Quién escribió Los miserables?",
+   "a": "Victor Hugo",
+   "w": [
+    "Alexandre Dumas",
+    "Émile Zola",
+    "Honoré de Balzac"
+   ]
+  },
+  {
+   "id": "p3-art11",
+   "cat": "arte",
+   "q": "¿Qué obra de Shakespeare contiene el monólogo \"Ser o no ser\"?",
+   "a": "Hamlet",
+   "w": [
+    "Macbeth",
+    "Otelo",
+    "El rey Lear"
+   ]
+  },
+  {
+   "id": "p3-art13",
+   "cat": "arte",
+   "q": "¿Qué pintor es famoso por su serie de nenúfares?",
+   "a": "Claude Monet",
+   "w": [
+    "Auguste Renoir",
+    "Edgar Degas",
+    "Édouard Manet"
+   ]
+  },
+  {
+   "id": "p3-arth01",
+   "cat": "arte",
+   "q": "¿Quién pintó La rendición de Breda?",
+   "a": "Velázquez",
+   "w": [
+    "Goya",
+    "Zurbarán",
+    "Ribera"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-arth02",
+   "cat": "arte",
+   "q": "¿Quién escribió Fortunata y Jacinta?",
+   "a": "Benito Pérez Galdós",
+   "w": [
+    "Leopoldo Alas \"Clarín\"",
+    "Pío Baroja",
+    "Vicente Blasco Ibáñez"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-arth03",
+   "cat": "arte",
+   "q": "¿Quién compuso el Bolero?",
+   "a": "Maurice Ravel",
+   "w": [
+    "Claude Debussy",
+    "Manuel de Falla",
+    "Erik Satie"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-arth04",
+   "cat": "arte",
+   "q": "¿Qué estilo arquitectónico se caracteriza por los arcos apuntados y las vidrieras?",
+   "a": "Gótico",
+   "w": [
+    "Románico",
+    "Barroco",
+    "Renacentista"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-dep01",
+   "cat": "deporte",
+   "q": "¿De qué país es el piloto de Fórmula 1 Lewis Hamilton?",
+   "a": "Reino Unido",
+   "w": [
+    "Alemania",
+    "Brasil",
+    "Australia"
+   ]
+  },
+  {
+   "id": "p3-dep02",
+   "cat": "deporte",
+   "q": "¿Cuántos Mundiales de Fórmula 1 ganó Michael Schumacher?",
+   "a": "7",
+   "w": [
+    "5",
+    "6",
+    "9"
+   ]
+  },
+  {
+   "id": "p3-dep03",
+   "cat": "deporte",
+   "q": "¿En qué deporte destaca Simone Biles?",
+   "a": "Gimnasia",
+   "w": [
+    "Natación",
+    "Atletismo",
+    "Tenis"
+   ]
+  },
+  {
+   "id": "p3-dep04",
+   "cat": "deporte",
+   "q": "¿Cómo se llama el famoso torneo de tenis sobre tierra batida de París?",
+   "a": "Roland Garros",
+   "w": [
+    "Wimbledon",
+    "US Open",
+    "Masters de Madrid"
+   ]
+  },
+  {
+   "id": "p3-dep05",
+   "cat": "deporte",
+   "q": "¿Qué deporte se juega con un balón ovalado?",
+   "a": "Rugby",
+   "w": [
+    "Waterpolo",
+    "Balonmano",
+    "Baloncesto"
+   ]
+  },
+  {
+   "id": "p3-dep06",
+   "cat": "deporte",
+   "q": "¿Cuántos sets hay que ganar para llevarse un partido masculino de Grand Slam?",
+   "a": "3",
+   "w": [
+    "2",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "id": "p3-dep07",
+   "cat": "deporte",
+   "q": "¿De qué país es el futbolista Cristiano Ronaldo?",
+   "a": "Portugal",
+   "w": [
+    "Brasil",
+    "España",
+    "Italia"
+   ]
+  },
+  {
+   "id": "p3-dep08",
+   "cat": "deporte",
+   "q": "¿Cuántos jugadores de un equipo de balonmano hay en pista?",
+   "a": "7",
+   "w": [
+    "6",
+    "5",
+    "11"
+   ]
+  },
+  {
+   "id": "p3-dep09",
+   "cat": "deporte",
+   "q": "¿Qué país organizó el Mundial de fútbol de 1982?",
+   "a": "España",
+   "w": [
+    "Italia",
+    "Argentina",
+    "México"
+   ]
+  },
+  {
+   "id": "p3-dep10",
+   "cat": "deporte",
+   "q": "¿Qué deporte consiste en deslizar piedras sobre hielo hacia una diana?",
+   "a": "Curling",
+   "w": [
+    "Hockey",
+    "Biatlón",
+    "Luge"
+   ]
+  },
+  {
+   "id": "p3-dep11",
+   "cat": "deporte",
+   "q": "¿Qué gimnasta rumana logró el primer 10 perfecto en unos Juegos Olímpicos?",
+   "a": "Nadia Comaneci",
+   "w": [
+    "Simone Biles",
+    "Larisa Latynina",
+    "Olga Korbut"
+   ]
+  },
+  {
+   "id": "p3-deph01",
+   "cat": "deporte",
+   "q": "¿Qué país ha ganado más medallas en la historia de los Juegos Olímpicos de verano?",
+   "a": "Estados Unidos",
+   "w": [
+    "China",
+    "Unión Soviética",
+    "Reino Unido"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-deph02",
+   "cat": "deporte",
+   "q": "¿Cuántos puntos vale un touchdown en el fútbol americano?",
+   "a": "6",
+   "w": [
+    "7",
+    "3",
+    "5"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-deph03",
+   "cat": "deporte",
+   "q": "¿Cuántos metros de largo mide una piscina olímpica?",
+   "a": "50",
+   "w": [
+    "25",
+    "100",
+    "75"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-deph04",
+   "cat": "deporte",
+   "q": "¿Quién ganó más veces Wimbledon en categoría masculina, con ocho títulos?",
+   "a": "Roger Federer",
+   "w": [
+    "Novak Djokovic",
+    "Pete Sampras",
+    "Rafa Nadal"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-oci01",
+   "cat": "ocio",
+   "q": "¿Cómo se llama la reina de hielo de la película Frozen?",
+   "a": "Elsa",
+   "w": [
+    "Anna",
+    "Rapunzel",
+    "Mérida"
+   ]
+  },
+  {
+   "id": "p3-oci02",
+   "cat": "ocio",
+   "q": "¿Qué personaje de Disney es un ratón de orejas redondas?",
+   "a": "Mickey Mouse",
+   "w": [
+    "Stuart Little",
+    "Jerry",
+    "Speedy Gonzales"
+   ]
+  },
+  {
+   "id": "p3-oci03",
+   "cat": "ocio",
+   "q": "¿Cómo se llama el erizo azul de Sega?",
+   "a": "Sonic",
+   "w": [
+    "Knuckles",
+    "Tails",
+    "Shadow"
+   ]
+  },
+  {
+   "id": "p3-oci04",
+   "cat": "ocio",
+   "q": "¿Quién es el villano principal de la saga Harry Potter?",
+   "a": "Voldemort",
+   "w": [
+    "Snape",
+    "Draco Malfoy",
+    "Dumbledore"
+   ]
+  },
+  {
+   "id": "p3-oci05",
+   "cat": "ocio",
+   "q": "¿Qué serie coreana de Netflix trata de un juego mortal con una muñeca gigante?",
+   "a": "El juego del calamar",
+   "w": [
+    "Alice in Borderland",
+    "La casa de papel",
+    "Merlina"
+   ]
+  },
+  {
+   "id": "p3-oci06",
+   "cat": "ocio",
+   "q": "¿Qué personaje de Los Simpson dice \"¡Ay, caramba!\"?",
+   "a": "Bart",
+   "w": [
+    "Homer",
+    "Lisa",
+    "Milhouse"
+   ]
+  },
+  {
+   "id": "p3-oci07",
+   "cat": "ocio",
+   "q": "¿Cómo se llama el vaquero de juguete de Toy Story?",
+   "a": "Woody",
+   "w": [
+    "Buzz Lightyear",
+    "Rex",
+    "Slinky"
+   ]
+  },
+  {
+   "id": "p3-oci08",
+   "cat": "ocio",
+   "q": "¿Qué famoso detective vive en Baker Street?",
+   "a": "Sherlock Holmes",
+   "w": [
+    "Hercule Poirot",
+    "Philip Marlowe",
+    "Miss Marple"
+   ]
+  },
+  {
+   "id": "p3-oci09",
+   "cat": "ocio",
+   "q": "¿Quién canta \"Mediterráneo\"?",
+   "a": "Joan Manuel Serrat",
+   "w": [
+    "Joaquín Sabina",
+    "Miguel Ríos",
+    "Víctor Manuel"
+   ]
+  },
+  {
+   "id": "p3-oci10",
+   "cat": "ocio",
+   "q": "¿Qué plataforma de streaming tiene un logotipo rojo con una N?",
+   "a": "Netflix",
+   "w": [
+    "HBO",
+    "Disney+",
+    "Prime Video"
+   ]
+  },
+  {
+   "id": "p3-oci11",
+   "cat": "ocio",
+   "q": "¿En qué videojuego hay que encajar piezas que caen para formar líneas?",
+   "a": "Tetris",
+   "w": [
+    "Pac-Man",
+    "Space Invaders",
+    "Pong"
+   ]
+  },
+  {
+   "id": "p3-oci12",
+   "cat": "ocio",
+   "q": "¿Qué personaje come espinacas para ponerse fuerte?",
+   "a": "Popeye",
+   "w": [
+    "Superman",
+    "Hulk",
+    "Tarzán"
+   ]
+  },
+  {
+   "id": "p3-ocih01",
+   "cat": "ocio",
+   "q": "¿Qué director dirigió Parásitos, Óscar a la mejor película en 2020?",
+   "a": "Bong Joon-ho",
+   "w": [
+    "Park Chan-wook",
+    "Hirokazu Kore-eda",
+    "Ang Lee"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-ocih02",
+   "cat": "ocio",
+   "q": "¿Qué actriz protagonizó Pretty Woman?",
+   "a": "Julia Roberts",
+   "w": [
+    "Meg Ryan",
+    "Sandra Bullock",
+    "Demi Moore"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-ocih03",
+   "cat": "ocio",
+   "q": "¿Qué banda lanzó el álbum The Dark Side of the Moon?",
+   "a": "Pink Floyd",
+   "w": [
+    "Led Zeppelin",
+    "The Doors",
+    "Genesis"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-ocih04",
+   "cat": "ocio",
+   "q": "¿Qué saga de novelas escribió J. R. R. Tolkien?",
+   "a": "El Señor de los Anillos",
+   "w": [
+    "Canción de hielo y fuego",
+    "Las crónicas de Narnia",
+    "Dune"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-cur01",
+   "cat": "curiosidades",
+   "q": "¿Cuántos colores tiene la bandera de España?",
+   "a": "2",
+   "w": [
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "id": "p3-cur03",
+   "cat": "curiosidades",
+   "q": "¿Qué se celebra el 31 de octubre?",
+   "a": "Halloween",
+   "w": [
+    "Navidad",
+    "Día de Reyes",
+    "San Juan"
+   ]
+  },
+  {
+   "id": "p3-cur04",
+   "cat": "curiosidades",
+   "q": "¿Qué signo del zodiaco es un animal con pinzas?",
+   "a": "Cáncer",
+   "w": [
+    "Piscis",
+    "Escorpio",
+    "Acuario"
+   ]
+  },
+  {
+   "id": "p3-cur05",
+   "cat": "curiosidades",
+   "q": "¿Cuántas estrellas tiene la bandera de la Unión Europea?",
+   "a": "12",
+   "w": [
+    "10",
+    "15",
+    "27"
+   ]
+  },
+  {
+   "id": "p3-cur06",
+   "cat": "curiosidades",
+   "q": "¿Cuántos colores tiene un semáforo?",
+   "a": "3",
+   "w": [
+    "2",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "id": "p3-cur07",
+   "cat": "curiosidades",
+   "q": "¿Cuál es el símbolo químico de la plata?",
+   "a": "Ag",
+   "w": [
+    "Pt",
+    "Au",
+    "Pl"
+   ]
+  },
+  {
+   "id": "p3-cur08",
+   "cat": "curiosidades",
+   "q": "¿Cómo se llama el sistema de numeración que usa I, V y X?",
+   "a": "Números romanos",
+   "w": [
+    "Sistema binario",
+    "Números mayas",
+    "Cifras árabes"
+   ]
+  },
+  {
+   "id": "p3-cur09",
+   "cat": "curiosidades",
+   "q": "¿Cómo se llama el miedo a los espacios cerrados?",
+   "a": "Claustrofobia",
+   "w": [
+    "Acrofobia",
+    "Hidrofobia",
+    "Fotofobia"
+   ]
+  },
+  {
+   "id": "p3-cur10",
+   "cat": "curiosidades",
+   "q": "¿Qué letra del abecedario español no se pronuncia?",
+   "a": "H",
+   "w": [
+    "Ñ",
+    "X",
+    "Q"
+   ]
+  },
+  {
+   "id": "p3-cur11",
+   "cat": "curiosidades",
+   "q": "¿Cuántos grados mide un ángulo recto?",
+   "a": "90",
+   "w": [
+    "45",
+    "180",
+    "60"
+   ]
+  },
+  {
+   "id": "p3-cur12",
+   "cat": "curiosidades",
+   "q": "¿Cómo se llama la distancia que recorre la luz en un año?",
+   "a": "Año luz",
+   "w": [
+    "Parsec",
+    "Unidad astronómica",
+    "Kilómetro"
+   ]
+  },
+  {
+   "id": "p3-cur13",
+   "cat": "curiosidades",
+   "q": "¿Qué ciudad es conocida como la Ciudad de la Luz?",
+   "a": "París",
+   "w": [
+    "Londres",
+    "Roma",
+    "Venecia"
+   ]
+  },
+  {
+   "id": "p3-curh01",
+   "cat": "curiosidades",
+   "q": "¿Cuántos huesos tiene aproximadamente un bebé al nacer?",
+   "a": "300",
+   "w": [
+    "206",
+    "150",
+    "450"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-curh02",
+   "cat": "curiosidades",
+   "q": "¿Cuál es la capital de Canadá?",
+   "a": "Ottawa",
+   "w": [
+    "Toronto",
+    "Montreal",
+    "Vancouver"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-curh03",
+   "cat": "curiosidades",
+   "q": "¿Cuántos países forman el Reino Unido?",
+   "a": "4",
+   "w": [
+    "3",
+    "5",
+    "2"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p3-curh04",
+   "cat": "curiosidades",
+   "q": "¿En qué año entró España en la entonces Comunidad Económica Europea?",
+   "a": "1986",
+   "w": [
+    "1992",
+    "1975",
+    "1978"
+   ],
+   "dif": "dificil"
   }
  ]
 }
