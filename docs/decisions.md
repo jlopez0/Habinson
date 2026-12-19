@@ -330,3 +330,8 @@ Pendiente de que lo valide Javier: el valor de 10 fichas.
 - **Decisión**: la primera pantalla pasa de "Entendido" a "Tengo 18 o más" (confirma la edad y deja Tragos activo) y "Seguir sin +18" (Puntos, sin Atrevido). El selector de modo de la home y de Ajustes y el diálogo +18 de `ensureAdult` se mantienen. Texto de la pantalla: "Esta app es solo para mayores de 18." más la línea neutra de siempre (sin alcohol antes de confirmar).
 - **Motivo**: la app ya es 18+ en las tiendas y la gente no entra en Ajustes; así Tragos es de verdad el modo por defecto sin quitar la barrera de edad (argumento de cumplimiento #3/#6). Puntos se queda: respaldo si Apple rechaza por 4.3(b), modo de la Mesa y de las capturas.
 - **Cambia respecto a D35**: antes el +18 se pedía al tocar Tragos; ahora se pide una vez al abrir. Las instalaciones existentes no vuelven a ver la bienvenida: conservan su modo.
+
+## D39 · Ampliación de contenido para evitar repeticiones (2026-12-19)
+- **Decisión**: Trivia pasa de 197 a unas 570 preguntas, Abecedario de 716 a unas 1.460 palabras, Yo nunca de 277 a unas 440 frases y Cifras suma cartas del Banco Mundial (CC BY 4.0, con URL de la API y fecha de consulta). Todo original salvo Cifras, que cita su fuente en cada carta.
+- **Motivo**: jugadores que repiten partida veían preguntas repetidas muy pronto. Ampliar el pool es el arreglo; no se añade memoria de "ya vistas" por ahora.
+- **Reglas que se mantienen**: lista negra de `content_test.dart` en todo el contenido, ids nuevos sin reutilizar y cifras solo con dato verificable (nada "de memoria").
