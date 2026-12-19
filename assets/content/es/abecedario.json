@@ -10416,6 +10416,1254 @@
    "dif": "dificil",
    "resp": "sexagésimo",
    "def": "Que ocupa el lugar número sesenta."
+  },
+  {
+   "id": "r4-b1",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "botas",
+   "def": "Calzado que cubre el pie y parte de la pierna."
+  },
+  {
+   "id": "r4-b2",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "burbuja",
+   "def": "Bola de aire envuelta en una película de jabón."
+  },
+  {
+   "id": "r4-b3",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "bandeja",
+   "def": "Pieza plana para llevar platos o vasos."
+  },
+  {
+   "id": "r4-b4",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "barniz",
+   "def": "Líquido transparente que protege la madera."
+  },
+  {
+   "id": "r4-c1",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "columpio",
+   "def": "Asiento colgado donde los niños se balancean."
+  },
+  {
+   "id": "r4-c2",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "corbata",
+   "def": "Tira de tela que se anuda al cuello de la camisa."
+  },
+  {
+   "id": "r4-c3",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "canguro",
+   "def": "Animal australiano que salta y lleva a su cría en una bolsa."
+  },
+  {
+   "id": "r4-c4",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "carámbano",
+   "def": "Trozo de hielo largo y puntiagudo que cuelga de un tejado."
+  },
+  {
+   "id": "r4-c5",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "cuaderno",
+   "def": "Conjunto de hojas cosidas donde se escribe."
+  },
+  {
+   "id": "r4-e1",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "equipaje",
+   "def": "Conjunto de maletas que lleva un viajero."
+  },
+  {
+   "id": "r4-e2",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "ermitaño",
+   "def": "Persona que vive sola y apartada de la gente."
+  },
+  {
+   "id": "r4-f1",
+   "letra": "F",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "ferretería",
+   "def": "Tienda donde se venden tornillos y herramientas."
+  },
+  {
+   "id": "r4-g1",
+   "letra": "G",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "guiso",
+   "def": "Comida cocinada a fuego lento con salsa."
+  },
+  {
+   "id": "r4-h1",
+   "letra": "H",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "horario",
+   "def": "Tabla que indica las horas de cada actividad."
+  },
+  {
+   "id": "r4-h2",
+   "letra": "H",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "huerto",
+   "def": "Terreno pequeño donde se cultivan verduras."
+  },
+  {
+   "id": "r4-h3",
+   "letra": "H",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "hibernar",
+   "def": "Pasar el invierno dormido, como hacen los osos."
+  },
+  {
+   "id": "r4-i1",
+   "letra": "I",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "instrumento",
+   "def": "Objeto que se usa para tocar música."
+  },
+  {
+   "id": "r4-i2",
+   "letra": "I",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "incógnita",
+   "def": "Cosa desconocida que hay que averiguar."
+  },
+  {
+   "id": "r4-i3",
+   "letra": "I",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "inmenso",
+   "def": "Que es muy grande, sin medida."
+  },
+  {
+   "id": "r4-l1",
+   "letra": "L",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "laúd",
+   "def": "Instrumento de cuerda parecido a una guitarra pequeña."
+  },
+  {
+   "id": "r4-l2",
+   "letra": "L",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "lamento",
+   "def": "Queja o expresión de pena."
+  },
+  {
+   "id": "r4-m1",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "mapamundi",
+   "def": "Dibujo de toda la Tierra sobre una superficie plana."
+  },
+  {
+   "id": "r4-m2",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "microondas",
+   "def": "Aparato que calienta la comida muy rápido."
+  },
+  {
+   "id": "r4-m3",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "mirlo",
+   "def": "Pájaro negro de pico amarillo."
+  },
+  {
+   "id": "r4-n1",
+   "letra": "N",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "navegante",
+   "def": "Persona que dirige una nave por el mar."
+  },
+  {
+   "id": "r4-p1",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "pasaporte",
+   "def": "Documento para viajar de un país a otro."
+  },
+  {
+   "id": "r4-p2",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "puente",
+   "def": "Construcción que permite cruzar un río."
+  },
+  {
+   "id": "r4-p3",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "panadero",
+   "def": "Persona que hace el pan."
+  },
+  {
+   "id": "r4-p4",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "péndulo",
+   "def": "Cuerpo que cuelga y se balancea, como el de un reloj antiguo."
+  },
+  {
+   "id": "r4-r1",
+   "letra": "R",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "rompecabezas",
+   "def": "Juego de piezas que hay que encajar."
+  },
+  {
+   "id": "r4-r2",
+   "letra": "R",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "rutina",
+   "def": "Costumbre de hacer las cosas siempre igual."
+  },
+  {
+   "id": "r4-s1",
+   "letra": "S",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "secador",
+   "def": "Aparato que seca el pelo con aire caliente."
+  },
+  {
+   "id": "r4-s2",
+   "letra": "S",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "supermercado",
+   "def": "Tienda grande donde se compra comida y productos de casa."
+  },
+  {
+   "id": "r4-s3",
+   "letra": "S",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "sigilo",
+   "def": "Cuidado para no hacer ruido."
+  },
+  {
+   "id": "r4-s4",
+   "letra": "S",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "sabio",
+   "def": "Persona que sabe muchísimo."
+  },
+  {
+   "id": "r4-t1",
+   "letra": "T",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "tesoro",
+   "def": "Conjunto de monedas y joyas escondido."
+  },
+  {
+   "id": "r4-t2",
+   "letra": "T",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "tramoya",
+   "def": "Máquinas del teatro para cambiar los decorados."
+  },
+  {
+   "id": "r4-t3",
+   "letra": "T",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "trueno",
+   "def": "Ruido fuerte que se oye tras un rayo."
+  },
+  {
+   "id": "r4-v1",
+   "letra": "V",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "vacaciones",
+   "def": "Días de descanso sin trabajar ni estudiar."
+  },
+  {
+   "id": "r4-w1",
+   "letra": "W",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "walkie",
+   "def": "Aparato pequeño para hablar a distancia por radio."
+  },
+  {
+   "id": "r4-x1",
+   "letra": "X",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "saxofón",
+   "def": "Instrumento de viento de metal con muchas llaves."
+  },
+  {
+   "id": "r5-b1",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "babucha",
+   "def": "Zapatilla sin talón que se usa en casa."
+  },
+  {
+   "id": "r5-b2",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "badén",
+   "def": "Hundimiento de la calzada por donde pasa el agua."
+  },
+  {
+   "id": "r5-b3",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "bagaje",
+   "def": "Conjunto de conocimientos o experiencia de alguien."
+  },
+  {
+   "id": "r5-b4",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "baqueta",
+   "def": "Palo con que se toca el tambor."
+  },
+  {
+   "id": "r5-b5",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "bayeta",
+   "def": "Paño de tela absorbente para limpiar."
+  },
+  {
+   "id": "r5-b6",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "bergantín",
+   "def": "Barco de dos palos con velas cuadradas."
+  },
+  {
+   "id": "r5-b7",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "bolera",
+   "def": "Local con pistas para tirar bolos."
+  },
+  {
+   "id": "r5-b8",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "boyante",
+   "def": "Que prospera y tiene mucha suerte en los negocios."
+  },
+  {
+   "id": "r5-b9",
+   "letra": "B",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "burbujeo",
+   "def": "Efecto de sacar burbujas un líquido."
+  },
+  {
+   "id": "r5-c1",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "cabestrillo",
+   "def": "Venda que sostiene el brazo roto colgado del cuello."
+  },
+  {
+   "id": "r5-c2",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "cachivache",
+   "def": "Objeto viejo, inútil o sin valor."
+  },
+  {
+   "id": "r5-c3",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "calabaza",
+   "def": "Fruta grande y naranja típica de Halloween."
+  },
+  {
+   "id": "r5-c4",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "carcasa",
+   "def": "Cubierta exterior que protege un aparato."
+  },
+  {
+   "id": "r5-c5",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "castañuelas",
+   "def": "Instrumento de percusión que se hace sonar con los dedos."
+  },
+  {
+   "id": "r5-c6",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "catapulta",
+   "def": "Máquina antigua para lanzar piedras."
+  },
+  {
+   "id": "r5-c7",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "cenicero",
+   "def": "Recipiente donde se deja la ceniza."
+  },
+  {
+   "id": "r5-c8",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "cicatriz",
+   "def": "Marca que queda en la piel tras una herida."
+  },
+  {
+   "id": "r5-c9",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "cisterna",
+   "def": "Depósito de agua del váter."
+  },
+  {
+   "id": "r5-c10",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "clavícula",
+   "def": "Hueso largo que une el esternón con el hombro."
+  },
+  {
+   "id": "r5-c11",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "colibrí",
+   "def": "Pájaro diminuto que mueve las alas muy rápido."
+  },
+  {
+   "id": "r5-c12",
+   "letra": "C",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "coreografía",
+   "def": "Diseño de los pasos de un baile."
+  },
+  {
+   "id": "r5-d1",
+   "letra": "D",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "damero",
+   "def": "Tablero de cuadros blancos y negros."
+  },
+  {
+   "id": "r5-d2",
+   "letra": "D",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "decibelio",
+   "def": "Unidad para medir la intensidad del sonido."
+  },
+  {
+   "id": "r5-d3",
+   "letra": "D",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "desván",
+   "def": "Parte alta de una casa donde se guardan trastos."
+  },
+  {
+   "id": "r5-d4",
+   "letra": "D",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "dueto",
+   "def": "Pieza musical para dos voces."
+  },
+  {
+   "id": "r5-d5",
+   "letra": "D",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "dulzaina",
+   "def": "Instrumento de viento parecido a una flauta de madera."
+  },
+  {
+   "id": "r5-d6",
+   "letra": "D",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "duna",
+   "def": "Montículo de arena formado por el viento."
+  },
+  {
+   "id": "r5-e1",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "ecuador",
+   "def": "Línea imaginaria que divide la Tierra en dos mitades."
+  },
+  {
+   "id": "r5-e2",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "eje",
+   "def": "Barra sobre la que gira una rueda."
+  },
+  {
+   "id": "r5-e3",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "enjambre",
+   "def": "Conjunto de abejas que vuelan juntas."
+  },
+  {
+   "id": "r5-e4",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "escafandra",
+   "def": "Traje cerrado con casco para bucear."
+  },
+  {
+   "id": "r5-e5",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "escarcha",
+   "def": "Capa de hielo fino que se forma en las noches frías."
+  },
+  {
+   "id": "r5-e6",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "espantapájaros",
+   "def": "Muñeco que se pone en el campo para asustar a las aves."
+  },
+  {
+   "id": "r5-e7",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "estetoscopio",
+   "def": "Instrumento del médico para oír el corazón."
+  },
+  {
+   "id": "r5-e8",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "excursión",
+   "def": "Viaje corto para pasear o conocer un lugar."
+  },
+  {
+   "id": "r5-e9",
+   "letra": "E",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "exiliado",
+   "def": "Persona obligada a vivir fuera de su país."
+  },
+  {
+   "id": "r5-f1",
+   "letra": "F",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "filatelia",
+   "def": "Afición de coleccionar sellos."
+  },
+  {
+   "id": "r5-f2",
+   "letra": "F",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "fregadero",
+   "def": "Pila de la cocina para lavar los platos."
+  },
+  {
+   "id": "r5-f3",
+   "letra": "F",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "frambuesa",
+   "def": "Fruta roja pequeña parecida a la mora."
+  },
+  {
+   "id": "r5-f4",
+   "letra": "F",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "fumigar",
+   "def": "Echar productos para matar insectos."
+  },
+  {
+   "id": "r5-f5",
+   "letra": "F",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "furgoneta",
+   "def": "Vehículo pequeño para llevar mercancías."
+  },
+  {
+   "id": "r5-g1",
+   "letra": "G",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "gamuza",
+   "def": "Paño suave para limpiar o piel de un animal montés."
+  },
+  {
+   "id": "r5-g2",
+   "letra": "G",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "garabato",
+   "def": "Dibujo hecho sin cuidado."
+  },
+  {
+   "id": "r5-g3",
+   "letra": "G",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "gelatina",
+   "def": "Postre blando y transparente que tiembla."
+  },
+  {
+   "id": "r5-g4",
+   "letra": "G",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "goleta",
+   "def": "Barco de dos palos y velas triangulares."
+  },
+  {
+   "id": "r5-g5",
+   "letra": "G",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "gramola",
+   "def": "Aparato antiguo que reproduce discos."
+  },
+  {
+   "id": "r5-g6",
+   "letra": "G",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "gruñir",
+   "def": "Hacer un ruido sordo con la garganta, como un perro enfadado."
+  },
+  {
+   "id": "r5-h1",
+   "letra": "H",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "halcón",
+   "def": "Ave rapaz muy veloz que se usa en cetrería."
+  },
+  {
+   "id": "r5-h2",
+   "letra": "H",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "heredero",
+   "def": "Persona que recibe los bienes de otra al morir."
+  },
+  {
+   "id": "r5-h3",
+   "letra": "H",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "hogar",
+   "def": "Lugar donde se vive con la familia."
+  },
+  {
+   "id": "r5-h4",
+   "letra": "H",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "hondonada",
+   "def": "Terreno hundido entre montes."
+  },
+  {
+   "id": "r5-h5",
+   "letra": "H",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "horneado",
+   "def": "Cocinado dentro de un horno."
+  },
+  {
+   "id": "r5-i1",
+   "letra": "I",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "ibérico",
+   "def": "Relativo a la península donde está España."
+  },
+  {
+   "id": "r5-i2",
+   "letra": "I",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "infusión",
+   "def": "Líquido caliente que se prepara con hierbas."
+  },
+  {
+   "id": "r5-i3",
+   "letra": "I",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "intérprete",
+   "def": "Persona que traduce lo que dice otra en voz alta."
+  },
+  {
+   "id": "r5-i4",
+   "letra": "I",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "isobara",
+   "def": "Línea que une puntos con la misma presión en un mapa del tiempo."
+  },
+  {
+   "id": "r5-j1",
+   "letra": "J",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "joyero",
+   "def": "Persona que fabrica o vende alhajas."
+  },
+  {
+   "id": "r5-j2",
+   "letra": "J",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "justiciero",
+   "def": "Que hace justicia por su cuenta."
+  },
+  {
+   "id": "r5-l1",
+   "letra": "L",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "lanzadera",
+   "def": "Nave que va y vuelve del espacio."
+  },
+  {
+   "id": "r5-l2",
+   "letra": "L",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "liebre",
+   "def": "Animal parecido al conejo pero más veloz."
+  },
+  {
+   "id": "r5-l3",
+   "letra": "L",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "limonada",
+   "def": "Refresco de agua, azúcar y zumo de limón."
+  },
+  {
+   "id": "r5-l4",
+   "letra": "L",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "lustroso",
+   "def": "Brillante, con mucho brillo."
+  },
+  {
+   "id": "r5-m1",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "magnolia",
+   "def": "Árbol de flores grandes y blancas."
+  },
+  {
+   "id": "r5-m2",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "manguera",
+   "def": "Tubo flexible para regar o apagar fuegos."
+  },
+  {
+   "id": "r5-m3",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "manivela",
+   "def": "Pieza que se gira con la mano para mover un mecanismo."
+  },
+  {
+   "id": "r5-m4",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "marmota",
+   "def": "Roedor que duerme todo el invierno."
+  },
+  {
+   "id": "r5-m5",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "matasellos",
+   "def": "Marca de correos que anula el sello."
+  },
+  {
+   "id": "r5-m6",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "mecedora",
+   "def": "Silla que se balancea."
+  },
+  {
+   "id": "r5-m7",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "mejillón",
+   "def": "Molusco de concha oscura que se cría en bateas."
+  },
+  {
+   "id": "r5-m8",
+   "letra": "M",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "mellizo",
+   "def": "Hermano nacido en el mismo parto."
+  },
+  {
+   "id": "r5-n1",
+   "letra": "N",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "noria",
+   "def": "Atracción de feria con cabinas que giran."
+  },
+  {
+   "id": "r5-o1",
+   "letra": "O",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "ombligo",
+   "def": "Cicatriz redonda en el centro de la barriga."
+  },
+  {
+   "id": "r5-o2",
+   "letra": "O",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "ortigas",
+   "def": "Plantas que producen picor al tocarlas."
+  },
+  {
+   "id": "r5-o3",
+   "letra": "O",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "oxidado",
+   "def": "Estropeado por la humedad, de color rojizo."
+  },
+  {
+   "id": "r5-p1",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "paleta",
+   "def": "Tabla con la que el pintor mezcla colores."
+  },
+  {
+   "id": "r5-p2",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "pantera",
+   "def": "Felino de pelaje negro."
+  },
+  {
+   "id": "r5-p3",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "parchís",
+   "def": "Juego de mesa con fichas de colores y un dado."
+  },
+  {
+   "id": "r5-p4",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "pelícano",
+   "def": "Ave con una gran bolsa bajo el pico."
+  },
+  {
+   "id": "r5-p5",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "pesadilla",
+   "def": "Sueño que produce angustia."
+  },
+  {
+   "id": "r5-p6",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "petirrojo",
+   "def": "Pájaro pequeño de pecho anaranjado."
+  },
+  {
+   "id": "r5-p7",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "pinzas",
+   "def": "Herramienta para sujetar cosas pequeñas."
+  },
+  {
+   "id": "r5-p8",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "pitufo",
+   "def": "Personaje azul y pequeño que vive en una aldea de setas."
+  },
+  {
+   "id": "r5-p9",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "podio",
+   "def": "Plataforma donde suben los tres mejores en una competición."
+  },
+  {
+   "id": "r5-p10",
+   "letra": "P",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "pozo",
+   "def": "Agujero profundo para sacar agua."
+  },
+  {
+   "id": "r5-r1",
+   "letra": "R",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "rebaño",
+   "def": "Grupo de ovejas."
+  },
+  {
+   "id": "r5-r2",
+   "letra": "R",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "retablo",
+   "def": "Gran pieza de madera decorada tras el altar."
+  },
+  {
+   "id": "r5-r3",
+   "letra": "R",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "rotulador",
+   "def": "Lápiz con tinta de colores."
+  },
+  {
+   "id": "r5-s1",
+   "letra": "S",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "silbato",
+   "def": "Pequeño instrumento que suena al soplar."
+  },
+  {
+   "id": "r5-s2",
+   "letra": "S",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "soldado",
+   "def": "Persona que sirve en el ejército."
+  },
+  {
+   "id": "r5-s3",
+   "letra": "S",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "sonámbulo",
+   "def": "Persona que camina dormida."
+  },
+  {
+   "id": "r5-s4",
+   "letra": "S",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "sumidero",
+   "def": "Hueco por donde se va el agua de la calle."
+  },
+  {
+   "id": "r5-t1",
+   "letra": "T",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "tamboril",
+   "def": "Tambor pequeño que acompaña a la flauta."
+  },
+  {
+   "id": "r5-t2",
+   "letra": "T",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "tintorería",
+   "def": "Tienda donde limpian la ropa en seco."
+  },
+  {
+   "id": "r5-t3",
+   "letra": "T",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "torbellino",
+   "def": "Remolino fuerte de viento."
+  },
+  {
+   "id": "r5-v1",
+   "letra": "V",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "ventisca",
+   "def": "Temporal de nieve y viento."
+  },
+  {
+   "id": "r5-v2",
+   "letra": "V",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "vihuela",
+   "def": "Antiguo instrumento de cuerda español."
+  },
+  {
+   "id": "r5-v3",
+   "letra": "V",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "viñedo",
+   "def": "Terreno plantado de vides."
+  },
+  {
+   "id": "r5-v4",
+   "letra": "V",
+   "tipo": "empieza",
+   "dif": "facil",
+   "resp": "volante",
+   "def": "Pieza circular con la que se maneja un coche."
+  },
+  {
+   "id": "r5-z1",
+   "letra": "Z",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "zambullida",
+   "def": "Salto de cabeza al agua."
+  },
+  {
+   "id": "r5-z2",
+   "letra": "Z",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "zancudo",
+   "def": "Insecto parecido al mosquito."
+  },
+  {
+   "id": "r5-z3",
+   "letra": "Z",
+   "tipo": "empieza",
+   "dif": "medio",
+   "resp": "zumbido",
+   "def": "Ruido continuo que hacen las abejas."
+  },
+  {
+   "id": "r5-k1",
+   "letra": "K",
+   "tipo": "empieza",
+   "dif": "dificil",
+   "resp": "kínder",
+   "def": "Escuela para los más pequeños antes de primaria."
+  },
+  {
+   "id": "r5-ñ1",
+   "letra": "Ñ",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "caña",
+   "def": "Tallo largo y hueco de algunas plantas."
+  },
+  {
+   "id": "r5-ñ2",
+   "letra": "Ñ",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "enseñanza",
+   "def": "Acción de enseñar."
+  },
+  {
+   "id": "r5-ñ3",
+   "letra": "Ñ",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "añadir",
+   "def": "Poner algo junto a otra cosa."
+  },
+  {
+   "id": "r5-ñ4",
+   "letra": "Ñ",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "montañero",
+   "def": "Persona que sube a las cumbres."
+  },
+  {
+   "id": "r5-x1",
+   "letra": "X",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "explosión",
+   "def": "Estallido violento."
+  },
+  {
+   "id": "r5-x2",
+   "letra": "X",
+   "tipo": "contiene",
+   "dif": "facil",
+   "resp": "excavar",
+   "def": "Cavar la tierra."
+  },
+  {
+   "id": "r5-x3",
+   "letra": "X",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "examinar",
+   "def": "Observar algo con atención."
+  },
+  {
+   "id": "r5-x4",
+   "letra": "X",
+   "tipo": "contiene",
+   "dif": "dificil",
+   "resp": "exilio",
+   "def": "Vida lejos de la patria por obligación."
+  },
+  {
+   "id": "r5-y1",
+   "letra": "Y",
+   "tipo": "contiene",
+   "dif": "facil",
+   "resp": "playa",
+   "def": "Orilla del mar con arena."
+  },
+  {
+   "id": "r5-y2",
+   "letra": "Y",
+   "tipo": "contiene",
+   "dif": "facil",
+   "resp": "ayuda",
+   "def": "Apoyo que se da a alguien."
+  },
+  {
+   "id": "r5-y3",
+   "letra": "Y",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "joya",
+   "def": "Adorno de oro, plata o piedras preciosas."
+  },
+  {
+   "id": "r5-y4",
+   "letra": "Y",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "bayas",
+   "def": "Frutos pequeños y redondos."
+  },
+  {
+   "id": "r5-y5",
+   "letra": "Y",
+   "tipo": "contiene",
+   "dif": "medio",
+   "resp": "proyector",
+   "def": "Aparato que lanza imágenes sobre una pantalla."
   }
  ]
 }

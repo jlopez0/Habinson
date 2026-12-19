@@ -5268,6 +5268,1231 @@
     "1978"
    ],
    "dif": "dificil"
+  },
+  {
+   "id": "p4-his02",
+   "cat": "historia",
+   "q": "¿Qué muro cayó en 1989 y simbolizó el fin de la Guerra Fría?",
+   "a": "El Muro de Berlín",
+   "w": [
+    "La Gran Muralla",
+    "El Muro de Adriano",
+    "La Línea Maginot"
+   ]
+  },
+  {
+   "id": "p4-his03",
+   "cat": "historia",
+   "q": "¿Qué reina inglesa dio nombre a una época entre 1837 y 1901?",
+   "a": "Victoria",
+   "w": [
+    "Isabel I",
+    "Ana",
+    "María Estuardo"
+   ]
+  },
+  {
+   "id": "p4-his04",
+   "cat": "historia",
+   "q": "¿Qué país fue gobernado por Mussolini?",
+   "a": "Italia",
+   "w": [
+    "Alemania",
+    "España",
+    "Portugal"
+   ]
+  },
+  {
+   "id": "p4-his05",
+   "cat": "historia",
+   "q": "¿Cómo se llamaba la nave de Magallanes y Elcano que completó la primera vuelta al mundo?",
+   "a": "Victoria",
+   "w": [
+    "Trinidad",
+    "Santa María",
+    "Pinta"
+   ]
+  },
+  {
+   "id": "p4-his06",
+   "cat": "historia",
+   "q": "¿En qué ciudad fue asesinado Julio César?",
+   "a": "Roma",
+   "w": [
+    "Atenas",
+    "Cartago",
+    "Alejandría"
+   ]
+  },
+  {
+   "id": "p4-his07",
+   "cat": "historia",
+   "q": "¿Qué tratado puso fin a la Primera Guerra Mundial con Alemania en 1919?",
+   "a": "Tratado de Versalles",
+   "w": [
+    "Tratado de Tordesillas",
+    "Tratado de Utrecht",
+    "Tratado de Maastricht"
+   ]
+  },
+  {
+   "id": "p4-his08",
+   "cat": "historia",
+   "q": "¿Qué rey francés fue llamado el Rey Sol?",
+   "a": "Luis XIV",
+   "w": [
+    "Luis XVI",
+    "Carlos X",
+    "Napoleón III"
+   ]
+  },
+  {
+   "id": "p4-his09",
+   "cat": "historia",
+   "q": "¿Qué ciudad española fue la capital de los Reyes Católicos al conquistar el último reino nazarí?",
+   "a": "Granada",
+   "w": [
+    "Córdoba",
+    "Sevilla",
+    "Toledo"
+   ]
+  },
+  {
+   "id": "p4-his11",
+   "cat": "historia",
+   "q": "¿Qué dinastía china construyó gran parte de la Ciudad Prohibida?",
+   "a": "Ming",
+   "w": [
+    "Han",
+    "Tang",
+    "Qing"
+   ]
+  },
+  {
+   "id": "p4-his12",
+   "cat": "historia",
+   "q": "¿Cómo se llamaba la reina de Egipto famosa por su relación con Julio César y Marco Antonio?",
+   "a": "Cleopatra",
+   "w": [
+    "Nefertiti",
+    "Hatshepsut",
+    "Isis"
+   ]
+  },
+  {
+   "id": "p4-his13",
+   "cat": "historia",
+   "q": "¿Qué estadounidense dio el discurso \"Tengo un sueño\" en 1963?",
+   "a": "Martin Luther King",
+   "w": [
+    "Malcolm X",
+    "Rosa Parks",
+    "Barack Obama"
+   ]
+  },
+  {
+   "id": "p4-his14",
+   "cat": "historia",
+   "q": "¿Qué país vendió Alaska a Estados Unidos en 1867?",
+   "a": "Rusia",
+   "w": [
+    "Canadá",
+    "Reino Unido",
+    "Dinamarca"
+   ]
+  },
+  {
+   "id": "p4-his15",
+   "cat": "historia",
+   "q": "¿Qué flota fue derrotada en Trafalgar en 1805 por los británicos?",
+   "a": "La franco-española",
+   "w": [
+    "La rusa",
+    "La otomana",
+    "La portuguesa"
+   ]
+  },
+  {
+   "id": "p4-his16",
+   "cat": "historia",
+   "q": "¿Qué emperador romano dividió el Imperio en cuatro partes llamadas tetrarquía?",
+   "a": "Diocleciano",
+   "w": [
+    "Augusto",
+    "Nerón",
+    "Trajano"
+   ]
+  },
+  {
+   "id": "p4-his18",
+   "cat": "historia",
+   "q": "¿Qué país organizó los primeros Juegos Olímpicos modernos en 1896?",
+   "a": "Grecia",
+   "w": [
+    "Francia",
+    "Reino Unido",
+    "Estados Unidos"
+   ]
+  },
+  {
+   "id": "p4-hish02",
+   "cat": "historia",
+   "q": "¿Quién fue el último emperador del Imperio romano de Occidente?",
+   "a": "Rómulo Augústulo",
+   "w": [
+    "Constantino",
+    "Teodosio",
+    "Justiniano"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-hish03",
+   "cat": "historia",
+   "q": "¿En qué batalla de 1571 se enfrentaron la Liga Santa y los otomanos?",
+   "a": "Lepanto",
+   "w": [
+    "Trafalgar",
+    "Actium",
+    "Salamina"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-hish04",
+   "cat": "historia",
+   "q": "¿Qué rey castellano ganó la batalla de las Navas de Tolosa en 1212?",
+   "a": "Alfonso VIII",
+   "w": [
+    "Pedro el Cruel",
+    "Fernando III",
+    "Sancho IV"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-hish05",
+   "cat": "historia",
+   "q": "¿Qué conferencia de 1884-1885 repartió África entre potencias europeas?",
+   "a": "Conferencia de Berlín",
+   "w": [
+    "Conferencia de Yalta",
+    "Conferencia de Viena",
+    "Conferencia de Potsdam"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-hish06",
+   "cat": "historia",
+   "q": "¿Cómo se llamaba el imperio de Mansa Musa, famoso por su riqueza?",
+   "a": "Imperio de Mali",
+   "w": [
+    "Imperio de Songhai",
+    "Imperio de Ghana",
+    "Imperio de Etiopía"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-hish07",
+   "cat": "historia",
+   "q": "¿Qué papa convocó la Primera Cruzada en 1095?",
+   "a": "Urbano II",
+   "w": [
+    "Gregorio VII",
+    "Inocencio III",
+    "Julio II"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-hish09",
+   "cat": "historia",
+   "q": "¿Qué rey asturiano inició la Reconquista según la tradición en Covadonga?",
+   "a": "Pelayo",
+   "w": [
+    "Alfonso II",
+    "Ramiro I",
+    "Don Rodrigo"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-hish10",
+   "cat": "historia",
+   "q": "¿Cómo se llamaba la dinastía que reinó en España desde Carlos I hasta Carlos II?",
+   "a": "Casa de Austria",
+   "w": [
+    "Casa de Borbón",
+    "Casa de Trastámara",
+    "Casa de Saboya"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-oci03",
+   "cat": "ocio",
+   "q": "¿En qué ciudad ficticia vive Batman?",
+   "a": "Gotham",
+   "w": [
+    "Metrópolis",
+    "Springfield",
+    "Smallville"
+   ]
+  },
+  {
+   "id": "p4-oci04",
+   "cat": "ocio",
+   "q": "¿Qué grupo británico cantaba \"Hey Jude\"?",
+   "a": "The Beatles",
+   "w": [
+    "The Rolling Stones",
+    "Queen",
+    "Oasis"
+   ]
+  },
+  {
+   "id": "p4-oci05",
+   "cat": "ocio",
+   "q": "¿Qué juego de mesa incluye casillas como Marqués de Mayfair o Avenida Pall Mall?",
+   "a": "Monopoly",
+   "w": [
+    "Risk",
+    "Cluedo",
+    "Trivial"
+   ]
+  },
+  {
+   "id": "p4-oci06",
+   "cat": "ocio",
+   "q": "¿Cómo se llama el cantante de Queen que murió en 1991?",
+   "a": "Freddie Mercury",
+   "w": [
+    "Brian May",
+    "Roger Taylor",
+    "David Bowie"
+   ]
+  },
+  {
+   "id": "p4-oci07",
+   "cat": "ocio",
+   "q": "¿Qué película de Disney tiene a una leona llamada Nala?",
+   "a": "El Rey León",
+   "w": [
+    "Tarzán",
+    "Mulán",
+    "Aladdín"
+   ]
+  },
+  {
+   "id": "p4-oci09",
+   "cat": "ocio",
+   "q": "¿Quién interpreta a Iron Man en las películas de Marvel?",
+   "a": "Robert Downey Jr.",
+   "w": [
+    "Chris Evans",
+    "Chris Hemsworth",
+    "Mark Ruffalo"
+   ]
+  },
+  {
+   "id": "p4-oci11",
+   "cat": "ocio",
+   "q": "¿Qué cantante colombiana popularizó \"Hips Don't Lie\"?",
+   "a": "Shakira",
+   "w": [
+    "Karol G",
+    "Thalía",
+    "Jennifer López"
+   ]
+  },
+  {
+   "id": "p4-oci12",
+   "cat": "ocio",
+   "q": "¿Qué color tiene el Pac-Man?",
+   "a": "Amarillo",
+   "w": [
+    "Rojo",
+    "Azul",
+    "Verde"
+   ]
+  },
+  {
+   "id": "p4-oci13",
+   "cat": "ocio",
+   "q": "¿En qué saga aparecen los hobbits Frodo y Sam?",
+   "a": "El Señor de los Anillos",
+   "w": [
+    "Narnia",
+    "Harry Potter",
+    "Dune"
+   ]
+  },
+  {
+   "id": "p4-oci14",
+   "cat": "ocio",
+   "q": "¿Quién es el mejor amigo de Bob Esponja?",
+   "a": "Patricio",
+   "w": [
+    "Calamardo",
+    "Gary",
+    "Arenita"
+   ]
+  },
+  {
+   "id": "p4-oci16",
+   "cat": "ocio",
+   "q": "¿Qué película de animación trata de un pez payaso llamado Marlin que busca a su hijo?",
+   "a": "Buscando a Nemo",
+   "w": [
+    "Shrek",
+    "Los Increíbles",
+    "Cars"
+   ]
+  },
+  {
+   "id": "p4-oci17",
+   "cat": "ocio",
+   "q": "¿Cómo se llama la princesa que rescata Mario en la mayoría de sus juegos?",
+   "a": "Peach",
+   "w": [
+    "Zelda",
+    "Daisy",
+    "Rosalina"
+   ]
+  },
+  {
+   "id": "p4-oci19",
+   "cat": "ocio",
+   "q": "¿Qué personaje es la rata cocinera de Pixar?",
+   "a": "Remy",
+   "w": [
+    "Ratatouille Jr.",
+    "Fievel",
+    "Despereaux"
+   ]
+  },
+  {
+   "id": "p4-ocih01",
+   "cat": "ocio",
+   "q": "¿Qué director rodó \"Pulp Fiction\"?",
+   "a": "Quentin Tarantino",
+   "w": [
+    "Martin Scorsese",
+    "David Fincher",
+    "Steven Spielberg"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-ocih04",
+   "cat": "ocio",
+   "q": "¿Quién compuso la banda sonora de \"La guerra de las galaxias\"?",
+   "a": "John Williams",
+   "w": [
+    "Hans Zimmer",
+    "Ennio Morricone",
+    "Howard Shore"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-ocih05",
+   "cat": "ocio",
+   "q": "¿En qué año se estrenó la primera película de \"Toy Story\"?",
+   "a": "1995",
+   "w": [
+    "1989",
+    "2001",
+    "1999"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-ocih06",
+   "cat": "ocio",
+   "q": "¿Qué serie trata de las casas Stark y Lannister?",
+   "a": "Juego de tronos",
+   "w": [
+    "Vikingos",
+    "The Witcher",
+    "Los Tudor"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-ocih07",
+   "cat": "ocio",
+   "q": "¿Qué cantante lanzó \"Bohemian Rhapsody\"?",
+   "a": "Queen",
+   "w": [
+    "Led Zeppelin",
+    "Pink Floyd",
+    "Genesis"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-ocih08",
+   "cat": "ocio",
+   "q": "¿Qué actor interpretó al Joker y ganó un Óscar póstumo por \"El caballero oscuro\"?",
+   "a": "Heath Ledger",
+   "w": [
+    "Joaquin Phoenix",
+    "Jared Leto",
+    "Jack Nicholson"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-cur01",
+   "cat": "curiosidades",
+   "q": "¿Qué número romano es el 50?",
+   "a": "L",
+   "w": [
+    "C",
+    "D",
+    "X"
+   ]
+  },
+  {
+   "id": "p4-cur02",
+   "cat": "curiosidades",
+   "q": "¿Cuántos jugadores hay en un equipo de fútbol en el campo?",
+   "a": "Once",
+   "w": [
+    "Diez",
+    "Nueve",
+    "Doce"
+   ]
+  },
+  {
+   "id": "p4-cur03",
+   "cat": "curiosidades",
+   "q": "¿En qué continente está Egipto?",
+   "a": "África",
+   "w": [
+    "Asia",
+    "Europa",
+    "Oceanía"
+   ]
+  },
+  {
+   "id": "p4-cur05",
+   "cat": "curiosidades",
+   "q": "¿Qué se mide en kilómetros por hora?",
+   "a": "La velocidad",
+   "w": [
+    "El peso",
+    "La temperatura",
+    "La presión"
+   ]
+  },
+  {
+   "id": "p4-cur06",
+   "cat": "curiosidades",
+   "q": "¿Cuál es el único mamífero capaz de volar de verdad?",
+   "a": "El murciélago",
+   "w": [
+    "La ardilla voladora",
+    "El colugo",
+    "El petauro"
+   ]
+  },
+  {
+   "id": "p4-cur08",
+   "cat": "curiosidades",
+   "q": "¿Qué planeta tiene anillos muy visibles?",
+   "a": "Saturno",
+   "w": [
+    "Marte",
+    "Venus",
+    "Mercurio"
+   ]
+  },
+  {
+   "id": "p4-cur09",
+   "cat": "curiosidades",
+   "q": "¿Qué lengua se habla más en el mundo como lengua materna?",
+   "a": "Chino mandarín",
+   "w": [
+    "Inglés",
+    "Español",
+    "Hindi"
+   ]
+  },
+  {
+   "id": "p4-curh01",
+   "cat": "curiosidades",
+   "q": "¿En qué país está la ciudad de Tombuctú?",
+   "a": "Mali",
+   "w": [
+    "Sudán",
+    "Egipto",
+    "Chad"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-curh02",
+   "cat": "curiosidades",
+   "q": "¿Qué país tiene más husos horarios incluyendo territorios de ultramar?",
+   "a": "Francia",
+   "w": [
+    "Rusia",
+    "Estados Unidos",
+    "Reino Unido"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-curh03",
+   "cat": "curiosidades",
+   "q": "¿Cuántos segundos tiene una hora?",
+   "a": "3600",
+   "w": [
+    "360",
+    "6000",
+    "1800"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-dep01",
+   "cat": "deporte",
+   "q": "¿Cuántos sets hay que ganar para ganar un partido de tenis masculino en Grand Slam?",
+   "a": "Tres",
+   "w": [
+    "Dos",
+    "Cuatro",
+    "Cinco"
+   ]
+  },
+  {
+   "id": "p4-dep02",
+   "cat": "deporte",
+   "q": "¿En qué deporte se usa un volante en vez de balón?",
+   "a": "Bádminton",
+   "w": [
+    "Squash",
+    "Tenis de mesa",
+    "Pádel"
+   ]
+  },
+  {
+   "id": "p4-dep03",
+   "cat": "deporte",
+   "q": "¿Qué país organizó los Juegos Olímpicos de 1992?",
+   "a": "España",
+   "w": [
+    "Italia",
+    "Grecia",
+    "Japón"
+   ]
+  },
+  {
+   "id": "p4-dep04",
+   "cat": "deporte",
+   "q": "¿Cuántos jugadores hay en un equipo de voleibol en la pista?",
+   "a": "Seis",
+   "w": [
+    "Cinco",
+    "Siete",
+    "Ocho"
+   ]
+  },
+  {
+   "id": "p4-dep07",
+   "cat": "deporte",
+   "q": "¿Cómo se llama el estadio del Real Madrid?",
+   "a": "Santiago Bernabéu",
+   "w": [
+    "Camp Nou",
+    "Wanda Metropolitano",
+    "Mestalla"
+   ]
+  },
+  {
+   "id": "p4-dep09",
+   "cat": "deporte",
+   "q": "¿Qué ciclista español ganó cinco Tours de Francia seguidos?",
+   "a": "Miguel Induráin",
+   "w": [
+    "Alberto Contador",
+    "Pedro Delgado",
+    "Carlos Sastre"
+   ]
+  },
+  {
+   "id": "p4-dep10",
+   "cat": "deporte",
+   "q": "¿Cuántos puntos vale un touchdown en fútbol americano?",
+   "a": "Seis",
+   "w": [
+    "Tres",
+    "Siete",
+    "Cinco"
+   ]
+  },
+  {
+   "id": "p4-dep11",
+   "cat": "deporte",
+   "q": "¿Qué deporte practica Rafa Nadal?",
+   "a": "Tenis",
+   "w": [
+    "Golf",
+    "Pádel",
+    "Fútbol"
+   ]
+  },
+  {
+   "id": "p4-dep12",
+   "cat": "deporte",
+   "q": "¿Cuántos jugadores componen un equipo de rugby union?",
+   "a": "Quince",
+   "w": [
+    "Once",
+    "Trece",
+    "Doce"
+   ]
+  },
+  {
+   "id": "p4-dep13",
+   "cat": "deporte",
+   "q": "¿De qué color es la camiseta del líder del Tour de Francia?",
+   "a": "Amarilla",
+   "w": [
+    "Roja",
+    "Rosa",
+    "Verde"
+   ]
+  },
+  {
+   "id": "p4-dep14",
+   "cat": "deporte",
+   "q": "¿Qué país inventó el judo?",
+   "a": "Japón",
+   "w": [
+    "China",
+    "Corea",
+    "Tailandia"
+   ]
+  },
+  {
+   "id": "p4-deph01",
+   "cat": "deporte",
+   "q": "¿Qué futbolista ha ganado más Balones de Oro?",
+   "a": "Lionel Messi",
+   "w": [
+    "Cristiano Ronaldo",
+    "Michel Platini",
+    "Johan Cruyff"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-deph03",
+   "cat": "deporte",
+   "q": "¿Qué atleta jamaicano ostenta el récord de los 100 metros lisos?",
+   "a": "Usain Bolt",
+   "w": [
+    "Yohan Blake",
+    "Asafa Powell",
+    "Justin Gatlin"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-deph04",
+   "cat": "deporte",
+   "q": "¿Qué piloto ha ganado más títulos de Fórmula 1 empatado con Hamilton con siete?",
+   "a": "Michael Schumacher",
+   "w": [
+    "Ayrton Senna",
+    "Alain Prost",
+    "Sebastian Vettel"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-nat02",
+   "cat": "naturaleza",
+   "q": "¿Qué gas respiramos principalmente en el aire?",
+   "a": "Nitrógeno",
+   "w": [
+    "Oxígeno",
+    "Dióxido de carbono",
+    "Hidrógeno"
+   ]
+  },
+  {
+   "id": "p4-nat03",
+   "cat": "naturaleza",
+   "q": "¿En qué océano está la isla de Pascua?",
+   "a": "Pacífico",
+   "w": [
+    "Atlántico",
+    "Índico",
+    "Ártico"
+   ]
+  },
+  {
+   "id": "p4-nat04",
+   "cat": "naturaleza",
+   "q": "¿Qué ave no puede volar y vive en la Antártida?",
+   "a": "Pingüino",
+   "w": [
+    "Albatros",
+    "Cormorán",
+    "Petrel"
+   ]
+  },
+  {
+   "id": "p4-nat05",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el río más largo de Europa?",
+   "a": "Volga",
+   "w": [
+    "Danubio",
+    "Rin",
+    "Sena"
+   ]
+  },
+  {
+   "id": "p4-nat06",
+   "cat": "naturaleza",
+   "q": "¿Cómo se llaman las crías de la rana?",
+   "a": "Renacuajos",
+   "w": [
+    "Larvas",
+    "Alevines",
+    "Polluelos"
+   ]
+  },
+  {
+   "id": "p4-nat07",
+   "cat": "naturaleza",
+   "q": "¿Qué animal es símbolo de la paz?",
+   "a": "La paloma",
+   "w": [
+    "El cisne",
+    "El águila",
+    "La golondrina"
+   ]
+  },
+  {
+   "id": "p4-nat08",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el mamífero marino más grande después de la ballena azul?",
+   "a": "Rorcual común",
+   "w": [
+    "Orca",
+    "Cachalote",
+    "Delfín mular"
+   ]
+  },
+  {
+   "id": "p4-nat09",
+   "cat": "naturaleza",
+   "q": "¿Qué animal tiene rayas blancas y negras?",
+   "a": "La cebra",
+   "w": [
+    "El tigre",
+    "El tapir",
+    "El okapi"
+   ]
+  },
+  {
+   "id": "p4-nat10",
+   "cat": "naturaleza",
+   "q": "¿Cuál es la montaña más alta de España peninsular?",
+   "a": "Mulhacén",
+   "w": [
+    "Aneto",
+    "Teide",
+    "Almanzor"
+   ]
+  },
+  {
+   "id": "p4-nath01",
+   "cat": "naturaleza",
+   "q": "¿Cuántos estómagos tiene una vaca, considerando sus cámaras?",
+   "a": "Cuatro",
+   "w": [
+    "Uno",
+    "Dos",
+    "Tres"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-nath02",
+   "cat": "naturaleza",
+   "q": "¿Qué árbol produce el corcho?",
+   "a": "El alcornoque",
+   "w": [
+    "La encina",
+    "El roble",
+    "El castaño"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-nath03",
+   "cat": "naturaleza",
+   "q": "¿Cuál es la ave que pone el huevo más grande?",
+   "a": "Avestruz",
+   "w": [
+    "Emú",
+    "Cóndor",
+    "Albatros"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-nath04",
+   "cat": "naturaleza",
+   "q": "¿Cómo se llama el pigmento verde de las plantas?",
+   "a": "Clorofila",
+   "w": [
+    "Melanina",
+    "Caroteno",
+    "Hemoglobina"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-nath05",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el pico más alto de los Pirineos?",
+   "a": "Aneto",
+   "w": [
+    "Monte Perdido",
+    "Midi d'Ossau",
+    "Posets"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-nath06",
+   "cat": "naturaleza",
+   "q": "¿Qué mar separa Europa de África al sur de España?",
+   "a": "Mar Mediterráneo",
+   "w": [
+    "Mar Cantábrico",
+    "Mar Negro",
+    "Mar Rojo"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-nath07",
+   "cat": "naturaleza",
+   "q": "¿Cuál es el único mamífero que pone huevos junto al ornitorrinco?",
+   "a": "Equidna",
+   "w": [
+    "Koala",
+    "Canguro",
+    "Tejón"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-nath08",
+   "cat": "naturaleza",
+   "q": "¿Qué cordillera separa Europa de Asia?",
+   "a": "Los Urales",
+   "w": [
+    "Los Alpes",
+    "El Cáucaso",
+    "El Himalaya"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-art02",
+   "cat": "arte",
+   "q": "¿En qué museo está la Mona Lisa?",
+   "a": "El Louvre",
+   "w": [
+    "El Prado",
+    "El Hermitage",
+    "La Tate"
+   ]
+  },
+  {
+   "id": "p4-art03",
+   "cat": "arte",
+   "q": "¿Qué pintor español pintó \"Las Meninas\"?",
+   "a": "Velázquez",
+   "w": [
+    "Goya",
+    "Murillo",
+    "El Greco"
+   ]
+  },
+  {
+   "id": "p4-art04",
+   "cat": "arte",
+   "q": "¿Qué estilo artístico pintó Salvador Dalí?",
+   "a": "Surrealismo",
+   "w": [
+    "Cubismo",
+    "Impresionismo",
+    "Barroco"
+   ]
+  },
+  {
+   "id": "p4-art06",
+   "cat": "arte",
+   "q": "¿Qué compositor sordo escribió la Novena Sinfonía?",
+   "a": "Beethoven",
+   "w": [
+    "Mozart",
+    "Bach",
+    "Chopin"
+   ]
+  },
+  {
+   "id": "p4-art13",
+   "cat": "arte",
+   "q": "¿Qué compositor escribió \"Las cuatro estaciones\"?",
+   "a": "Vivaldi",
+   "w": [
+    "Bach",
+    "Haendel",
+    "Verdi"
+   ]
+  },
+  {
+   "id": "p4-art14",
+   "cat": "arte",
+   "q": "¿Qué obra de Shakespeare trata de dos amantes de Verona?",
+   "a": "Romeo y Julieta",
+   "w": [
+    "Hamlet",
+    "Otelo",
+    "Macbeth"
+   ]
+  },
+  {
+   "id": "p4-arth02",
+   "cat": "arte",
+   "q": "¿Qué pintor realizó \"Los fusilamientos del 3 de mayo\"?",
+   "a": "Goya",
+   "w": [
+    "Velázquez",
+    "Sorolla",
+    "Zurbarán"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-arth03",
+   "cat": "arte",
+   "q": "¿Qué museo de Bilbao diseñó Frank Gehry?",
+   "a": "Museo Guggenheim",
+   "w": [
+    "Museo Reina Sofía",
+    "Museo Thyssen",
+    "Museo Picasso"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-arth05",
+   "cat": "arte",
+   "q": "¿Quién escribió \"La Regenta\"?",
+   "a": "Leopoldo Alas Clarín",
+   "w": [
+    "Benito Pérez Galdós",
+    "Emilia Pardo Bazán",
+    "Pío Baroja"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-arth06",
+   "cat": "arte",
+   "q": "¿Qué pintor holandés es famoso por \"La ronda de noche\"?",
+   "a": "Rembrandt",
+   "w": [
+    "Vermeer",
+    "Van Eyck",
+    "Hals"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-arth07",
+   "cat": "arte",
+   "q": "¿Qué pintor francés pintó \"Impresión, sol naciente\"?",
+   "a": "Claude Monet",
+   "w": [
+    "Edgar Degas",
+    "Paul Cézanne",
+    "Pierre Renoir"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-arth08",
+   "cat": "arte",
+   "q": "¿Quién pintó el techo de la Capilla Sixtina?",
+   "a": "Miguel Ángel",
+   "w": [
+    "Rafael",
+    "Leonardo da Vinci",
+    "Botticelli"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-cie01",
+   "cat": "ciencia",
+   "q": "¿Qué planeta es el más cercano al Sol?",
+   "a": "Mercurio",
+   "w": [
+    "Venus",
+    "Marte",
+    "Tierra"
+   ]
+  },
+  {
+   "id": "p4-cie02",
+   "cat": "ciencia",
+   "q": "¿Qué órgano bombea la sangre?",
+   "a": "El corazón",
+   "w": [
+    "El hígado",
+    "El pulmón",
+    "El riñón"
+   ]
+  },
+  {
+   "id": "p4-cie03",
+   "cat": "ciencia",
+   "q": "¿Qué científica descubrió el radio y el polonio?",
+   "a": "Marie Curie",
+   "w": [
+    "Rosalind Franklin",
+    "Ada Lovelace",
+    "Lise Meitner"
+   ]
+  },
+  {
+   "id": "p4-cie04",
+   "cat": "ciencia",
+   "q": "¿Cuál es el símbolo químico del agua?",
+   "a": "H2O",
+   "w": [
+    "CO2",
+    "O2",
+    "NaCl"
+   ]
+  },
+  {
+   "id": "p4-cie05",
+   "cat": "ciencia",
+   "q": "¿Qué vitamina sintetiza la piel con el sol?",
+   "a": "Vitamina D",
+   "w": [
+    "Vitamina C",
+    "Vitamina A",
+    "Vitamina B12"
+   ]
+  },
+  {
+   "id": "p4-cie06",
+   "cat": "ciencia",
+   "q": "¿Qué científico propuso la ley de la gravitación universal?",
+   "a": "Isaac Newton",
+   "w": [
+    "Galileo Galilei",
+    "Johannes Kepler",
+    "Nikola Tesla"
+   ]
+  },
+  {
+   "id": "p4-cie08",
+   "cat": "ciencia",
+   "q": "¿Cuánto tarda la Tierra en dar la vuelta al Sol?",
+   "a": "Un año",
+   "w": [
+    "Un mes",
+    "Un día",
+    "Una semana"
+   ]
+  },
+  {
+   "id": "p4-cie09",
+   "cat": "ciencia",
+   "q": "¿Cuál es el planeta rojo?",
+   "a": "Marte",
+   "w": [
+    "Júpiter",
+    "Venus",
+    "Mercurio"
+   ]
+  },
+  {
+   "id": "p4-cie10",
+   "cat": "ciencia",
+   "q": "¿Qué gas necesitan las plantas para hacer la fotosíntesis?",
+   "a": "Dióxido de carbono",
+   "w": [
+    "Oxígeno",
+    "Nitrógeno",
+    "Helio"
+   ]
+  },
+  {
+   "id": "p4-cie11",
+   "cat": "ciencia",
+   "q": "¿A qué temperatura hierve el agua al nivel del mar?",
+   "a": "100 grados Celsius",
+   "w": [
+    "90 grados Celsius",
+    "80 grados Celsius",
+    "120 grados Celsius"
+   ]
+  },
+  {
+   "id": "p4-cieh01",
+   "cat": "ciencia",
+   "q": "¿Qué científico descubrió la penicilina?",
+   "a": "Alexander Fleming",
+   "w": [
+    "Louis Pasteur",
+    "Robert Koch",
+    "Jonas Salk"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-cieh04",
+   "cat": "ciencia",
+   "q": "¿Cómo se llama el efecto que explica que el cielo sea azul?",
+   "a": "Dispersión de Rayleigh",
+   "w": [
+    "Efecto Doppler",
+    "Efecto invernadero",
+    "Refracción"
+   ],
+   "dif": "dificil"
+  },
+  {
+   "id": "p4-cieh05",
+   "cat": "ciencia",
+   "q": "¿Qué tabla ordenó los elementos químicos creada por Mendeléyev?",
+   "a": "Tabla periódica",
+   "w": [
+    "Tabla de verdad",
+    "Tabla de Pitágoras",
+    "Tabla de mareas"
+   ],
+   "dif": "dificil"
   }
  ]
 }
